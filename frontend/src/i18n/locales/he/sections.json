@@ -96,5 +96,13 @@
   "reviewsText": "קראו על חוויות המבקרים בבית הכנסת במפות יאנדקס.",
   "reviewLink": "קריאה וכתיבת חוות דעת",
   "tourHours": "ראשון–שישי, בכל שעה",
-  "payOnSite": "התשלום בקופת בית הכנסת"
+  "payOnSite": "התשלום בקופת בית הכנסת",
+  "tourDetails": "מה כולל הסיור",
+  "visitPlan": "תכנון הביקור",
+  "visitGallery": "מבט אל בית הכנסת",
+  "galleryAll": "כל {{count}} התמונות",
+  "galleryAlbums": "אלבומי הקהילה",
+  "photoCredits": "צלמים ורישיונות",
+  "sources": "מקורות מידע",
+  "viewPhoto": "פתיחת תמונה: {{title}}"
 }

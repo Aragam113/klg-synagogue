@@ -122,6 +122,7 @@ try {
           h1: document.querySelector('main h1, h1')?.textContent?.trim() ?? '',
           hex: !!document.querySelector('.sx-hero .hexpattern'),
           ghost: !!document.querySelector('.sx-hero .gf .gf-w'),
+          quiet: !!document.querySelector('.sx-hero--quiet'),
           tel: [...document.querySelectorAll('.hdr a[href^="tel:"]')].map((a) => a.getAttribute('href')),
           motion: document.documentElement.dataset.motion,
           title: document.title,
@@ -134,9 +135,9 @@ try {
         check(top.dir === (lang === 'he' ? 'rtl' : 'ltr'), `${tag}: dir`, top.dir);
         check(top.lang.startsWith(lang), `${tag}: html lang`, top.lang);
         check(top.h1.length > 0, `${tag}: h1`);
-        check(top.tel.includes('tel:+74012464345'), `${tag}: header phone`, top.tel.join(','));
+        check(top.tel.includes('tel:+79062381830'), `${tag}: header phone`, top.tel.join(','));
         if (!NO_HERO.has(path)) {
-          check(top.hex && top.ghost, `${tag}: hero HexPattern + GhostField`);
+          check(top.hex && (top.quiet ? !top.ghost : top.ghost), `${tag}: hero ornament respects the reading area`);
           const under = await ghostUnderTitle(page);
           check(under.length === 0, `${tag}: ghost words clear of the titles`, under.join('; '));
         }

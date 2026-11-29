@@ -1,45 +1,21 @@
-import { useRef } from 'react';
-
 import { useLang } from '@/i18n/use-lang';
 import { GHOST_WORDS as GW, GhostField } from '@/ui/judaica';
 import { Container, Eyebrow, Link, Section, Text, Title } from '@/ui/kit';
-import { Reveal, useScrollProgress } from '@/ui/motion';
+import { Reveal } from '@/ui/motion';
 
 import { num } from '../visit-shared/model';
 import { Figure, PageHero, QuoteBlock, SectionPage } from '../visit-shared/ui';
 
-import { chapterTone, TIMELINE_PHOTOS, type HistoryViewProps } from './model';
+import { chapterTone, type HistoryViewProps } from './model';
+import { Timeline } from './timeline';
 
-/** «Созвездие» истории: «помни» — якорь обложки и тёмных глав. */
-const HERO_GHOSTS = [GW.zachor, GW.beitKnesset, GW.kehila, GW.yerushalayim, GW.torah, GW.emuna];
 const CHAPTER_GHOSTS = [GW.zachor, GW.kehila, GW.emuna, GW.yerushalayim];
-
-/** Таймлайн: линия рисуется от `--p` (useScrollProgress ставит переменную на <ol>). */
-const Timeline = ({ items }: { items: { date: string; text: string }[] }) => {
-  const ref = useRef<HTMLOListElement>(null);
-  useScrollProgress(ref, { cssOnly: true });
-  return (
-    <ol ref={ref} className="sx-timeline">
-      {items.map((it, i) => (
-        <Reveal as="li" key={it.date} delay={(i % 4) * 0.05} className="sx-timeline__item">
-          <span className="sx-timeline__date">{it.date}</span>
-          <div className="sx-timeline__text">
-            <p>{it.text}</p>
-            {TIMELINE_PHOTOS[it.date] ? (
-              <Figure id={TIMELINE_PHOTOS[it.date]} ratio="4 / 3" />
-            ) : null}
-          </div>
-        </Reveal>
-      ))}
-    </ol>
-  );
-};
 
 export const HistoryView = ({ content: h, chapters, toc }: HistoryViewProps) => {
   const { t } = useLang('sections');
   return (
     <SectionPage titleKey="history">
-      <PageHero hero={h.hero} photo="k1900" ghost={HERO_GHOSTS}>
+      <PageHero hero={h.hero} photo="k1925" quiet>
         <nav className="sx-toc" aria-label={t('toc')}>
           <p className="eyebrow">{t('toc')}</p>
           <ol>
@@ -106,7 +82,7 @@ export const HistoryView = ({ content: h, chapters, toc }: HistoryViewProps) => 
               ) : null}
               {layout === 'fill' ? (
                 <Reveal variant="fade" className="sx-chapter__media sx-chapter__media--fill">
-                  <Figure id={ch.photos[0]} glow={dark} ratio="auto" className="sx-figure--wide" />
+                  <Figure id={ch.photos[0]} glow={dark} />
                 </Reveal>
               ) : null}
               {layout === 'pair' ? (

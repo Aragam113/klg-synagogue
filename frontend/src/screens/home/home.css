@@ -17,7 +17,10 @@
 .home-hero__actions { justify-content: center; }
 .home-hero__eyebrow { display: flex; align-items: center; gap: 0.7rem; color: var(--gold); }
 /* The star sits on the optical centre of the caps line — no eyebrow margin pulling the text up. */
-.home-hero__eyebrow .eyebrow { margin: 0; }
+.home-hero__eyebrow .eyebrow { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; }
+.home-hero__era { display: inline-flex; gap: .5rem; align-items: center; white-space: nowrap; }
+.home-hero__era-arrow { color: var(--gold); }
+[dir='rtl'] .home-hero__era-arrow { transform: scaleX(-1); }
 .home-hero__eyebrow .magen { flex: none; display: block; position: relative; top: -0.1rem; } /* centre of the caps sits above the line-box centre */
 .home-hero__title { margin: 0; }
 .home-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
@@ -345,3 +348,17 @@ html[data-motion='on'] .home-dawn__note { opacity: clamp(0.15, (var(--p) - 0.25)
 @keyframes life-kb {
   from { transform: translate3d(calc(-1.5% * var(--kx)), 1%, 0) scale(1.05); }
   to { transform: translate3d(calc(1.5% * var(--kx)), -1%, 0) scale(1.14); } }
+
+/* The mobile date line is a centred composition, with the mark above both cities. */
+@media (max-width: 767px) {
+ .home-hero__eyebrow { flex-direction: column; gap: .9rem; width: 100%; }
+ .home-hero__eyebrow .magen { position: static; width: 24px; height: 24px; }
+ .home-hero__eyebrow .eyebrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.25rem; font-size: 10.5px; line-height: 1.4; letter-spacing: .04em; }
+ .home-hero__era { justify-content: center; }
+ .home-hero__era:last-child { grid-column: 1 / -1; color: var(--gold); }
+ .home-hero__era-arrow { display: none; }
+}
+
+/* Background words stay at the edges, outside the central reading column. */
+.home-hero > .gf { mask-image: linear-gradient(90deg, #000, transparent 22%, transparent 78%, #000); }
+@media (max-width: 767px) { .home-hero > .gf { display: none; } }

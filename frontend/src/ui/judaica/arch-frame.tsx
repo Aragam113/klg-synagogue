@@ -3,6 +3,8 @@ import { type ReactNode } from 'react';
 export interface ArchFrameProps {
   src?: string;
   alt?: string;
+  /** Keep the architectural subject centred when the original is a wide photograph. */
+  position?: string;
   /** Custom media instead of an <img>. */
   children?: ReactNode;
   /** Bronze glow behind the arch (default true). */
@@ -16,6 +18,7 @@ export interface ArchFrameProps {
 export const ArchFrame = ({
   src,
   alt = '',
+  position,
   children,
   glow = true,
   ratio = '3 / 4',
@@ -23,7 +26,15 @@ export const ArchFrame = ({
 }: ArchFrameProps) => (
   <div className={`arch-wrap ${glow ? 'arch-wrap--glow' : ''} ${className}`}>
     <div className="arch" style={{ aspectRatio: ratio }}>
-      {children ?? (src ? <img src={src} alt={alt} loading="lazy" /> : null)}
+      {children ??
+        (src ? (
+          <img
+            src={src}
+            alt={alt}
+            style={position ? { objectPosition: position } : undefined}
+            loading="lazy"
+          />
+        ) : null)}
     </div>
   </div>
 );

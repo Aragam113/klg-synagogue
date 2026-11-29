@@ -63,6 +63,7 @@ export const Lightbox = ({
   onClose,
   onStep,
   creditLabel,
+  resolveSrc = mediaUrl,
 }: {
   photos: Photo[];
   index: number;
@@ -70,6 +71,8 @@ export const Lightbox = ({
   onStep: (delta: number) => void;
   /** Текст ссылки, если авторство кадра — URL (у новости — «Пост в Telegram»); иначе URL коротко. */
   creditLabel?: string;
+  /** Resolve bundled frontend photographs separately from uploaded API media. */
+  resolveSrc?: (file: string | null) => string | undefined;
 }) => {
   const { t, dir } = useLang('content');
   const box = useRef<HTMLDivElement>(null);
@@ -89,9 +92,9 @@ export const Lightbox = ({
     if (n < 2) return;
     for (const d of [1, -1]) {
       const q = photos[(index + d + n) % n];
-      if (q) new Image().src = mediaUrl(q.file) ?? '';
+      if (q) new Image().src = resolveSrc(q.file) ?? '';
     }
-  }, [index, n, photos]);
+  }, [index, n, photos, resolveSrc]);
 
   if (!p) return null;
   const trap = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -140,7 +143,7 @@ export const Lightbox = ({
       }}
     >
       <div className="lbx__stage" onClick={closeOnBackdrop}>
-        <img key={p.id} src={mediaUrl(p.file)} alt={p.caption ?? ''} draggable={false} />
+        <img key={p.id} src={resolveSrc(p.file)} alt={p.caption ?? ''} draggable={false} />
       </div>
       <div className="lbx__cap" onClick={closeOnBackdrop}>
         <span

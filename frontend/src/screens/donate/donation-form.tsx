@@ -3,7 +3,7 @@ import { type ReactNode } from 'react';
 import '@/forms/styles';
 import { useLang } from '@/i18n/use-lang';
 import { formatRub } from '@/screens/events/content-model';
-import { Button, Checkbox, Field, Form, Link } from '@/ui/kit';
+import { Button, Checkbox, Field, Form, Link, Title } from '@/ui/kit';
 
 import { type PaymentContext, PRESETS } from './donate-model';
 import './styles';
@@ -37,6 +37,9 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
 
   return (
     <div className="don-form" data-donation-form>
+      {isDonation ? (
+        <Title as="h2" size="sm" text={t('donate.formHeading')} className="don-form__title" />
+      ) : null}
       <Form onSubmit={form.submit} busy={form.busy}>
         {form.banner ? (
           <div className="fp__banner" role="alert" data-banner>

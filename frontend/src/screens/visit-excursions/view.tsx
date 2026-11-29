@@ -7,6 +7,7 @@ import { Reveal } from '@/ui/motion';
 import { num } from '../visit-shared/model';
 import {
   Band,
+  ContactLine,
   Facts,
   Figure,
   PageHero,
@@ -41,9 +42,7 @@ export const ExcursionsView = ({
           ]}
         />
         <p>{t('payOnSite')}</p>
-        <p>
-          {SITE.people.golda.value[lang]} · <PhoneFact fact={phone} />
-        </p>
+        <ContactLine name={SITE.people.golda.value[lang]} fact={phone} />
         <div className="btns">
           <Button variant="gold" href="/visit/excursions/book" arrow>
             {t('book')}

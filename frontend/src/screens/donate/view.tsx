@@ -33,7 +33,7 @@ export const DonateView = ({
         </div>
         <Container>
           <div className="don-hero__grid">
-            <Reveal>
+            <Reveal className="don-intro">
               <Eyebrow>{t('donate.eyebrow')}</Eyebrow>
               <Title
                 as="h1"
@@ -42,6 +42,7 @@ export const DonateView = ({
                 text={t('donate.title')}
                 italicWord={t('donate.italic')}
               />
+              <Text lead>{t('donate.lead')}</Text>
               <figure className="don-photo">
                 <img
                   src={assetUrl('/media/community/tzedakah-illustration.webp')}
@@ -49,16 +50,18 @@ export const DonateView = ({
                 />
                 <figcaption>{t('donate.photoCredit')}</figcaption>
               </figure>
-              <Text lead>{t('donate.lead')}</Text>
-              {supportersCount !== null ? (
+              {supportersCount !== null && supportersCount > 0 ? (
                 <p className="don-counter" data-supporters-count={supportersCount}>
                   {t('donate.counter', { count: supportersCount })}
                 </p>
               ) : null}
-              <p className="don-note">{t('donate.commonLead')}</p>
-              <Button href="#fundraisers" variant="ghost" arrow>
-                {t('donate.targeted')}
-              </Button>
+              <aside className="don-target">
+                <Eyebrow>{t('donate.fundraisers')}</Eyebrow>
+                <p>{t('donate.commonLead')}</p>
+                <Button href="#fundraisers" variant="ghost" arrow>
+                  {t('donate.targeted')}
+                </Button>
+              </aside>
               <Supporters
                 items={supporters}
                 loading={supportersLoading}

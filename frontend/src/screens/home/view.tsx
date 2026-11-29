@@ -225,7 +225,20 @@ export const HomeView = ({
           <div className="home-hero__inner">
             <div className="home-hero__eyebrow">
               <MagenDavid size="1.4rem" strokeWidth={1.2} />
-              <Eyebrow>{t('hero.eyebrow')}</Eyebrow>
+              <Eyebrow>
+                {t('hero.eyebrow')
+                  .split(/\s*[→←]\s*/)
+                  .map((part, i) => (
+                    <span key={part} className="home-hero__era">
+                      {i ? (
+                        <span className="home-hero__era-arrow" aria-hidden>
+                          →
+                        </span>
+                      ) : null}
+                      {part}
+                    </span>
+                  ))}
+              </Eyebrow>
             </div>
             <HeroTitle text={t('hero.title')} italic={t('hero.italic')} />
             <p className="home-hero__lead">{t('hero.lead')}</p>

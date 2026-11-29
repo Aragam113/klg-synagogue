@@ -24,7 +24,7 @@
   margin-top: 1.6rem;
 }
 .sx-hero__media {
-  max-width: 30rem;
+  max-width: min(26rem, 320px);
   justify-self: end;
   width: 100%;
 }
@@ -352,28 +352,9 @@ html[data-motion='on'] .sx-hero__media {
 .sx-chapter__aside .sx-quote blockquote {
   font-size: clamp(1.4rem, 2.3vw, 2.1rem);
 }
-/* fill: одно фото по высоте текста, кадр обрезается object-fit: cover */
-.sx-chapter__grid--fill {
-  align-items: stretch;
-}
-.sx-chapter__media--fill {
-  position: relative;
-  min-height: 22rem;
-}
-.sx-chapter__media--fill .sx-figure {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-}
-.sx-chapter__media--fill .sx-figure__frame {
-  flex: 1;
-  min-height: 0;
-}
-.sx-chapter__media--fill .arch-wrap,
-.sx-chapter__media--fill .arch {
-  height: 100%;
-}
+/* A single chapter photograph keeps the same round arch as the portrait frames. */
+.sx-chapter__grid--fill { align-items: center; }
+.sx-chapter__media--fill { width: min(100%, 24rem, 320px); justify-self: center; }
 /* pair: две арки рядом; если текст длиннее — пара едет рядом с ним (sticky) */
 .sx-chapter__grid--pair {
   align-items: center;
@@ -396,10 +377,6 @@ html[data-motion='on'] .sx-hero__media {
 }
 .sx-chapter__shot {
   min-width: 0;
-}
-/* Широкий кадр: арка эллипсом, а не полукругом во всю высоту */
-.sx-figure--wide .arch {
-  border-radius: 50% 50% 7px 7px / 30% 30% 7px 7px;
 }
 .sx-timeline {
   list-style: none;
@@ -425,27 +402,40 @@ html[data-motion='on'] .sx-timeline::before {
 .sx-timeline__item {
   position: relative;
   display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: 1rem;
-  padding-block: 0.8rem;
-  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.2rem;
+  border-bottom: 1px solid var(--line);
 }
+.sx-timeline__item--photo { grid-template-columns: 8rem minmax(0, 1fr) 132px; }
 .sx-timeline__item::before {
   content: '';
   position: absolute;
   inset-inline-start: -1.95rem;
-  top: 1.15rem;
-  width: 0.7rem;
-  height: 0.7rem;
+  top: 1.6rem;
+  width: .7rem;
+  height: .7rem;
   border-radius: 50%;
-  background: var(--bg, #1b2b2f);
-  border: 2px solid var(--gold, #b08d57);
+  background: var(--bg);
+  border: 2px solid var(--gold);
 }
-.sx-timeline__date {
-  font-family: var(--font-display, serif);
-  color: var(--gold, #b08d57);
-  font-variant-numeric: tabular-nums;
+.sx-timeline__date { color: var(--gold); font-family: var(--f-ui-md); font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx-timeline__text { margin: 0; max-width: 48rem; }
+.sx-timeline__photo {
+  position: relative;
+  width: 132px;
+  height: 100px;
+  padding: 4px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 6px;
+  background: var(--cream);
+  cursor: zoom-in;
+  transition: border-color .2s, transform .2s;
 }
+.sx-timeline__photo:hover { border-color: var(--gold); transform: translateY(-3px); }
+.sx-timeline__photo img { width: 100%; height: 100%; object-fit: contain; }
+.sx-timeline__photo span { position: absolute; inset-inline-end: 5px; bottom: 5px; background: var(--ink); color: var(--cream); padding: 2px 5px; border-radius: 3px; font-size: 13px; }
 .sx-people {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -513,10 +503,7 @@ html[data-motion='on'] .sx-timeline::before {
   .sx-chapter__media--fill .sx-figure {
     position: static;
   }
-  .sx-chapter__media--fill .arch {
-    height: auto;
-    aspect-ratio: 4 / 3 !important;
-  }
+  .sx-chapter__media--fill .arch { height: auto; }
   .sx-chapter__media--pair {
     position: static;
   }
@@ -529,10 +516,11 @@ html[data-motion='on'] .sx-timeline::before {
   .sx-chapter__shot {
     scroll-snap-align: start;
   }
-  .sx-timeline__item {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.2rem;
-  }
+  .sx-timeline__item { grid-template-columns: minmax(0, 1fr); gap: .5rem 1rem; }
+  .sx-timeline__item--photo { grid-template-columns: minmax(0, 1fr) 88px; }
+  .sx-timeline__item--photo .sx-timeline__date { grid-column: 1; }
+  .sx-timeline__item--photo .sx-timeline__text { grid-column: 1; }
+  .sx-timeline__photo { grid-column: 2; grid-row: 1 / 3; width: 88px; height: 72px; }
   /* на узком экране значение остаётся справа от подписи (раньше flex-wrap уводил
      «200 ₽», «−10%» на отдельную строку влево); длинная подпись переносится сама */
   .sx-facts__row {
@@ -572,4 +560,46 @@ html[data-motion='on'] .sx-timeline::before {
  .sx-hero__grid--media-first .sx-hero__media { order: -1; }
  .sx--compact .sx-hero__media { max-width: 100%; }
  .sx--compact .sx-hero__media .arch { max-height: 22rem; }
+}
+
+/* Editorial controls and contact groups stay separate from the reading area. */
+.sx-hero__media .sx-figure__frame { max-width: 320px; margin-inline: auto; }
+html[data-motion='on'] .sx-figure .arch img { transform: none; }
+.sx-visit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-block: 1.75rem; }
+.sx-action-link { color: var(--light); font-family: var(--f-ui-md); font-size: 1rem; text-underline-offset: .3em; padding-block: .75rem; }
+.sx-visit-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block-start: 1px solid var(--light-30); margin-block-start: 1.75rem; }
+.sx-visit-links a { display: flex; align-items: start; justify-content: space-between; gap: .75rem; padding: 1.2rem 1rem 1.2rem 0; min-height: 44px; font-family: var(--f-ui-md); font-size: 1rem; color: var(--light-80); text-decoration: none; }
+.sx-visit-links a + a { border-inline-start: 1px solid var(--light-12); padding-inline-start: 1rem; }
+.sx-visit-links a:hover { color: var(--light); background: var(--light-12); }
+.sx-visit-links span { color: var(--gold); }
+.sx-contact-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block: 1.75rem .5rem; }
+.sx-contact-line__name { font-family: var(--f-ui-md); white-space: nowrap; }
+.sx-contact-line .sx-phone { margin: 0; }
+.sx-phone > a { display: inline-block; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.sx-sources { margin-block-start: 2.5rem; color: var(--fg-mute); font-size: .85rem; border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+.sx-sources summary, .sx-photo-credits summary { cursor: pointer; width: fit-content; padding-block: .5rem; }
+.sx-sources ul, .sx-photo-credits ul { display: grid; gap: .5rem; list-style: none; padding: 0; overflow-wrap: anywhere; }
+.sx-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+.sx-photo-grid figure { margin: 0; min-width: 0; }
+.sx-photo-open { display: block; width: 100%; padding: 0; border: 0; background: var(--light-12); border-radius: 10px; overflow: hidden; cursor: zoom-in; position: relative; }
+.sx-photo-open img { width: 100%; height: clamp(160px, 16vw, 250px); object-fit: cover; transition: transform .35s; }
+.sx-photo-open:hover img { transform: scale(1.04); }
+.sx-photo-open__zoom { position: absolute; inset-inline-end: 10px; bottom: 10px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--cream); font-size: 16px; }
+.sx-photo-grid figcaption { font-size: .9rem; color: var(--light-80); margin-block-start: .75rem; line-height: 1.4; }
+.sx-gallery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-block-start: 2rem; }
+.sx-gallery-actions > a:not(.btn) { font-size: 1rem; color: var(--light-80); text-underline-offset: .25em; padding-block: .75rem; }
+.sx-photo-credits { margin-block-start: 1.5rem; font-size: .8rem; color: var(--light-60); }
+@media (max-width: 767px) {
+ .sx-visit-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+ .sx-visit-actions .btn { width: 100%; }
+ .sx-action-link { justify-self: center; }
+ .sx-visit-links { grid-template-columns: minmax(0, 1fr); margin-block-start: 1rem; }
+ .sx-visit-links a { padding: 1rem 0; align-items: center; border-block-end: 1px solid var(--light-12); }
+ .sx-visit-links a + a { border-inline-start: 0; padding-inline-start: 0; }
+ .sx-contact-line { gap: .5rem 1rem; }
+ .sx-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+ .sx-photo-open img { height: 145px; }
+ .sx-photo-grid figcaption { font-size: .9rem; }
+ .sx-gallery-actions { align-items: stretch; flex-direction: column; text-align: center; gap: .5rem; }
+ .sx-chapter__media--fill { max-width: 20rem; }
 }

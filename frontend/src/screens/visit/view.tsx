@@ -1,9 +1,9 @@
 import { SRC } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
-import { GHOST_WORDS as GW } from '@/ui/judaica';
-import { Button } from '@/ui/kit';
+import { Button, Link } from '@/ui/kit';
 
-import { Band, CardGrid, Figure, PageHero, QuoteBlock, SectionPage } from '../visit-shared/ui';
+import { PhotoGallery } from '../visit-shared/photo-gallery';
+import { Band, CardGrid, PageHero, QuoteBlock, SectionPage } from '../visit-shared/ui';
 
 import type { VisitViewProps } from './model';
 
@@ -11,37 +11,33 @@ export const VisitView = ({ content, gallery }: VisitViewProps) => {
   const { t } = useLang('sections');
   return (
     <SectionPage titleKey="visit">
-      <PageHero
-        hero={content.hero}
-        photo="nightRiver"
-        watermark={t('brandWatermark')}
-        ghost={[GW.bruchim, GW.shalom, GW.beitKnesset, GW.yerushalayim, GW.kehila, GW.shabbat]}
-      >
-        <div className="btns">
-          <Button variant="gold" href="/visit/excursions" arrow>
-            {t('page.excursions')}
+      <PageHero hero={content.hero} photo="nightRiver" quiet>
+        <div className="sx-visit-actions">
+          <Button variant="gold" href="/visit/excursions/book" arrow>
+            {t('book')}
           </Button>
-          <Button variant="ghost" href="/visit/how-to-get">
-            {t('page.howTo')}
-          </Button>
-          <Button variant="ghost" href="/visit/kosher">
-            {t('page.kosher')}
-          </Button>
-          <Button variant="ghost" href="/schedule">
-            {t('prayerSchedule')}
-          </Button>
+          <Link href="/visit/excursions" className="sx-action-link">
+            {t('tourDetails')} <span aria-hidden>↗</span>
+          </Link>
         </div>
+        <nav className="sx-visit-links" aria-label={t('visitPlan')}>
+          <Link href="/visit/how-to-get">
+            {t('page.howTo')} <span aria-hidden>↗</span>
+          </Link>
+          <Link href="/visit/kosher">
+            {t('page.kosher')} <span aria-hidden>↗</span>
+          </Link>
+          <Link href="/schedule">
+            {t('prayerSchedule')} <span aria-hidden>↗</span>
+          </Link>
+        </nav>
       </PageHero>
       <Band tone="cream">
         <QuoteBlock quote={content.intro} />
         <CardGrid cards={content.cards} />
       </Band>
-      <Band tone="ink" pattern>
-        <div className="sx-gallery">
-          {gallery.map((id) => (
-            <Figure key={id} id={id} />
-          ))}
-        </div>
+      <Band tone="ink" title={t('visitGallery')}>
+        <PhotoGallery ids={gallery} />
       </Band>
       <Band tone="cream" title={t('reviews')}>
         <div className="sx-reviews">

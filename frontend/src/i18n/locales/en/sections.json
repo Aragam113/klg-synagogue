@@ -96,5 +96,13 @@
   "reviewsText": "Read visitors’ experiences of the synagogue on Yandex Maps.",
   "reviewLink": "Read or leave a review",
   "tourHours": "Sunday–Friday, every hour",
-  "payOnSite": "Pay at the synagogue ticket desk"
+  "payOnSite": "Pay at the synagogue ticket desk",
+  "tourDetails": "About the tour",
+  "visitPlan": "Plan your visit",
+  "visitGallery": "Inside and around the synagogue",
+  "galleryAll": "All {{count}} photographs",
+  "galleryAlbums": "Community photo albums",
+  "photoCredits": "Photo credits and licences",
+  "sources": "Information sources",
+  "viewPhoto": "View photo: {{title}}"
 }

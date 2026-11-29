@@ -10,6 +10,8 @@ import { assetUrl } from '@/config/demo';
 
 export interface Photo {
   src: string;
+  /** Focal point for portrait frames; the originals remain unchanged. */
+  position?: string;
   author: string;
   license: string;
   year: string;
@@ -65,16 +67,19 @@ export const PHOTOS: Record<string, Photo> = {
     'The New Synagogue of Königsberg, postcard, 1900',
     'בית הכנסת החדש של קניגסברג, גלויה, 1900'
   ),
-  k1925: photo(
-    'k1925.jpg',
-    'Dankelmann',
-    'Public domain',
-    '1925',
-    'Syna_Konigsberg_-2a-W.jpg',
-    'Синагога на Линденштрассе, 1925',
-    'The synagogue on Lindenstrasse, 1925',
-    'בית הכנסת ברחוב לינדנשטראסה, 1925'
-  ),
+  k1925: {
+    ...photo(
+      'k1925.jpg',
+      'Dankelmann',
+      'Public domain',
+      '1925',
+      'Syna_Konigsberg_-2a-W.jpg',
+      'Синагога на Линденштрассе, 1925',
+      'The synagogue on Lindenstrasse, 1925',
+      'בית הכנסת ברחוב לינדנשטראסה, 1925'
+    ),
+    position: '90% center',
+  },
   honeyBridge: photo(
     'honey-bridge.jpg',
     'Landsmannschaft Ostpreußen e.V.',

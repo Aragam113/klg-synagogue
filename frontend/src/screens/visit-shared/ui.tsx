@@ -47,6 +47,7 @@ export const PageHero = ({
   media,
   mediaFirst,
   watermark,
+  quiet = false,
   children,
 }: {
   hero: Hero;
@@ -54,6 +55,8 @@ export const PageHero = ({
   media?: ReactNode;
   mediaFirst?: boolean;
   watermark?: string;
+  /** Keep the reading area clear of background lettering. */
+  quiet?: boolean;
   /** Слова «Созвездия»: якорь (строка) или весь набор (массив, первое — якорь). */
   ghost?: string | readonly string[];
   /** Ключ узора; по умолчанию — фото + якорь, чтобы у страниц узоры различались. */
@@ -62,20 +65,27 @@ export const PageHero = ({
 }) => {
   const words = heroGhosts(ghost);
   return (
-    <Section tone="deep" pattern={0.05} className="sx-hero" ariaLabel={hero.title}>
-      {watermark ? (
+    <Section
+      tone="deep"
+      pattern={0.05}
+      className={`sx-hero${quiet ? ' sx-hero--quiet' : ''}`}
+      ariaLabel={hero.title}
+    >
+      {watermark && !quiet ? (
         <span className="sx-watermark" aria-hidden>
           {watermark}
         </span>
       ) : null}
-      <GhostField
-        seed={ghostSeed ?? `hero|${photo ?? ''}|${words[0]}`}
-        words={words}
-        tone="dark"
-        titleAt={photo ? 'start' : 'center'}
-        anchor="center"
-        density={{ desk: 6, phone: 1 }}
-      />
+      {!quiet ? (
+        <GhostField
+          seed={ghostSeed ?? `hero|${photo ?? ''}|${words[0]}`}
+          words={words}
+          tone="dark"
+          titleAt={photo ? 'start' : 'center'}
+          anchor="center"
+          density={{ desk: 6, phone: 1 }}
+        />
+      ) : null}
       <Container
         className={`sx-hero__grid ${photo || media ? '' : 'sx-hero__grid--solo'} ${mediaFirst ? 'sx-hero__grid--media-first' : ''}`}
       >
@@ -117,7 +127,7 @@ export const Figure = ({
   return (
     <figure className={`sx-figure ${className}`}>
       <div className="sx-figure__frame">
-        <ArchFrame src={p.src} alt={p.alt[lang]} glow={glow} ratio={ratio} />
+        <ArchFrame src={p.src} alt={p.alt[lang]} position={p.position} glow={glow} ratio={ratio} />
       </div>
       <figcaption className="sx-figure__cap">
         <span>{p.alt[lang]}</span>{' '}
@@ -176,7 +186,7 @@ export const PhoneFact = ({ fact }: { fact: Fact<string> }) => {
   const { t } = useLang('sections');
   return (
     <span className="sx-phone">
-      <Link href={telHref(fact.value)}>{fact.value}</Link> <SourceLink href={fact.src} />
+      <Link href={telHref(fact.value)}>{fact.value}</Link>
       {fact.alt?.length ? (
         <span className="sx-alt">
           {t('otherVariants')}:{' '}
@@ -189,6 +199,33 @@ export const PhoneFact = ({ fact }: { fact: Fact<string> }) => {
         </span>
       ) : null}
     </span>
+  );
+};
+
+/** A contact stays a readable name + telephone group at every width. */
+export const ContactLine = ({ name, fact }: { name: string; fact: Fact<string> }) => (
+  <div className="sx-contact-line">
+    <span className="sx-contact-line__name">{name}</span>
+    <PhoneFact fact={fact} />
+  </div>
+);
+
+/** Fact provenance is available in one quiet, deduplicated list. */
+export const SourceNotes = ({ urls }: { urls: string[] }) => {
+  const { t } = useLang('sections');
+  return (
+    <details className="sx-sources">
+      <summary>{t('sources')}</summary>
+      <ul>
+        {[...new Set(urls)].map((href) => (
+          <li key={href}>
+            <Link href={href}>
+              {new URL(href).hostname.replace(/^www\./, '')} <span aria-hidden>↗</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 };
 

@@ -20,13 +20,14 @@
     "patrons": "Patrons",
     "patronsEmpty": "Confirmed donations will appear here. Thank you for your support.",
     "commonFund": "Community fund",
-    "commonLead": "This form supports the general community fund. To support a particular cause, choose a fundraiser below.",
-    "targeted": "Support a specific cause",
+    "commonLead": "Choose a specific cause to support. The form helps the community as a whole.",
+    "targeted": "Explore fundraisers",
     "loading": "Loading…",
     "loadFailed": "Could not load the list.",
     "retry": "Try again",
     "photoAlt": "A hand placing a banknote in a tzedakah box",
-    "photoCredit": "AI-generated photoillustration"
+    "photoCredit": "AI-generated photoillustration",
+    "formHeading": "Support the community"
   },
   "form": {
     "title": "Donation amount",
