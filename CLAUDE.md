@@ -105,7 +105,7 @@ frontend/e2e/                    # смоуки *.mjs: puppeteer-core + сист
 - Админ контента: `GET|POST /admin/{news,events,fundraisers,programs,departments,albums,photos}`, `GET|PATCH|DELETE …/:id` (списки по 50, фото `?albumId=`); `GET|PUT /admin/settings` (snake_case, `null` удаляет ключ); `POST /admin/uploads` (multipart `file`) → `{url:'/media/<uuid>.webp'}`. Гонка слага → следующий слаг, затем 409 `fields.slug='taken'`.
 - **requests**: `POST /requests/{prayer,excursion,appointment,rabbi-question,help,volunteer}` → `{id}` (`prayerType` misheberah|kaddish|yahrzeit|yizkor; дата экскурсии проверяется через `isClosedForVisits` → `date_closed`/`date_too_soon`); `POST /events/:slug/register` → `{id,eventId,isPaid,seats}`, нехватка → 409 `sold_out`/`not_enough_seats` + `fields.seats='seats_left:N'`; `POST /subscribe` → всегда 200 `{id}` (лимит + honeypot, без Idempotency-Key).
 - Админ заявок: `GET /admin/requests?type&status&page&limit`, `GET|PATCH /admin/requests/:id` (status, adminNote; GET отдаёт `reminder`), `GET /admin/subscribers(.csv)`, `GET /admin/events/:id/registrations(.csv)`, `PATCH /admin/registrations/:id {status}`, `GET /admin/yahrzeits?days=30`.
-- **payments**: `POST /payments` (`@PublicForm`, Idempotency-Key) → `{paymentId, confirmUrl, accessToken}`; `GET /payments/:id?token`; `GET /payments/mode`; `POST /payments/fake/:id/{pay|cancel}?token` (только fake); `POST /recurring/:id/cancel?token`; `GET /dedications?limit`. `:id` — `ParseUUIDPipe` (невалидный → 400).
+- **payments**: `POST /payments` (`@PublicForm`, Idempotency-Key) → `{paymentId, confirmUrl, accessToken}`; `GET /payments/:id?token`; `GET /payments/mode`; `POST /payments/fake/:id/{pay|cancel}?token` (только fake); `POST /recurring/:id/cancel?token`; `GET /dedications?limit`; `GET /supporters?limit&fundraiserSlug&lang` → публичные оплаченные пожертвования (общие и целевые). Имя показывается только при `publishName=true` и `anonymous=false`, посвящение — только после модерации. `:id` — `ParseUUIDPipe` (невалидный → 400).
 - Статус платежа меняет только `PaymentsService.applyNotification(providerPaymentId, 'paid'|'canceled'|'failed')`; `paid` — только из pending/failed; повтор `POST /payments` для регистрации с живым pending возвращает его же. `countPaidDonations()` → `supportersCount`. content↔payments через `forwardRef`.
 - Касса за `PAYMENT_PROVIDER`: `fake` — `confirmUrl='/dev-pay/:id?token=…'`, кнопки страницы идут через тот же `applyNotification`; `real` — заготовка, роняет старт.
 - Админ платежей: `GET /admin/payments?purpose&status&page&limit`, `GET /admin/recurring`, `PATCH /admin/payments/:id/dedication {visible}`.
@@ -115,7 +115,7 @@ frontend/e2e/                    # смоуки *.mjs: puppeteer-core + сист
 ### Схема (jsonb = локализуемое поле)
 
 ```
-news(slug uniq, title/lead/body jsonb, cover, images jsonb '[]', source_url UQ, kind news|announcement, status draft|published, published_at)
+news(slug uniq, title/lead/body jsonb, cover, images jsonb '[]', source_url UQ, kind news|announcement, pinned boolean false, status draft|published, published_at)
 events(slug uniq, title/description/place jsonb, cover, starts_at, ends_at, is_paid, price_tiers jsonb [{until|null, priceRub}], capacity null, status)
 event_registrations(event_id, name, phone, email, seats, status new|confirmed|canceled, payment_id, idempotency_key uniq)
 schedule_template(id=1, weekday/friday/shabbat jsonb {shacharit,mincha,maariv: 'HH:MM'|null}); schedule_overrides(date pk, shacharit, mincha, maariv, note jsonb)
@@ -124,7 +124,7 @@ programs(title/audience/schedule jsonb, contact, cover, sort, published); depart
 albums(slug, title jsonb, cover, sort); photos(album_id, file, caption jsonb, credit, sort)
 requests(type prayer|excursion|appointment|rabbi_question|help|volunteer, payload jsonb, contact_*, status new|in_progress|done|rejected, admin_note, idempotency_key uniq)
 yahrzeit_reminders(request_id, deceased_name, father_name, death_date, hebrew_day, hebrew_month, email, phone, by_email, by_phone)
-payments(purpose donation|prayer|event, amount_rub, fundraiser_id/request_id/registration_id, donor_name, anonymous, email, phone, comment, dedication, dedication_visible, recurring, status pending|paid|canceled|failed, provider_payment_id, access_token, idempotency_key uniq, paid_at)
+payments(purpose donation|prayer|event, amount_rub, fundraiser_id/request_id/registration_id, donor_name, anonymous, publish_name boolean false, email, phone, comment, dedication, dedication_visible, recurring, status pending|paid|canceled|failed, provider_payment_id, access_token, idempotency_key uniq, paid_at)
 recurring_donations(payment_id, amount_rub, email, status active|canceled, cancel_token); subscribers(name, email uniq, lives_in_city); site_settings(key pk, value jsonb)
 ```
 
@@ -196,6 +196,9 @@ recurring_donations(payment_id, amount_rub, email, status active|canceled, cance
 
 ## Подводные камни
 
+- `news.pinned` определяет порядок перед датой публикации; соседние новости используют тот же порядок.
+- На Windows тестовая БД с locale `C` не сопоставляет регистр кириллицы в `ILIKE`; для e2e нужна отдельная UTF-8/ICU БД (`synagogue_test_10`), не рабочая БД.
+
 - Metro на E:\ не видит изменений файлов — после правок перезапускать `expo start`.
 - `start:dev` бэка на E:\ не видит новых файлов — после добавления модулей/файлов перезапускать.
 - PowerShell 5.1 портит UTF-8 (русский, иврит): файлы править Edit/Write или Node; запросы с кириллицей — через Node, не curl.
@@ -212,6 +215,7 @@ recurring_donations(payment_id, amount_rub, email, status active|canceled, cance
 
 - **Своё видео в scroll-сцене**: `cd frontend && npm run build:scrub -- <путь/к/видео.mp4> --from 2 --to 14 --credit "Автор, лицензия"` → заменит кадры, `manifest.json` и портретный набор телефона `t/`, обновит блок в `CREDITS.md`; короткую подпись поправить в `src/i18n/locales/{ru,en,he}/home.json` (`scene.credit`); перезапустить Expo.
 - **Новости из канала**: `cd backend && npm run import:telegram -- --since <дата последнего импорта>`; картинки лягут в `backend/uploads/`.
+- **Уточнения общины**: `docs/community-facts-2026-11-29.md` имеет приоритет перед архивными источниками для контактов и экскурсионного плаката.
 - **Факты сайта**: контакты/часы/цены/транспорт — `frontend/src/config/site.ts` (null в `SITE` → заглушка); тексты разделов — `frontend/src/content/{ru,en,he}/sections.ts`; программы, подразделения, новости-сиды, альбомы, настройки — `backend/src/shared/database/seeds/content.data.ts`; реквизиты/соцсети/телефоны шапки в рантайме — `/admin/settings`.
 - **Где `[ВПИШИ]`**: `frontend/src/config/site.ts`, `frontend/src/content/{ru,en,he}/sections.ts`, `frontend/src/ui/layout/slots/contacts.ts`, `frontend/src/ui/layout/footer.tsx`, `frontend/src/screens/donate/requisites.tsx`, `frontend/src/screens/legal/model.ts`, `backend/src/shared/database/seeds/content.data.ts`; поиск — `grep -rn "ВПИШИ" frontend/src backend/src`.
 
