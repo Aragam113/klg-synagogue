@@ -9,13 +9,14 @@ import { Figure, PageHero, QuoteBlock, SectionPage } from '../visit-shared/ui';
 import { chapterTone, type HistoryViewProps } from './model';
 import { Timeline } from './timeline';
 
+const HERO_GHOSTS = [GW.zachor, GW.beitKnesset, GW.kehila, GW.yerushalayim, GW.torah, GW.emuna];
 const CHAPTER_GHOSTS = [GW.zachor, GW.kehila, GW.emuna, GW.yerushalayim];
 
 export const HistoryView = ({ content: h, chapters, toc }: HistoryViewProps) => {
   const { t } = useLang('sections');
   return (
     <SectionPage titleKey="history">
-      <PageHero hero={h.hero} photo="k1925" quiet>
+      <PageHero hero={h.hero} photo="k1925" ghost={HERO_GHOSTS} quiet>
         <nav className="sx-toc" aria-label={t('toc')}>
           <p className="eyebrow">{t('toc')}</p>
           <ol>

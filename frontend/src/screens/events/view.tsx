@@ -39,18 +39,9 @@ export const EventsView = ({ upcoming, past }: EventsViewProps) => {
       <Section tone="ink" pattern={0.035} grain className="cnt-afisha">
         <GhostField
           seed="events"
-          words={[
-            GHOST_WORDS.chag,
-            GHOST_WORDS.kehila,
-            GHOST_WORDS.shalom,
-            GHOST_WORDS.shabbat,
-            GHOST_WORDS.tfila,
-            GHOST_WORDS.torah,
-            GHOST_WORDS.emuna,
-            GHOST_WORDS.toda,
-          ]}
+          words={[GHOST_WORDS.chag, GHOST_WORDS.kehila]}
           placement="margins"
-          density={{ desk: 8, phone: 4 }}
+          density={{ desk: 2, phone: 2 }}
           tone="dark"
         />
         <Container>

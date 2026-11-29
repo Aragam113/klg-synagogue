@@ -133,18 +133,17 @@ try {
           assert.ok(poster.gap >= 24, label + ': title and cards need breathing room');
           assert.ok(poster.words >= 2 && poster.pattern, label + ': complete afisha background');
         }
-        if (['visit', 'history', 'visit/kosher', 'events', ''].includes(route)) {
-          const lettering = await page.$$eval('.gf--margins .gf-pos', els => els.filter(el => el.getBoundingClientRect().width > 0).map(el => el.textContent));
-          assert.equal(lettering.length, width < 768 ? 4 : 8, label + ': full field of background words');
-          assert.equal(new Set(lettering).size, lettering.length, label + ': varied background vocabulary');
-        }
-        if (['visit', 'history', 'visit/kosher', 'events'].includes(route)) {
-          const overlaps = await page.evaluate(() => [...document.querySelectorAll('.gf--margins .gf-pos')].filter(el => {
-            const word = el.getBoundingClientRect();
-            const content = el.closest('.sec').querySelector('.container')?.getBoundingClientRect();
-            return word.width && content && Math.min(word.right, content.right) > Math.max(word.left, content.left) && Math.min(word.bottom, content.bottom) > Math.max(word.top, content.top);
-          }).map(el => el.textContent));
-          assert.deepEqual(overlaps, [], label + ': lettering stays outside content');
+        if (route === 'visit') {
+          const backdrop = await page.evaluate(() => {
+            const hero = document.querySelector('.sx-hero');
+            const name = hero.querySelector('.sx-watermark');
+            const anchor = hero.querySelector('.gf-anchor');
+            return { name: name?.textContent, shalom: anchor?.textContent, separated: name && anchor && anchor.getBoundingClientRect().top > name.getBoundingClientRect().bottom, rows: hero.querySelector('.gf--margins') !== null };
+          });
+          assert.ok(backdrop.name, label + ': original synagogue name is restored');
+          assert.equal(backdrop.shalom, 'שלום', label + ': original Shalom backdrop');
+          assert.equal(backdrop.rows, false, label + ': free lettering instead of word rows');
+          assert.equal(backdrop.separated, true, label + ': large background inscriptions have space between them');
         }
         checked++;
       }

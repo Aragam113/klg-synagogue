@@ -522,7 +522,7 @@ html[data-motion='on'] .sx-timeline::before {
 .sx--compact .sx-band { padding-block: clamp(2.5rem, 5vw, 4rem); }
 .sx-hero__grid--media-first .sx-hero__media { grid-column: 1; grid-row: 1; max-width: none; width: 100%; }
 .sx-hero__grid--media-first .sx-hero__text { grid-column: 2; }
-.sx-watermark { position: absolute; inset: 1rem 0 auto; font: italic clamp(3rem, 10vw, 10rem)/1.1 var(--f-display); opacity: .045; pointer-events: none; text-align: center; }
+.sx-watermark { position: absolute; inset: .5rem 0 auto; inset-inline-start: 5%; width: 65%; font: italic clamp(3rem, 10vw, 10rem)/1.1 var(--f-display); opacity: .045; pointer-events: none; text-align: start; }
 .sx-faq { border-block-start: 1px solid var(--line); }
 .sx-faq details { padding-block: 1.1rem; border-block-end: 1px solid var(--line); }
 .sx-faq summary { cursor: pointer; font-size: 1.2rem; padding-block: .4rem; }
@@ -579,3 +579,10 @@ html[data-motion='on'] .sx-figure .arch img { transform: none; }
 
 .sx .sx-hero--quiet { padding-block: clamp(6.5rem, 8vw, 9rem) clamp(6rem, 7vw, 8rem); }
 @media (max-width: 767px) { .sx .sx-hero--quiet { padding-block: 5.5rem 5rem; } }
+
+/* Restore the large lettering; separate the Hebrew anchor from the name above it. */
+.sx-hero:has(.sx-watermark) > .gf .gf-anchor { top: 68%; inset-inline-start: 55%; }
+@media (max-width: 767px) {
+ .sx-watermark { width: 90%; }
+ .sx-hero:has(.sx-watermark) > .gf .gf-anchor { top: 58%; inset-inline-start: 70%; }
+}

@@ -359,4 +359,4 @@ html[data-motion='on'] .home-dawn__note { opacity: clamp(0.15, (var(--p) - 0.25)
  .home-hero__era-arrow { display: none; }
 }
 
-/* The hero's lettering is placed in its reserved margins by GhostField. */
+/* The hero uses its original floating Hebrew lettering. */

@@ -1,5 +1,6 @@
 import { SITE } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
+import { GHOST_WORDS as GW } from '@/ui/judaica';
 
 import {
   Band,
@@ -18,7 +19,12 @@ export const KosherView = (p: KosherViewProps) => {
   const k = p.content;
   return (
     <SectionPage titleKey="kosher">
-      <PageHero hero={k.hero} photo="dining" quiet>
+      <PageHero
+        hero={k.hero}
+        photo="dining"
+        ghost={[GW.kasher, GW.shabbat, GW.kehila, GW.chesed, GW.shalom]}
+        quiet
+      >
         <Facts
           rows={[
             [t('days.sunThu'), p.hours.sunThu],

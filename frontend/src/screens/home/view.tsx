@@ -49,16 +49,7 @@ export interface HomeViewProps {
 }
 
 /** «Созвездие» words of the home sections: the first one is the big anchor. */
-const HERO_GHOSTS = [
-  GW.shalom,
-  GW.kehila,
-  GW.torah,
-  GW.shabbat,
-  GW.beitKnesset,
-  GW.yerushalayim,
-  GW.chesed,
-  GW.emuna,
-];
+const HERO_GHOSTS = [GW.shalom, GW.kehila, GW.torah, GW.shabbat, GW.beitKnesset, GW.yerushalayim];
 const WELCOME_GHOSTS = [GW.bruchim, GW.chesed, GW.tzedaka, GW.emuna, GW.kehila, GW.shalom];
 
 /** Marquee words: greetings in the three languages of the site. */
@@ -228,12 +219,7 @@ export const HomeView = ({
     <div className="home" data-home="root">
       {/* 2. Hero */}
       <Section tone="cream" className="home-hero" id="hero">
-        <GhostField
-          seed="home-hero"
-          words={HERO_GHOSTS}
-          placement="margins"
-          density={{ desk: 8, phone: 4 }}
-        />
+        <GhostField seed="home-hero" words={HERO_GHOSTS} />
         <HexPattern opacity={0.04} parallax={-8} />
         <Container>
           <div className="home-hero__inner">

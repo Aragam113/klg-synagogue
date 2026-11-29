@@ -71,7 +71,7 @@ export const PageHero = ({
       className={`sx-hero${quiet ? ' sx-hero--quiet' : ''}`}
       ariaLabel={hero.title}
     >
-      {watermark && !quiet ? (
+      {watermark ? (
         <span className="sx-watermark" aria-hidden>
           {watermark}
         </span>
@@ -82,8 +82,7 @@ export const PageHero = ({
         tone="dark"
         titleAt={photo ? 'start' : 'center'}
         anchor="center"
-        placement={quiet ? 'margins' : 'free'}
-        density={quiet ? { desk: 8, phone: 4 } : { desk: 6, phone: 1 }}
+        density={{ desk: 6, phone: 1 }}
       />
       <Container
         className={`sx-hero__grid ${photo || media ? '' : 'sx-hero__grid--solo'} ${mediaFirst ? 'sx-hero__grid--media-first' : ''}`}
