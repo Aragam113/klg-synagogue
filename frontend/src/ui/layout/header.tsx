@@ -119,7 +119,11 @@ export const SiteHeader = () => {
         ))}
       </nav>
       <div className="hdr__tools">
-        <Link href="/donate" className="hdr__donate">
+        <Link
+          href="/donate"
+          className="hdr__donate"
+          ariaCurrent={isActivePath(pathname, '/donate')}
+        >
           {t('nav.donate')}
         </Link>
         <div className="hdr__today">
