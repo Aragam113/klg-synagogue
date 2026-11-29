@@ -1,7 +1,7 @@
 import { useLang } from '@/i18n/use-lang';
 import { formatRub } from '@/screens/events/content-model';
 import type { Supporter } from '@/store/api/payments';
-import { Link, Title } from '@/ui/kit';
+import { DemoBadge, Link, Title } from '@/ui/kit';
 
 export const Supporters = ({
   items,
@@ -17,9 +17,14 @@ export const Supporters = ({
   const { t, lang } = useLang('payments');
   if (!loading && !failed && !items.length)
     return <p className="don-supporters-empty">{t('donate.patronsEmpty')}</p>;
+  const hasExamples = items.some((p) => p.id.startsWith('demo-'));
   return (
     <section className="don-supporters" aria-label={t('donate.patrons')}>
-      <Title as="h2" size="sm" text={t('donate.patrons')} />
+      <div className="don-supporters__head">
+        <Title as="h2" size="sm" text={t('donate.patrons')} />
+        {hasExamples ? <DemoBadge slug="demo-supporters" /> : null}
+      </div>
+      {hasExamples ? <p className="don-supporters__note">{t('donate.patronsDemo')}</p> : null}
       <div
         className="don-supporters__scroll"
         data-lenis-prevent

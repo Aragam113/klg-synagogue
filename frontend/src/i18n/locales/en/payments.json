@@ -27,7 +27,8 @@
     "retry": "Try again",
     "photoAlt": "A hand placing a banknote in a tzedakah box",
     "photoCredit": "AI-generated photoillustration",
-    "formHeading": "Support the community"
+    "formHeading": "Support the community",
+    "patronsDemo": "Examples of recent donations. Names, amounts and dedications are fictional."
   },
   "form": {
     "title": "Donation amount",

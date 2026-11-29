@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "id": "demo-supporter-01",
+    "name": "David L.",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": "With thanks to the community for a warm welcome.",
+    "date": "2026-11-29T10:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-02",
+    "name": "The Rosen family",
+    "anonymous": false,
+    "amountRub": 18000,
+    "text": "May the children enjoy a summer of discovery and new friendships.",
+    "date": "2026-11-28T17:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "A holiday camp for children"
+    }
+  },
+  {
+    "id": "demo-supporter-03",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 3600,
+    "text": "In loving memory of our parents.",
+    "date": "2026-11-28T00:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-04",
+    "name": "Michael and Anna K.",
+    "anonymous": false,
+    "amountRub": 5400,
+    "text": "So everyone in the prayer hall can have a siddur.",
+    "date": "2026-11-27T07:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "New siddurim for the prayer hall"
+    }
+  },
+  {
+    "id": "demo-supporter-05",
+    "name": "Sarah B.",
+    "anonymous": false,
+    "amountRub": 18000,
+    "text": "In honour of the birth of our granddaughter.",
+    "date": "2026-11-26T14:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-06",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 3600,
+    "text": "For children’s activities and celebrations.",
+    "date": "2026-11-25T21:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "A holiday camp for children"
+    }
+  },
+  {
+    "id": "demo-supporter-07",
+    "name": "The Levi family",
+    "anonymous": false,
+    "amountRub": 10000,
+    "text": "Wishing health and peace to every family in the community.",
+    "date": "2026-11-25T04:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "A holiday camp for children"
+    }
+  },
+  {
+    "id": "demo-supporter-08",
+    "name": "Alexander M.",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": null,
+    "date": "2026-11-24T11:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "New siddurim for the prayer hall"
+    }
+  },
+  {
+    "id": "demo-supporter-09",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 5000,
+    "text": "May every home have warmth and a festive meal.",
+    "date": "2026-11-23T18:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-prazdnichnye-nabory",
+      "title": "Holiday food parcels for the elderly"
+    }
+  },
+  {
+    "id": "demo-supporter-10",
+    "name": "Rivka S.",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": "With thanks for the lessons and support.",
+    "date": "2026-11-23T01:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "New siddurim for the prayer hall"
+    }
+  },
+  {
+    "id": "demo-supporter-11",
+    "name": "Daniel V.",
+    "anonymous": false,
+    "amountRub": 5400,
+    "text": "In honour of our wedding anniversary.",
+    "date": "2026-11-22T08:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "A holiday camp for children"
+    }
+  },
+  {
+    "id": "demo-supporter-12",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 180,
+    "text": null,
+    "date": "2026-11-21T15:00:00.000Z",
+    "fundraiser": null
+  }
+]

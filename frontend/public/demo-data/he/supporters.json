@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "id": "demo-supporter-01",
+    "name": "דוד ל׳",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": "בתודה לקהילה על קבלת הפנים החמה.",
+    "date": "2026-11-29T10:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-02",
+    "name": "משפחת רוזן",
+    "anonymous": false,
+    "amountRub": 18000,
+    "text": "שיהיה לילדים קיץ מלא גילויים וחברויות חדשות.",
+    "date": "2026-11-28T17:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "מחנה חופשה לילדים"
+    }
+  },
+  {
+    "id": "demo-supporter-03",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 3600,
+    "text": "לזכר הורינו האהובים.",
+    "date": "2026-11-28T00:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-04",
+    "name": "מיכאל ואנה ק׳",
+    "anonymous": false,
+    "amountRub": 5400,
+    "text": "כדי שלכל מתפלל יהיה סידור.",
+    "date": "2026-11-27T07:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "סידורים חדשים לאולם התפילה"
+    }
+  },
+  {
+    "id": "demo-supporter-05",
+    "name": "שרה ב׳",
+    "anonymous": false,
+    "amountRub": 18000,
+    "text": "לכבוד הולדת נכדתנו.",
+    "date": "2026-11-26T14:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-06",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 3600,
+    "text": "לפעילויות ולחגיגות לילדי הקהילה.",
+    "date": "2026-11-25T21:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "מחנה חופשה לילדים"
+    }
+  },
+  {
+    "id": "demo-supporter-07",
+    "name": "משפחת לוי",
+    "anonymous": false,
+    "amountRub": 10000,
+    "text": "בריאות ושלום לכל משפחות הקהילה.",
+    "date": "2026-11-25T04:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "מחנה חופשה לילדים"
+    }
+  },
+  {
+    "id": "demo-supporter-08",
+    "name": "אלכסנדר מ׳",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": null,
+    "date": "2026-11-24T11:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "סידורים חדשים לאולם התפילה"
+    }
+  },
+  {
+    "id": "demo-supporter-09",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 5000,
+    "text": "שבכל בית יהיו חום וסעודת חג.",
+    "date": "2026-11-23T18:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-prazdnichnye-nabory",
+      "title": "סלי חג לקשישים"
+    }
+  },
+  {
+    "id": "demo-supporter-10",
+    "name": "רבקה ס׳",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": "בתודה על השיעורים והתמיכה.",
+    "date": "2026-11-23T01:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "סידורים חדשים לאולם התפילה"
+    }
+  },
+  {
+    "id": "demo-supporter-11",
+    "name": "דניאל ו׳",
+    "anonymous": false,
+    "amountRub": 5400,
+    "text": "לכבוד יום הנישואין שלנו.",
+    "date": "2026-11-22T08:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "מחנה חופשה לילדים"
+    }
+  },
+  {
+    "id": "demo-supporter-12",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 180,
+    "text": null,
+    "date": "2026-11-21T15:00:00.000Z",
+    "fundraiser": null
+  }
+]

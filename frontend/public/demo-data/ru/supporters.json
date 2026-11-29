@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "id": "demo-supporter-01",
+    "name": "Давид Л.",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": "С благодарностью общине за тёплый приём.",
+    "date": "2026-11-29T10:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-02",
+    "name": "Семья Розен",
+    "anonymous": false,
+    "amountRub": 18000,
+    "text": "Пусть у детей будет лето, полное открытий и новых друзей.",
+    "date": "2026-11-28T17:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "Детский лагерь на каникулах"
+    }
+  },
+  {
+    "id": "demo-supporter-03",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 3600,
+    "text": "В добрую память о родителях.",
+    "date": "2026-11-28T00:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-04",
+    "name": "Михаил и Анна К.",
+    "anonymous": false,
+    "amountRub": 5400,
+    "text": "Чтобы у каждого в молитвенном зале был свой сидур.",
+    "date": "2026-11-27T07:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "Новые сидуры для молитвенного зала"
+    }
+  },
+  {
+    "id": "demo-supporter-05",
+    "name": "Сара Б.",
+    "anonymous": false,
+    "amountRub": 18000,
+    "text": "В честь рождения внучки.",
+    "date": "2026-11-26T14:00:00.000Z",
+    "fundraiser": null
+  },
+  {
+    "id": "demo-supporter-06",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 3600,
+    "text": "На занятия и праздники для детей.",
+    "date": "2026-11-25T21:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "Детский лагерь на каникулах"
+    }
+  },
+  {
+    "id": "demo-supporter-07",
+    "name": "Семья Леви",
+    "anonymous": false,
+    "amountRub": 10000,
+    "text": "Здоровья и мира всем семьям общины.",
+    "date": "2026-11-25T04:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "Детский лагерь на каникулах"
+    }
+  },
+  {
+    "id": "demo-supporter-08",
+    "name": "Александр М.",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": null,
+    "date": "2026-11-24T11:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "Новые сидуры для молитвенного зала"
+    }
+  },
+  {
+    "id": "demo-supporter-09",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 5000,
+    "text": "Пусть в каждом доме будет тепло и праздничный стол.",
+    "date": "2026-11-23T18:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-prazdnichnye-nabory",
+      "title": "Праздничные наборы для пожилых"
+    }
+  },
+  {
+    "id": "demo-supporter-10",
+    "name": "Ривка С.",
+    "anonymous": false,
+    "amountRub": 1800,
+    "text": "С благодарностью за уроки и поддержку.",
+    "date": "2026-11-23T01:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-sidury",
+      "title": "Новые сидуры для молитвенного зала"
+    }
+  },
+  {
+    "id": "demo-supporter-11",
+    "name": "Даниэль В.",
+    "anonymous": false,
+    "amountRub": 5400,
+    "text": "В честь годовщины нашей семьи.",
+    "date": "2026-11-22T08:00:00.000Z",
+    "fundraiser": {
+      "slug": "demo-detskiy-lager",
+      "title": "Детский лагерь на каникулах"
+    }
+  },
+  {
+    "id": "demo-supporter-12",
+    "name": null,
+    "anonymous": true,
+    "amountRub": 180,
+    "text": null,
+    "date": "2026-11-21T15:00:00.000Z",
+    "fundraiser": null
+  }
+]

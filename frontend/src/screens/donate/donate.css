@@ -272,3 +272,9 @@
 @media(max-width: 767px) { .don-photo img { height: 11rem; } }
 
 @media (max-width: 520px) { .don-target { gap: 1rem; } .don-intro { gap: 1.25rem; } }
+
+.don-supporters__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; }
+.don-supporters__head .title { margin: 0; }
+.don-supporters__note { color: var(--fg-mute); font-size: .85rem; line-height: 1.5; }
+.don-supporters li strong { min-width: 0; overflow-wrap: anywhere; }
+.don-supporters li b { flex-shrink: 0; white-space: nowrap; }
