@@ -249,7 +249,7 @@
 
 .don-supporters { margin: 0; padding-block-start: 1.5rem; border-block-start: 1px solid var(--line); }
 .don-supporters .title { margin: 0 0 .75rem; }
-.don-supporters__scroll { max-height: 23rem; overflow-y: auto; overscroll-behavior: contain; padding-block: .25rem; font-size: 1rem; }
+.don-supporters__scroll { max-height: 23rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding-block: .25rem; padding-inline-end: .75rem; font-size: 1rem; }
 .don-supporters ul { list-style: none; padding: 0; margin: 0; }
 .don-supporters li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .don-supporters li:last-child { border: 0; }
