@@ -113,3 +113,13 @@ html[data-anim='on'] [data-revealed] .cnt-progress span { transform: scaleX(1); 
  .news-grid .cnt-lead { font-size: .85rem; -webkit-line-clamp: 2; }
  .news-grid__latest .card__title { font-size: 1.7rem; }
 }
+
+/* The title, decorative lettering and event cards occupy separate bands. */
+.cnt-afisha { padding-block: clamp(7rem, 8vw, 9rem) clamp(6rem, 7vw, 8rem); }
+.cnt-afisha__head { margin-block-end: clamp(2.5rem, 4vw, 4rem); }
+.cnt-afisha__head .title { max-width: 100%; }
+.cnt-afisha .cnt-card { background: color-mix(in srgb, var(--ink) 94%, var(--cream)); }
+.cnt-afisha [data-testid='events-upcoming'] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
+.cnt-afisha .card__media { aspect-ratio: 16 / 9; max-height: 20rem; }
+.cnt-afisha.sec--grain::after { z-index: 0; opacity: .1; }
+@media (max-width: 767px) { .cnt-afisha { padding-block: 5.5rem 5rem; } }

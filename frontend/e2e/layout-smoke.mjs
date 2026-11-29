@@ -23,7 +23,7 @@ try {
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
     for (const lang of ['ru', 'en', 'he']) {
-      for (const route of ['', 'donate', 'visit', 'history', 'visit/kosher']) {
+      for (const route of ['', 'donate', 'visit', 'history', 'visit/kosher', 'events']) {
         const label = (route || 'home') + ' / ' + lang + ' / ' + width;
         await page.goto(BASE + route + '?lang=' + lang, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.hdr');
@@ -31,10 +31,12 @@ try {
         await page.evaluate(() => document.fonts.ready);
         const layout = await page.evaluate(() => ({
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
-          quietWords: document.querySelectorAll('.sx-hero--quiet .gf, .sx-hero--quiet .sx-watermark').length,
+          quietWords: document.querySelectorAll('.sx-hero--quiet .gf-w').length,
         }));
         assert.equal(layout.overflow, false, label + ': horizontal overflow');
-        assert.equal(layout.quietWords, 0, label + ': words behind the reading area');
+        if (['visit', 'history', 'visit/kosher'].includes(route)) assert.ok(layout.quietWords > 0, label + ': background lettering is preserved');
+        const supportCaps = await page.$eval('.hdr__link--donate', el => getComputedStyle(el).textTransform);
+        assert.equal(supportCaps, 'uppercase', label + ': support action matches navigation');
         if (route === 'visit') {
           assert.equal(await page.$$eval('[data-visit-gallery] img', (images) => images.length), 6, label + ': more than three initial pictures');
           if ((width === 390 || width === 1440) && lang === 'ru') {
@@ -53,14 +55,26 @@ try {
         }
         if (route === 'history') {
           const history = await page.evaluate(() => ({
-            thumbs: [...document.querySelectorAll('.sx-timeline__photo')].map((el) => ({ w: el.clientWidth, h: el.clientHeight })),
+            choices: document.querySelectorAll('.sx-timeline__choose').length,
+            thumbs: [...document.querySelectorAll('.sx-timeline__photo')].filter(el => el.getBoundingClientRect().width > 0).map((el) => ({ w: el.clientWidth, h: el.clientHeight })),
             arch: (() => { const el = document.querySelector('#opening .arch'); return el.clientHeight / el.clientWidth; })(),
             missingAnchors: [...document.querySelectorAll('.sx-toc a')].filter((a) => !document.querySelector(a.getAttribute('href'))).length,
           }));
-          assert.equal(history.thumbs.length, 3, label + ': illustrated milestones');
-          assert.ok(history.thumbs.every((el) => el.w <= 132 && el.h <= 100), label + ': oversized timeline pictures');
+          assert.equal(history.choices, 3, label + ': illustrated milestones');
+          assert.equal(history.thumbs.length, 1, label + ': one linked archive preview');
+          assert.ok(history.thumbs.every((el) => el.w <= 320 && el.h <= 240), label + ': bounded archive photograph');
           assert.ok(history.arch > 1.25, label + ': consistent portrait arch');
           assert.equal(history.missingAnchors, 0, label + ': chapter navigation');
+          if ((width === 390 || width === 1440) && lang === 'ru') {
+            const choices = await page.$$('.sx-timeline__choose');
+            await choices[1].click();
+            assert.equal(await choices[1].evaluate(el => el.getAttribute('data-selected')), 'true', label + ': selected event controls the photograph');
+            const visiblePhotos = await page.$$('.sx-timeline__photo');
+            for (const el of visiblePhotos) { if ((await el.boundingBox())?.width > 0) { await el.click(); break; } }
+            await page.waitForSelector('.lbx');
+            assert.match(await page.$eval('.lbx__count', el => el.textContent), /2\s*\/\s*3/, label + ': selected archive opens in viewer');
+            await page.keyboard.press('Escape');
+          }
           if (width === 390 && lang === 'he') {
             await page.click('.sx-timeline__photo');
             await page.waitForSelector('.lbx');
@@ -77,11 +91,20 @@ try {
             const lead = intro.querySelector('.lead').getBoundingClientRect();
             const photo = intro.querySelector('.don-photo').getBoundingClientRect();
             const targets = intro.querySelector('.don-target').getBoundingClientRect();
-            const patrons = intro.querySelector('.don-supporters').getBoundingClientRect();
+            const patrons = intro.querySelector('.don-supporters, .don-supporters-empty').getBoundingClientRect();
             return { separated: title.bottom <= lead.top && lead.bottom <= photo.top && photo.bottom <= targets.top && targets.bottom <= patrons.top, zeroCounter: document.querySelector('[data-supporters-count="0"]') !== null };
           });
           assert.equal(donation.separated, true, label + ': donation content overlaps');
           assert.equal(donation.zeroCounter, false, label + ': empty counter badge');
+          const pathBefore = await page.evaluate(() => location.pathname);
+          await page.click('a.don-target');
+          assert.equal(await page.evaluate(() => location.pathname), pathBefore, label + ': fundraising anchor stays on this page');
+          await page.waitForFunction(() => {
+            const title = document.querySelector('#fundraisers h2')?.getBoundingClientRect();
+            const header = document.querySelector('.hdr').getBoundingClientRect();
+            return title && title.top >= header.bottom && title.top < innerHeight * .65;
+          }, { timeout: 5000 });
+          assert.equal(await page.evaluate(() => location.hash), '#fundraisers', label + ': fundraising destination');
         }
         if (route === 'visit/kosher') {
           assert.equal(await page.$('.sx-hero .sx-src'), null, label + ': inline source clutter');
@@ -101,6 +124,24 @@ try {
             return { centred: Math.abs((icon.left + icon.width / 2) - (group.left + group.width / 2)) < 1, above: icon.bottom < cities[0].top, separate: cities[0].right <= cities[1].left || cities[1].right <= cities[0].left };
           });
           assert.equal(hero.centred && hero.above && hero.separate, true, label + ': mobile mark and city line');
+        }
+        if (route === 'events') {
+          await page.waitForSelector('[data-testid="events-upcoming"] .cnt-card');
+          const poster = await page.evaluate(() => ({
+            gap: document.querySelector('[data-testid="events-upcoming"]').getBoundingClientRect().top - document.querySelector('.cnt-afisha__head').getBoundingClientRect().bottom,
+            words: document.querySelectorAll('.cnt-afisha .gf-w').length,
+            pattern: !!document.querySelector('.cnt-afisha .hexpattern'),
+          }));
+          assert.ok(poster.gap >= 24, label + ': title and cards need breathing room');
+          assert.ok(poster.words >= 2 && poster.pattern, label + ': complete afisha background');
+        }
+        if (['visit', 'history', 'visit/kosher', 'events'].includes(route)) {
+          const overlaps = await page.evaluate(() => [...document.querySelectorAll('.gf--margins .gf-pos')].filter(el => {
+            const word = el.getBoundingClientRect();
+            const content = el.closest('.sec').querySelector('.container')?.getBoundingClientRect();
+            return word.width && content && Math.min(word.right, content.right) > Math.max(word.left, content.left) && Math.min(word.bottom, content.bottom) > Math.max(word.top, content.top);
+          }).map(el => el.textContent));
+          assert.deepEqual(overlaps, [], label + ': lettering stays outside content');
         }
         checked++;
       }

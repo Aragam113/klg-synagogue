@@ -17,6 +17,8 @@ export interface GhostFieldProps {
   titleAt?: GhostTitleAt;
   /** Big anchor word: `free` side opposite the title (default) or `center` backdrop. */
   anchor?: GhostAnchor;
+  /** Place the words in reserved top/bottom margins, outside the reading area. */
+  placement?: 'free' | 'margins';
 }
 
 /**
@@ -31,10 +33,15 @@ export const GhostField = ({
   tone,
   titleAt = 'center',
   anchor,
+  placement = 'free',
 }: GhostFieldProps) => {
   const layout = ghostLayout({ seed, words, density, titleAt, anchor });
   return (
-    <div className={`gf${tone ? ` gf--${tone}` : ''}`} aria-hidden data-ghost={seed}>
+    <div
+      className={`gf${tone ? ` gf--${tone}` : ''}${placement === 'margins' ? ' gf--margins' : ''}`}
+      aria-hidden
+      data-ghost={seed}
+    >
       {layout.map((w, i) => (
         <span
           key={i}

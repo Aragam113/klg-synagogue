@@ -38,6 +38,7 @@ export const Link = ({
     if (
       ext ||
       isExternal(href) ||
+      href.startsWith('#') ||
       e.defaultPrevented ||
       e.button !== 0 ||
       e.metaKey ||

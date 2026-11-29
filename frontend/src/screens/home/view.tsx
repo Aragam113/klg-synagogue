@@ -219,7 +219,12 @@ export const HomeView = ({
     <div className="home" data-home="root">
       {/* 2. Hero */}
       <Section tone="cream" className="home-hero" id="hero">
-        <GhostField seed="home-hero" words={HERO_GHOSTS} />
+        <GhostField
+          seed="home-hero"
+          words={HERO_GHOSTS}
+          placement="margins"
+          density={{ desk: 2, phone: 1 }}
+        />
         <HexPattern opacity={0.04} parallax={-8} />
         <Container>
           <div className="home-hero__inner">

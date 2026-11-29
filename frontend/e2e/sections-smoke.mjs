@@ -137,7 +137,7 @@ try {
         check(top.h1.length > 0, `${tag}: h1`);
         check(top.tel.includes('tel:+79062381830'), `${tag}: header phone`, top.tel.join(','));
         if (!NO_HERO.has(path)) {
-          check(top.hex && (top.quiet ? !top.ghost : top.ghost), `${tag}: hero ornament respects the reading area`);
+          check(top.hex && top.ghost, `${tag}: hero ornament respects the reading area`);
           const under = await ghostUnderTitle(page);
           check(under.length === 0, `${tag}: ghost words clear of the titles`, under.join('; '));
         }

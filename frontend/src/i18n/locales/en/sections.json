@@ -104,5 +104,7 @@
   "galleryAlbums": "Community photo albums",
   "photoCredits": "Photo credits and licences",
   "sources": "Information sources",
-  "viewPhoto": "View photo: {{title}}"
+  "viewPhoto": "View photo: {{title}}",
+  "timelinePhoto": "View photograph",
+  "timelineArchive": "Photo archive"
 }

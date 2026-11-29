@@ -15,6 +15,8 @@ export const Supporters = ({
   onRetry?: () => void;
 }) => {
   const { t, lang } = useLang('payments');
+  if (!loading && !failed && !items.length)
+    return <p className="don-supporters-empty">{t('donate.patronsEmpty')}</p>;
   return (
     <section className="don-supporters" aria-label={t('donate.patrons')}>
       <Title as="h2" size="sm" text={t('donate.patrons')} />

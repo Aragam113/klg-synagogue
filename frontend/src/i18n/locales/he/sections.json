@@ -104,5 +104,7 @@
   "galleryAlbums": "אלבומי הקהילה",
   "photoCredits": "צלמים ורישיונות",
   "sources": "מקורות מידע",
-  "viewPhoto": "פתיחת תמונה: {{title}}"
+  "viewPhoto": "פתיחת תמונה: {{title}}",
+  "timelinePhoto": "צפייה בתצלום",
+  "timelineArchive": "ארכיון תצלומים"
 }

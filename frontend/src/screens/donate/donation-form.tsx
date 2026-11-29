@@ -35,6 +35,30 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
   const isDonation = ctx.purpose === 'donation';
   const isEvent = ctx.purpose === 'event';
 
+  const optionalFields = (
+    <>
+      <Field
+        name="dedication"
+        maxLength={200}
+        multiline
+        label={t('form.dedication')}
+        hint={`${t('form.dedicationHint')} ${v.dedication.length}/200`}
+        value={v.dedication}
+        onChangeText={set('dedication')}
+        error={e('dedication')}
+      />
+      <Field
+        name="comment"
+        multiline
+        label={t('form.comment')}
+        hint={t('form.commentHint')}
+        value={v.comment}
+        onChangeText={set('comment')}
+        error={e('comment')}
+      />
+    </>
+  );
+
   return (
     <div className="don-form" data-donation-form>
       {isDonation ? (
@@ -133,25 +157,14 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
                 error={e('donorName')}
               />
             ) : null}
-            <Field
-              name="dedication"
-              maxLength={200}
-              multiline
-              label={t('form.dedication')}
-              hint={`${t('form.dedicationHint')} ${v.dedication.length}/200`}
-              value={v.dedication}
-              onChangeText={set('dedication')}
-              error={e('dedication')}
-            />
-            <Field
-              name="comment"
-              multiline
-              label={t('form.comment')}
-              hint={t('form.commentHint')}
-              value={v.comment}
-              onChangeText={set('comment')}
-              error={e('comment')}
-            />
+            {isDonation ? (
+              <details className="don-options">
+                <summary>{t('form.optionalDetails')}</summary>
+                <div className="don-options__fields">{optionalFields}</div>
+              </details>
+            ) : (
+              optionalFields
+            )}
           </fieldset>
         ) : null}
 

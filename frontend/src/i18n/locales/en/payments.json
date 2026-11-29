@@ -20,7 +20,7 @@
     "patrons": "Patrons",
     "patronsEmpty": "Confirmed donations will appear here. Thank you for your support.",
     "commonFund": "Community fund",
-    "commonLead": "Choose a specific cause to support. The form helps the community as a whole.",
+    "commonLead": "Choose the cause you would like to support.",
     "targeted": "Explore fundraisers",
     "loading": "Loading…",
     "loadFailed": "Could not load the list.",
@@ -53,7 +53,8 @@
     "eventTotal": "{{seats}} × {{price}} = {{total}}",
     "eventNote": "The final amount is calculated at checkout using today's ticket price.",
     "patrons": "Patrons",
-    "publicName": "Choosing “In my name” allows your name and donation amount to appear in the patrons list. You can donate anonymously. Dedications are published after review."
+    "publicName": "Choosing “In my name” allows your name and donation amount to appear in the patrons list. You can donate anonymously. Dedications are published after review.",
+    "optionalDetails": "Dedication and comment"
   },
   "slot": {
     "prayer": "Donation for the prayer",

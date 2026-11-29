@@ -104,5 +104,7 @@
   "galleryAlbums": "Фотоальбомы общины",
   "photoCredits": "Авторы и лицензии фотографий",
   "sources": "Источники информации",
-  "viewPhoto": "Открыть фото: {{title}}"
+  "viewPhoto": "Открыть фото: {{title}}",
+  "timelinePhoto": "Смотреть фото",
+  "timelineArchive": "Фотоархив"
 }

@@ -76,16 +76,15 @@ export const PageHero = ({
           {watermark}
         </span>
       ) : null}
-      {!quiet ? (
-        <GhostField
-          seed={ghostSeed ?? `hero|${photo ?? ''}|${words[0]}`}
-          words={words}
-          tone="dark"
-          titleAt={photo ? 'start' : 'center'}
-          anchor="center"
-          density={{ desk: 6, phone: 1 }}
-        />
-      ) : null}
+      <GhostField
+        seed={ghostSeed ?? `hero|${photo ?? ''}|${words[0]}`}
+        words={words}
+        tone="dark"
+        titleAt={photo ? 'start' : 'center'}
+        anchor="center"
+        placement={quiet ? 'margins' : 'free'}
+        density={quiet ? { desk: 2, phone: 2 } : { desk: 6, phone: 1 }}
+      />
       <Container
         className={`sx-hero__grid ${photo || media ? '' : 'sx-hero__grid--solo'} ${mediaFirst ? 'sx-hero__grid--media-first' : ''}`}
       >

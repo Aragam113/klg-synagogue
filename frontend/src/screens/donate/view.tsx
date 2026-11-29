@@ -3,7 +3,7 @@ import { useLang } from '@/i18n/use-lang';
 import { FundraiserCard } from '@/screens/events/cards';
 import '@/screens/events/styles';
 import { Rosette } from '@/ui/judaica';
-import { Button, Container, ErrorBox, Eyebrow, Page, Section, Text, Title } from '@/ui/kit';
+import { Arrow, Container, ErrorBox, Eyebrow, Link, Page, Section, Text, Title } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
 
 import { DonationForm } from './donation-form';
@@ -55,26 +55,27 @@ export const DonateView = ({
                   {t('donate.counter', { count: supportersCount })}
                 </p>
               ) : null}
-              <aside className="don-target">
-                <Eyebrow>{t('donate.fundraisers')}</Eyebrow>
-                <p>{t('donate.commonLead')}</p>
-                <Button href="#fundraisers" variant="ghost" arrow>
-                  {t('donate.targeted')}
-                </Button>
-              </aside>
+              <Link href="#fundraisers" className="don-target">
+                <span className="don-target__body">
+                  <strong>{t('donate.fundraisers')}</strong>
+                  <span>{t('donate.commonLead')}</span>
+                  <span className="don-target__action">{t('donate.targeted')}</span>
+                </span>
+                <span className="don-target__arrow">
+                  <Arrow />
+                </span>
+              </Link>
               <Supporters
                 items={supporters}
                 loading={supportersLoading}
                 failed={supportersFailed}
                 onRetry={onSupportersRetry}
               />
+              <Requisites requisites={requisites} />
               {testMode ? <p className="don-test">{t('donate.testMode')}</p> : null}
             </Reveal>
             <Reveal delay={0.12} className="don-hero__form">
               <DonationForm ctx={{ purpose: 'donation' }} />
-            </Reveal>
-            <Reveal className="don-aside-req">
-              <Requisites requisites={requisites} />
             </Reveal>
           </div>
         </Container>

@@ -1,4 +1,5 @@
 import { useLang } from '@/i18n/use-lang';
+import { GhostField, GHOST_WORDS } from '@/ui/judaica';
 import { Button, Container, Empty, ErrorBox, Eyebrow, Page, Section, Title } from '@/ui/kit';
 import { SubscribeForm } from '@/ui/layout/slots/subscribe-form';
 import { Reveal } from '@/ui/motion';
@@ -35,9 +36,16 @@ export const EventsView = ({ upcoming, past }: EventsViewProps) => {
   const noUpcoming = !upcoming.loading && !upcoming.error && upcoming.items.length === 0;
   return (
     <Page title={`${t('events.eyebrow')}`}>
-      <Section tone="ink" grain className="cnt-afisha">
+      <Section tone="ink" pattern={0.035} grain className="cnt-afisha">
+        <GhostField
+          seed="events"
+          words={[GHOST_WORDS.chag, GHOST_WORDS.kehila]}
+          placement="margins"
+          density={{ desk: 2, phone: 2 }}
+          tone="dark"
+        />
         <Container>
-          <Reveal>
+          <Reveal className="cnt-afisha__head">
             <Eyebrow>{t('events.eyebrow')}</Eyebrow>
             <Title
               as="h1"
