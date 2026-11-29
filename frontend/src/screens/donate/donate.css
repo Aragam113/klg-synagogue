@@ -31,9 +31,6 @@
 .don-target__action { margin-block-start: .25rem; font-family: var(--f-ui-md); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
 .don-target__arrow { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--gold); border: 1px solid var(--gold); transition: background .2s, color .2s; }
 .don-target:hover .don-target__arrow { background: var(--gold); color: var(--cream); }
-.don-options { border-block-start: 1px solid var(--line); padding-block-start: .75rem; }
-.don-options summary { cursor: pointer; font-family: var(--f-ui-md); padding-block: .5rem; }
-.don-options__fields { display: grid; gap: 1rem; margin-block-start: 1rem; }
 .don-form textarea { min-height: 6rem; }
 .don-supporters-empty { margin: 0; font-size: max(13px, .9rem); line-height: 1.5; color: var(--fg-mute); }
 .don-intro .don-req { padding: 1.25rem 0 0; border: 0; border-block-start: 1px solid var(--line); border-radius: 0; }

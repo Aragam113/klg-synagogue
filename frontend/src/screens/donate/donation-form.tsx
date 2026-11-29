@@ -157,14 +157,7 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
                 error={e('donorName')}
               />
             ) : null}
-            {isDonation ? (
-              <details className="don-options">
-                <summary>{t('form.optionalDetails')}</summary>
-                <div className="don-options__fields">{optionalFields}</div>
-              </details>
-            ) : (
-              optionalFields
-            )}
+            {optionalFields}
           </fieldset>
         ) : null}
 

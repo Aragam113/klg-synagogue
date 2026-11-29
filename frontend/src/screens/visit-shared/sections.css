@@ -399,24 +399,19 @@ html[data-motion='on'] .sx-hero__media {
 html[data-motion='on'] .sx-timeline::before {
   transform: scaleY(clamp(0, calc(var(--p, 1) * 1.6), 1));
 }
-.sx-history-explorer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; max-width: 1120px; margin-inline: auto; }
-.sx-timeline__item { position: relative; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
-.sx-timeline__item::before { content: ''; position: absolute; inset-inline-start: -1.95rem; top: 1.5rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
-.sx-timeline__entry, .sx-timeline__choose { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: 1rem; }
-.sx-timeline__choose { width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start; font: inherit; cursor: pointer; }
-.sx-timeline__choose:hover .sx-timeline__text, .sx-timeline__choose[data-selected='true'] .sx-timeline__text { color: var(--gold); }
+.sx-history-explorer { max-width: 960px; margin-inline: auto; }
+.sx-timeline__item { position: relative; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+.sx-timeline__item::before { content: ''; position: absolute; inset-inline-start: -1.95rem; top: 1.8rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+.sx-timeline__entry { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: 1.5rem; }
 .sx-timeline__date { color: var(--gold); font-family: var(--f-ui-md); font-size: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx-timeline__body { min-width: 0; }
 .sx-timeline__text { margin: 0; line-height: 1.5; }
-.sx-timeline__hint { display: block; margin-block-start: .4rem; font-size: .78rem; letter-spacing: .04em; color: var(--fg-mute); text-decoration: underline; text-underline-offset: .25em; }
-.sx-timeline-archive { position: sticky; top: 9rem; margin-block-start: 2rem; }
-.sx-timeline-preview { margin: 0; padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--gold); }
-.sx-timeline-preview__label { margin: 0 0 .75rem; color: var(--fg-mute); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
-.sx-timeline-preview__date { display: block; color: var(--gold); font-family: var(--f-display); font-size: 2rem; margin-block-end: 1rem; }
-.sx-timeline__photo { position: relative; display: block; width: 100%; height: 230px; padding: 0; border: 0; border-radius: 6px; background: var(--light-12); cursor: zoom-in; overflow: hidden; }
+.sx-timeline__illustration { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); align-items: center; gap: 1.25rem; margin: 1.25rem 0 .25rem; max-width: 620px; }
+.sx-timeline__photo { position: relative; display: block; width: 100%; height: 180px; padding: 0; border: 0; border-radius: 6px; background: var(--light-12); cursor: zoom-in; overflow: hidden; }
 .sx-timeline__photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .sx-timeline__photo span { position: absolute; inset-inline-end: 8px; bottom: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--cream); }
-.sx-timeline-preview figcaption, .sx-timeline__inline figcaption { margin-block-start: .85rem; color: var(--fg-mute); font-size: .85rem; line-height: 1.5; }
-.sx-timeline__inline { display: none; }
+.sx-timeline__illustration figcaption { color: var(--fg-mute); font-size: .9rem; line-height: 1.5; }
+.sx-timeline__view { display: block; margin-block-start: .5rem; padding: .6rem 0; border: 0; background: none; color: var(--gold); font: inherit; cursor: zoom-in; text-align: start; text-decoration: underline; text-underline-offset: .25em; }
 .sx-people {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -497,12 +492,8 @@ html[data-motion='on'] .sx-timeline::before {
   .sx-chapter__shot {
     scroll-snap-align: start;
   }
-  .sx-history-explorer { display: block; }
-  .sx-timeline-archive { display: none; }
-  .sx-timeline__entry, .sx-timeline__choose { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .sx-timeline__inline { display: block; margin: 1.25rem 0 .25rem; max-width: 320px; }
-  .sx-timeline__inline .sx-timeline-preview__label, .sx-timeline__inline .sx-timeline-preview__date { display: none; }
-  .sx-timeline__photo { height: 190px; }
+  .sx-timeline__entry { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .sx-timeline__illustration { grid-template-columns: minmax(0, 1fr); gap: .75rem; max-width: 280px; }
   /* на узком экране значение остаётся справа от подписи (раньше flex-wrap уводил
      «200 ₽», «−10%» на отдельную строку влево); длинная подпись переносится сама */
   .sx-facts__row {

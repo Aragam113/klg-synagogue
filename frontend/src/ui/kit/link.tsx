@@ -2,6 +2,7 @@ import { type Href, router } from 'expo-router';
 import { type MouseEvent, type ReactNode } from 'react';
 
 import { routeHref, stripBase } from '@/config/demo';
+import { scrollToAnchor } from '@/ui/motion/engine';
 
 export interface LinkProps {
   href: string;
@@ -38,7 +39,6 @@ export const Link = ({
     if (
       ext ||
       isExternal(href) ||
-      href.startsWith('#') ||
       e.defaultPrevented ||
       e.button !== 0 ||
       e.metaKey ||
@@ -46,6 +46,10 @@ export const Link = ({
       e.shiftKey
     )
       return;
+    if (href.startsWith('#')) {
+      if (scrollToAnchor(href)) e.preventDefault();
+      return;
+    }
     e.preventDefault();
     router.push(stripBase(href) as Href);
   };

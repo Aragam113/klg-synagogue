@@ -83,8 +83,8 @@ export const Lightbox = ({
   // фокус внутрь при открытии и обратно на кнопку-источник при закрытии
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
-    box.current?.querySelector<HTMLElement>('.lbx__close')?.focus();
-    return () => back?.focus?.();
+    box.current?.querySelector<HTMLElement>('.lbx__close')?.focus({ preventScroll: true });
+    return () => back?.focus?.({ preventScroll: true });
   }, []);
 
   // соседние кадры грузятся заранее — листание без пустого экрана

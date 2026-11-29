@@ -445,6 +445,34 @@ export const registerReveal = (el: MotionEl): (() => void) => {
   return () => revealIO?.unobserve(el);
 };
 
+/** Same-page navigation shares the scroll engine, offset and reduced-motion preference. */
+export const scrollToAnchor = (hash: string): boolean => {
+  let id: string;
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return false;
+  }
+  const target = document.getElementById(id);
+  if (!target) return false;
+  tp.intent = false;
+  tp.settled = true;
+  cancelGlide();
+  const margin = parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0;
+  const y = Math.max(0, window.scrollY + target.getBoundingClientRect().top - margin);
+  if (window.location.hash !== hash) window.history.pushState(window.history.state, '', hash);
+  // Move keyboard focus without letting the browser perform its own competing scroll.
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  if (lenis) lenis.scrollTo(y, { duration: 1.1, lerp: 0 });
+  else
+    window.scrollTo({
+      top: y,
+      behavior: reducedMotion() ? ('instant' as ScrollBehavior) : 'smooth',
+    });
+  return true;
+};
+
 export const scrollToTop = (): void => {
   tp.intent = false;
   cancelGlide();

@@ -55,22 +55,19 @@ try {
         }
         if (route === 'history') {
           const history = await page.evaluate(() => ({
-            choices: document.querySelectorAll('.sx-timeline__choose').length,
+            choices: document.querySelectorAll('.sx-timeline__illustration').length,
             thumbs: [...document.querySelectorAll('.sx-timeline__photo')].filter(el => el.getBoundingClientRect().width > 0).map((el) => ({ w: el.clientWidth, h: el.clientHeight })),
             arch: (() => { const el = document.querySelector('#opening .arch'); return el.clientHeight / el.clientWidth; })(),
             missingAnchors: [...document.querySelectorAll('.sx-toc a')].filter((a) => !document.querySelector(a.getAttribute('href'))).length,
           }));
           assert.equal(history.choices, 3, label + ': illustrated milestones');
-          assert.equal(history.thumbs.length, 1, label + ': one linked archive preview');
+          assert.equal(history.thumbs.length, 3, label + ': photos stay at their milestones');
           assert.ok(history.thumbs.every((el) => el.w <= 320 && el.h <= 240), label + ': bounded archive photograph');
           assert.ok(history.arch > 1.25, label + ': consistent portrait arch');
           assert.equal(history.missingAnchors, 0, label + ': chapter navigation');
           if ((width === 390 || width === 1440) && lang === 'ru') {
-            const choices = await page.$$('.sx-timeline__choose');
-            await choices[1].click();
-            assert.equal(await choices[1].evaluate(el => el.getAttribute('data-selected')), 'true', label + ': selected event controls the photograph');
             const visiblePhotos = await page.$$('.sx-timeline__photo');
-            for (const el of visiblePhotos) { if ((await el.boundingBox())?.width > 0) { await el.click(); break; } }
+            await visiblePhotos[1].click();
             await page.waitForSelector('.lbx');
             assert.match(await page.$eval('.lbx__count', el => el.textContent), /2\s*\/\s*3/, label + ': selected archive opens in viewer');
             await page.keyboard.press('Escape');
@@ -96,6 +93,7 @@ try {
           });
           assert.equal(donation.separated, true, label + ': donation content overlaps');
           assert.equal(donation.zeroCounter, false, label + ': empty counter badge');
+          assert.equal(await page.$('details.don-options'), null, label + ': dedication and comment are always open');
           const pathBefore = await page.evaluate(() => location.pathname);
           await page.click('a.don-target');
           assert.equal(await page.evaluate(() => location.pathname), pathBefore, label + ': fundraising anchor stays on this page');

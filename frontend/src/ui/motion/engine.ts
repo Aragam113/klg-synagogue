@@ -39,5 +39,6 @@ export const registerReveal =
   (_el: MotionEl): (() => void) =>
   () =>
     undefined;
+export const scrollToAnchor = (_hash: string): boolean => false;
 export const scrollToTop = (): void => undefined;
 export const lockScroll = (_locked: boolean): void => undefined;

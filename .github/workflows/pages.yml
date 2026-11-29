@@ -44,6 +44,7 @@ jobs:
           scene_server=$!
           trap 'kill "$scene_server"' EXIT
           node e2e/layout-smoke.mjs
+          node e2e/anchor-timeline-smoke.mjs
           npm run smoke:scene
           SCENE_WIDTHS=390 SCENE_QUERY='&sda=0' SCENE_CPU=4 npm run smoke:scene
       - uses: actions/upload-pages-artifact@v3
