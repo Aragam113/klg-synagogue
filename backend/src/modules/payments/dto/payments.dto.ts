@@ -87,7 +87,8 @@ export class CreatePaymentDto {
   phone?: string;
 
   @OptionalText(2000) comment?: string;
-  @OptionalText(500) dedication?: string;
+  @OptionalText(200) dedication?: string;
+  @IsOptional() @IsBoolean() publishName?: boolean;
 
   @ApiProperty({ example: true })
   @Equals(true)
@@ -100,6 +101,10 @@ export class TokenQueryDto {
 
 export class DedicationsQueryDto {
   @IsOptional() @Type(() => Number) @IsInt() @Min(1) @Max(100) limit?: number;
+}
+
+export class SupportersQueryDto extends DedicationsQueryDto {
+  @OptionalText(200) fundraiserSlug?: string;
 }
 
 const STATUSES: PaymentStatus[] = ['pending', 'paid', 'canceled', 'failed'];

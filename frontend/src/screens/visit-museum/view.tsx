@@ -63,7 +63,6 @@ export const MuseumView = (p: MuseumViewProps) => {
                     {p.prices.reduced}
                   </span>,
                 ],
-                [t('combo'), p.prices.combo],
               ]}
             />
             <p className="sx-alt">

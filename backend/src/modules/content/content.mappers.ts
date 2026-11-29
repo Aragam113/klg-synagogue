@@ -18,6 +18,7 @@ export function newsCard(n: NewsEntity, lang: LangCode) {
     id: n.id,
     slug: n.slug,
     kind: n.kind,
+    pinned: n.pinned ?? false,
     cover: n.cover,
     publishedAt: n.publishedAt,
     ...values,

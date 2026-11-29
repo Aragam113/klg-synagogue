@@ -236,3 +236,26 @@
 .don-aside-req {
   margin-block-start: 2.286rem;
 }
+
+.don-supporters { margin-block: 2rem; }
+.don-supporters__scroll { max-height: 23rem; overflow-y: auto; overscroll-behavior: contain; border-block: 1px solid var(--line); padding-block: .5rem; }
+.don-supporters ul { list-style: none; padding: 0; margin: 0; }
+.don-supporters li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.don-supporters li:last-child { border: 0; }
+.don-supporters li > div { display: flex; justify-content: space-between; gap: 1rem; }
+.don-supporters p { margin-block: .5rem; }
+.don-supporters small, .don-supporters li > a { font-size: .8rem; opacity: .75; }
+.don-share { margin-block: 1rem; }
+.don-share__links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-block: 1rem; }
+.don-share__links input { width: 100%; font: inherit; padding: .6rem; }
+.don-share-box { border-block: 1px solid var(--line); padding-block: 1.5rem; margin-block: 1.5rem; }
+#fundraisers { scroll-margin-top: 9rem; }
+@media(max-width: 767px) { .don-supporters__scroll { max-height: 13rem; } }
+
+.don-hero { padding-block: clamp(2rem, 5vw, 4rem); }
+.don-hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.5rem); }
+.don-photo { margin: 1.25rem 0; }
+.don-photo img { display: block; width: 100%; height: clamp(10rem, 18vw, 16rem); object-fit: cover; border-radius: 1rem; }
+.don-photo figcaption { margin-block-start: .4rem; font-size: .7rem; opacity: .6; }
+.don-hero .don-note { margin-block: 1rem; }
+@media(max-width: 767px) { .don-photo img { height: 11rem; } }

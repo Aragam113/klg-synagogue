@@ -190,7 +190,9 @@ export async function demoResponse(
   try {
     switch (url) {
       case '/news': {
-        const all = (await file('news')) as Row[];
+        const all = [...((await file('news')) as Row[])].sort(
+          (a, b) => Number(!!b.pinned) - Number(!!a.pinned)
+        );
         const kind = str(params.kind);
         return { data: paged(kind ? all.filter((n) => n.kind === kind) : all, params, 9) };
       }
@@ -228,6 +230,18 @@ export async function demoResponse(
         return { data: await file(url.slice(1)) };
       case '/settings/public':
         return { data: await file('settings') };
+      case '/supporters': {
+        const rows = (await file('supporters')) as Row[];
+        return {
+          data: rows
+            .filter(
+              (r) =>
+                !params.fundraiserSlug ||
+                (r.fundraiser as Row | null)?.slug === params.fundraiserSlug
+            )
+            .slice(0, Math.min(int(params.limit, 30), 100)),
+        };
+      }
       case '/dedications':
         return {
           data: ((await load('dedications.json')) as Row[]).slice(0, int(params.limit, 20)),

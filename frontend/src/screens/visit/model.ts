@@ -9,5 +9,5 @@ export interface VisitViewProps {
 
 export const visitModel = (c: SectionsContent): VisitViewProps => ({
   content: { hero: c.visit.hero, intro: c.visit.intro, cards: c.visit.cards },
-  gallery: ['fromWater', 'fishVillage', 'winter2025'],
+  gallery: ['tourOfficial', 'hallRosette2025', 'museum2025'],
 });

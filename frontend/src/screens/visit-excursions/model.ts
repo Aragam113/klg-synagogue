@@ -5,9 +5,11 @@ import { formatRub } from '@/screens/events/content-model';
 /** /visit/excursions — виды, цены, правила, запись. */
 export interface ExcursionsViewProps {
   content: SectionsContent['visit']['excursions'];
-  prices: { standard: string; reduced: string; coupon: string; combo: string; walking: string };
+  prices: { standard: string; reduced: string; walking: string };
   priceSrcs: string[];
   phone: Fact<string>;
+  nearby: SectionsContent['visit']['howTo']['nearby'];
+  times: string;
 }
 
 export const excursionsModel = (c: SectionsContent, lang: string): ExcursionsViewProps => {
@@ -15,14 +17,14 @@ export const excursionsModel = (c: SectionsContent, lang: string): ExcursionsVie
   const rub = (n: number) => formatRub(n, lang);
   return {
     content: c.visit.excursions,
+    nearby: c.visit.howTo.nearby.slice(2),
+    times: SITE.hours.excursionSlots.value.join(' · '),
     prices: {
       standard: rub(P.excursion.value.standard),
       reduced: rub(P.excursion.value.reduced),
-      coupon: `−${P.excursion.value.couponPercent}%`,
-      combo: rub(P.combo.value),
       walking: rub(P.walkingTour.value),
     },
-    priceSrcs: [P.excursion.src, P.combo.src],
+    priceSrcs: [P.excursion.src],
     phone: SITE.phones.excursions,
   };
 };

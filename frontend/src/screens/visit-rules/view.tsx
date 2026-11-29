@@ -1,15 +1,13 @@
-import { useLang } from '@/i18n/use-lang';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
-import { Button, Text } from '@/ui/kit';
+import { Text } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
 
 import { num } from '../visit-shared/model';
-import { Band, PageHero, Paras, SectionPage, SourceLink } from '../visit-shared/ui';
+import { Band, PageHero, SectionPage } from '../visit-shared/ui';
 
 import type { RulesViewProps } from './model';
 
-export const RulesView = ({ content: r, shabbatSrc }: RulesViewProps) => {
-  const { t } = useLang('sections');
+export const RulesView = ({ content: r }: RulesViewProps) => {
   return (
     <SectionPage titleKey="rules">
       <PageHero
@@ -27,15 +25,6 @@ export const RulesView = ({ content: r, shabbatSrc }: RulesViewProps) => {
             </Reveal>
           ))}
         </div>
-      </Band>
-      <Band tone="ink" pattern eyebrow={r.shabbat.title}>
-        <Paras items={r.shabbat.paragraphs} />
-        <p className="sx-alt">
-          <SourceLink href={shabbatSrc} />
-        </p>
-        <Button variant="light" href="/schedule" arrow>
-          {t('toSchedule')}
-        </Button>
       </Band>
     </SectionPage>
   );

@@ -2,6 +2,7 @@
 export const MAIN_NAV = [
   { key: 'community', href: '/community' },
   { key: 'visit', href: '/visit' },
+  { key: 'synagogue', href: '/history' },
   { key: 'schedule', href: '/schedule' },
   { key: 'events', href: '/events' },
   { key: 'news', href: '/news' },

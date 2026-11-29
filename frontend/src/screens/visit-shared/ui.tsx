@@ -25,7 +25,10 @@ export const useSections = () => {
 export const SectionPage = ({ titleKey, children }: { titleKey: string; children: ReactNode }) => {
   const { t } = useLang('sections');
   return (
-    <Page title={`${t(`page.${titleKey}`)}`} className="sx">
+    <Page
+      title={`${t(`page.${titleKey}`)}`}
+      className={`sx ${['visit', 'hours', 'howTo', 'rules', 'excursions', 'museum', 'kosher'].includes(titleKey) ? 'sx--compact' : ''}`}
+    >
       {children}
     </Page>
   );
@@ -41,10 +44,16 @@ export const PageHero = ({
   photo,
   ghost = SHALOM,
   ghostSeed,
+  media,
+  mediaFirst,
+  watermark,
   children,
 }: {
   hero: Hero;
   photo?: string;
+  media?: ReactNode;
+  mediaFirst?: boolean;
+  watermark?: string;
   /** Слова «Созвездия»: якорь (строка) или весь набор (массив, первое — якорь). */
   ghost?: string | readonly string[];
   /** Ключ узора; по умолчанию — фото + якорь, чтобы у страниц узоры различались. */
@@ -54,6 +63,11 @@ export const PageHero = ({
   const words = heroGhosts(ghost);
   return (
     <Section tone="deep" pattern={0.05} className="sx-hero" ariaLabel={hero.title}>
+      {watermark ? (
+        <span className="sx-watermark" aria-hidden>
+          {watermark}
+        </span>
+      ) : null}
       <GhostField
         seed={ghostSeed ?? `hero|${photo ?? ''}|${words[0]}`}
         words={words}
@@ -62,7 +76,9 @@ export const PageHero = ({
         anchor="center"
         density={{ desk: 6, phone: 1 }}
       />
-      <Container className={`sx-hero__grid ${photo ? '' : 'sx-hero__grid--solo'}`}>
+      <Container
+        className={`sx-hero__grid ${photo || media ? '' : 'sx-hero__grid--solo'} ${mediaFirst ? 'sx-hero__grid--media-first' : ''}`}
+      >
         <div className="sx-hero__text">
           <Reveal>
             <Eyebrow className="sx-eyebrow-line">{hero.eyebrow}</Eyebrow>
@@ -75,10 +91,8 @@ export const PageHero = ({
           </Reveal>
           {children ? <Reveal delay={0.24}>{children}</Reveal> : null}
         </div>
-        {photo ? (
-          <div className="sx-hero__media">
-            <Figure id={photo} glow />
-          </div>
+        {photo || media ? (
+          <div className="sx-hero__media">{media ?? <Figure id={photo!} glow />}</div>
         ) : null}
       </Container>
     </Section>

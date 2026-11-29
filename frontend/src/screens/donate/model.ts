@@ -1,5 +1,6 @@
 import type { Fundraiser } from '@/store/api/content';
 import type { ApiError } from '@/store/api/http';
+import type { Supporter } from '@/store/api/payments';
 
 /** /donate: form, counter, active fundraisers, dedications ticker, requisites. */
 export interface DonateViewProps {
@@ -9,6 +10,9 @@ export interface DonateViewProps {
   fundraisersError: ApiError | null;
   onRetry: () => void;
   /** Dedications ticker items (name, then text in italic). */
-  dedications: { text: string; italic?: boolean }[];
+  supporters: Supporter[];
+  supportersLoading: boolean;
+  supportersFailed: boolean;
+  onSupportersRetry: () => void;
   testMode: boolean;
 }

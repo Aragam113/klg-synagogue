@@ -63,6 +63,7 @@ export const NewsCard = ({ item }: { item: NewsItem }) => {
       className="cnt-card cnt-news"
       eyebrow={
         <>
+          {item.pinned ? `${t('news.pinned')} · ` : ''}
           {item.kind === 'announcement' ? `${t('news.announcement')} · ` : ''}
           {item.publishedAt ? formatDay(item.publishedAt, lang) : ''}
         </>
@@ -118,7 +119,9 @@ export const FundraiserCard = ({ fundraiser: f }: { fundraiser: Fundraiser }) =>
         </div>
         <div>
           <dt>{t('fundraisers.supporters')}</dt>
-          <dd>{f.supporters}</dd>
+          <dd>
+            {f.supporters} {t('fundraisers.times')}
+          </dd>
         </div>
       </dl>
       <DemoBadge slug={f.slug} />

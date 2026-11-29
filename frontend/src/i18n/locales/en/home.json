@@ -1,7 +1,7 @@
 {
   "title": "New Synagogue, Kaliningrad",
   "hero": {
-    "eyebrow": "Kaliningrad · 1896 · 2018",
+    "eyebrow": "Königsberg 1896 → Kaliningrad 2018 → Forever",
     "title": "The New Synagogue — a home for the community",
     "italic": "community",
     "lead": "On the historic site of the 1896 synagogue: prayers and Shabbat, holidays, classes, help, and tours for visitors to the city.",
@@ -89,6 +89,14 @@
     "museum": {
       "title": "“New Synagogue” museum",
       "text": "History of the Jewish community of Königsberg and Kaliningrad."
+    },
+    "kosher": {
+      "title": "Kosher canteen",
+      "text": "Opening hours, kashrut and group meals."
+    },
+    "prayer": {
+      "title": "Prayer schedule",
+      "text": "Services, Shabbat and holidays."
     }
   },
   "events": {

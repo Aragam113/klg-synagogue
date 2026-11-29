@@ -17,7 +17,7 @@ export const NewsView = ({
 }: NewsViewProps) => {
   const { t } = useLang('content');
   return (
-    <Page title={`${t('news.title')}`}>
+    <Page title={`${t('news.title')}`} className="news-page">
       <Section tone="cream" pattern className="cnt-head">
         <Container>
           <Reveal>
@@ -29,6 +29,11 @@ export const NewsView = ({
               italicWord={t('news.italic')}
               stroke="reveal"
             />
+            <div className="btns">
+              <Button href="/events" variant="gold" arrow>
+                {t('news.upcoming')}
+              </Button>
+            </div>
           </Reveal>
         </Container>
       </Section>
@@ -42,9 +47,13 @@ export const NewsView = ({
               </Button>
             </Empty>
           ) : null}
-          <div className="cnt-grid" data-testid="news-list">
+          <div className="cnt-grid news-grid" data-testid="news-list">
             {items.map((item, i) => (
-              <Reveal key={item.id} delay={(i % 3) * 0.06}>
+              <Reveal
+                key={item.id}
+                delay={(i % 3) * 0.06}
+                className={i === 0 ? 'news-grid__latest' : undefined}
+              >
                 <div className="cnt-slot" data-slug={item.slug}>
                   <NewsCard item={item} />
                 </div>

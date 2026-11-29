@@ -43,7 +43,7 @@ export const HomeScreen = () => {
   const events = useGetEventsQuery({ lang, page: 1 });
   const funds = useGetFundraisersQuery({ lang });
   const settings = useGetPublicSettingsQuery({ lang });
-  const news = useGetNewsQuery({ lang, page: 1, limit: 3 });
+  const news = useGetNewsQuery({ lang, page: 1, limit: 5 });
   const ded = useGetDedicationsQuery({ limit: 20 });
 
   const chapters = useMemo(

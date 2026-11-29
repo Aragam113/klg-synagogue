@@ -52,6 +52,9 @@ export class NewsEntity {
   @Column({ type: 'varchar', length: 20, default: 'news' })
   kind: NewsKind;
 
+  @Column({ type: 'boolean', default: false })
+  pinned: boolean;
+
   @Column({ type: 'varchar', length: 20, default: 'draft' })
   status: PublishStatus;
 

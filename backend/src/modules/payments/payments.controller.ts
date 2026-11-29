@@ -18,6 +18,7 @@ import {
   AdminPaymentsQueryDto,
   CreatePaymentDto,
   DedicationsQueryDto,
+  SupportersQueryDto,
   PatchDedicationDto,
 } from './dto/payments.dto';
 import { PaymentsService } from './payments.service';
@@ -75,6 +76,11 @@ export class PaymentsController {
     @Query('token') token?: string
   ) {
     return this.service.cancelRecurring(id, token);
+  }
+
+  @Get('supporters')
+  supporters(@Query() q: SupportersQueryDto, @Lang() lang: LangCode) {
+    return this.service.supporters(q.limit, q.fundraiserSlug, lang);
   }
 
   /** Лента одобренных посвящений: `[{id, name|null, anonymous, text, date}]`. */

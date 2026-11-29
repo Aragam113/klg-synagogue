@@ -16,7 +16,7 @@ const settings = (p: Partial<PublicSettings>): PublicSettings => ({
 describe('pickContacts: настройка из админки, иначе SITE', () => {
   it('без настроек (API недоступен) — телефон и соцсети из site.ts', () => {
     const c = pickContacts(undefined);
-    expect(c.phone).toBe('+7 (4012) 46-43-45');
+    expect(c.phone).toBe('+7 906 238-18-30');
     expect(c.socials).toContainEqual({ kind: 'vk', url: 'https://vk.com/jewish39' });
     expect(c.operator).toBeNull();
   });
@@ -44,7 +44,7 @@ describe('pickContacts: настройка из админки, иначе SITE'
         operator: '[ВПИШИ: оператор ПДн]',
       })
     );
-    expect(c.phone).toBe('+7 (4012) 46-43-45');
+    expect(c.phone).toBe('+7 906 238-18-30');
     expect(c.socials).toContainEqual({ kind: 'vk', url: 'https://vk.com/jewish39' });
     expect(c.operator).toBeNull();
   });

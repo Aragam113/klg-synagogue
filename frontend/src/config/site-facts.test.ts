@@ -45,7 +45,7 @@ describe('layout contacts come from site.ts', () => {
   it('fills the header/footer slot with the address, phone and e-mail of the community', () => {
     // Адрес и телефон/e-mail общины (OF-home 2026, FEOR).
     expect(CONTACTS.address?.ru).toBe('236006, Калининград, ул. Октябрьская, 1А');
-    expect(CONTACTS.phone).toBe('+7 (4012) 46-43-45');
+    expect(CONTACTS.phone).toBe('+7 906 238-18-30');
     expect(CONTACTS.email).toBe('Kaliningrad@feor.ru');
     expect(CONTACTS.mapUrl).toContain('yandex.ru/maps');
     expect(SOCIALS.find((s) => s.kind === 'vk')?.url).toBe('https://vk.com/jewish39');

@@ -177,12 +177,12 @@ export class PrayerRequestDto {
 /** Виды экскурсий (источник OF-tour): по расписанию и индивидуальная. */
 export const EXCURSION_KINDS = ['scheduled', 'individual'] as const;
 /**
- * Языки экскурсий (источник VK-mus: «на русском, немецком и английском»).
+ * Языки записи: уточнения общины, 24.11.2026.
  * Зеркалит frontend/src/forms/facts.ts → EXCURSION.languages: меняешь здесь — поменяй и там.
  */
-export const EXCURSION_LANGS = ['ru', 'de', 'en'] as const;
+export const EXCURSION_LANGS = ['ru', 'de', 'en', 'he', 'yi'] as const;
 /**
- * Начала экскурсий по расписанию (источник OF-tour, снимок 16.06.2026).
+ * Начала экскурсий по расписанию: плакат общины, передан 29.11.2026.
  * Зеркалит frontend/src/forms/facts.ts → EXCURSION.times: меняешь здесь — поменяй и там.
  */
 export const EXCURSION_TIMES = [
@@ -194,7 +194,6 @@ export const EXCURSION_TIMES = [
   '16:00',
   '17:00',
   '18:00',
-  '19:00',
 ] as const;
 
 /** Запись на экскурсию. */

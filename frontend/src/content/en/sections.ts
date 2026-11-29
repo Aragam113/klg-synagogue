@@ -130,7 +130,7 @@ export const content: SectionsContent = {
       eyebrow: 'Visitors',
       title: 'Welcome to the synagogue',
       italic: 'synagogue',
-      lead: 'The New Synagogue stands on the island opposite the Fish Village, on the site of the Königsberg synagogue of 1896. It houses an active prayer hall and a museum of the Jews of Königsberg.',
+      lead: 'The New Synagogue stands on the Pregolya embankment, opposite Kant Island, on the site of the 1896 synagogue. One tour takes you through the prayer hall and museum.',
     },
     // src: OF-tour (16.06.2026)
     intro: {
@@ -152,12 +152,12 @@ export const content: SectionsContent = {
       },
       {
         title: 'Visitor rules',
-        text: 'Dress, conduct, photography, Shabbat and holidays.',
+        text: 'Dress, conduct, photography and filming.',
         href: '/visit/rules',
       },
       {
         title: 'Tours',
-        text: 'The prayer hall, private tours, prices and discounts.',
+        text: 'The prayer hall, Jewish traditions and the museum are included in one tour: a conversation about Jewish history, religion and culture.',
         href: '/visit/excursions',
       },
       {
@@ -166,7 +166,7 @@ export const content: SectionsContent = {
         href: '/visit/museum',
       },
       {
-        title: 'Kosher food',
+        title: 'Kosher canteen',
         text: 'The kosher canteen in the synagogue building.',
         href: '/visit/kosher',
       },
@@ -181,7 +181,7 @@ export const content: SectionsContent = {
         eyebrow: 'Visitors',
         title: 'Opening hours',
         italic: 'hours',
-        lead: 'The synagogue welcomes guests every day except Saturday. There are no tours on Shabbat and Jewish holidays.',
+        lead: 'The synagogue is closed to tourists on Shabbat and Jewish holidays.',
       },
       synagogue: {
         title: 'Synagogue (prayer hall)',
@@ -205,19 +205,19 @@ export const content: SectionsContent = {
         eyebrow: 'Visitors',
         title: 'Getting here',
         italic: 'here',
-        lead: 'The synagogue is in the city center, on the Pregolya embankment, a few minutes’ walk from Kant Island.',
+        lead: 'The synagogue is in central Kaliningrad, on the Pregolya embankment, opposite Kant Island, next to Honey Bridge.',
       },
       landmarks: {
         title: 'Landmarks',
         paragraphs: [
-          'Opposite the Fish Village; across the river — Kant Island and the Cathedral, the Honey Bridge nearby.',
+          'The synagogue is in central Kaliningrad, on the Pregolya embankment, opposite Kant Island, next to Honey Bridge.',
           'Next door is the former Jewish orphanage (3 Oktyabrskaya St.). The museum is on the second floor, the prayer hall on the third.',
         ],
       },
       accessibility: {
         title: 'Accessibility',
         paragraphs: [
-          'The building has a lift, wheelchair access, an accessible toilet and bicycle parking. Animals are not allowed in the museum.',
+          'The building has a lift, wheelchair access, an accessible toilet and bicycle parking. Animals are not allowed in the building.',
         ],
       },
       nearby: [
@@ -261,7 +261,7 @@ export const content: SectionsContent = {
         },
         {
           title: 'Food and animals',
-          text: 'Do not bring non-kosher food into the synagogue. Animals are not allowed in the museum.',
+          text: 'Do not bring food into the synagogue. Animals are not allowed anywhere in the building.',
         },
       ],
       shabbat: {
@@ -277,20 +277,16 @@ export const content: SectionsContent = {
         eyebrow: 'Visitors',
         title: 'Tours of the synagogue',
         italic: 'synagogue',
-        lead: 'The prayer hall can be visited only with a tour. Tours start every hour; book a private tour in advance.',
+        lead: 'The prayer hall, Jewish traditions and the museum are included in one tour: a conversation about Jewish history, religion and culture.',
       },
       kinds: [
         {
-          title: 'Prayer hall tour',
-          text: 'A scheduled group tour: the history of the building, how a synagogue works, community traditions.',
+          title: 'Prayer hall and museum — one tour',
+          text: 'The prayer hall, Jewish traditions and the museum are included in one tour: a conversation about Jewish history, religion and culture.',
         },
         {
-          title: 'Private tour',
+          title: 'Private tours and group arrangements',
           text: 'For your group at a convenient time — on request through the tour office.',
-        },
-        {
-          title: 'Museum + prayer hall',
-          text: 'A combined ticket: the museum’s permanent exhibition and a synagogue tour.',
         },
         {
           title: 'Walking tour',
@@ -298,10 +294,11 @@ export const content: SectionsContent = {
         },
       ],
       rules: [
-        'Tours run every day except Saturday and Jewish holidays.',
+        'The synagogue is closed to tourists on Shabbat and Jewish holidays.',
         'Request a private tour at least 3 days in advance.',
         'Discount coupons are available at city tour agencies and from accredited guides.',
-        'Museum tours can be booked in Russian, German and English.',
+        'You can request a tour in Russian, German, English, Hebrew or Yiddish. The language and time are confirmed when your booking is approved.',
+        'Pay on arrival at the synagogue ticket desk.',
       ],
       free: ['Children under 12', 'Citizens over 80', 'WWII veterans'],
     },
@@ -347,15 +344,15 @@ export const content: SectionsContent = {
     kosher: {
       hero: {
         eyebrow: 'Visitors',
-        title: 'Kosher food',
-        italic: 'food',
+        title: 'Kosher canteen',
+        italic: 'canteen',
         lead: 'The kosher canteen has been open in the synagogue building since 29 May 2019.',
       },
       about: {
         title: 'Kosher canteen',
         paragraphs: [
           'The menu offers Jewish and familiar European dishes: salads, soups, main courses, pastries, pita, forshmak, falafel.',
-          'Kashrut is the body of Jewish dietary law: meat and dairy are never mixed, meat comes only from permitted animals slaughtered properly. In the kosher canteen the community supervises this.',
+          'A mashgiach supervises kashrut in the canteen — a specialist who checks ingredients and food preparation for compliance with Jewish dietary law.',
         ],
       },
       groups: {

@@ -14,6 +14,9 @@ import { mapLinks } from './maps';
 
 /** Источники: ключ — код из комментариев `// src:` (OF-home → ofHome), значение — URL. */
 export const SRC = {
+  /** Правки общины 24.11.2026 и фото плаката, переданные владельцем 29.11.2026. */
+  communityUpdate:
+    'https://github.com/Aragam113/klg-synagogue/blob/main/docs/community-facts-2026-11-29.md',
   ofHome: 'https://web.archive.org/web/20260117122132/http://kldsynagogue.com/',
   ofTour:
     'https://web.archive.org/web/20260616081640/http://kldsynagogue.com/ekskursii-i-informatsiya-dlya-turistov/',
@@ -78,15 +81,11 @@ export const SITE = {
   geo: { value: { lat: 54.70568333, lon: 20.51555278 }, src: SRC.wiki },
 
   phones: {
-    community: {
-      value: '+7 (4012) 46-43-45',
-      src: SRC.ofHome,
-      alt: [{ value: '+7 (4012) 99-41-94', src: SRC.tlHome }],
-    }, // src: OF-home 2026, OF-cont, FEOR
+    community: { value: '+7 906 238-18-30', src: SRC.communityUpdate }, // Голда Эстер, правки общины
     secretary: { value: '+7 909 777-12-30', src: SRC.tlComm }, // src: TL-home, TL-comm, TL-recep
-    excursions: { value: '+7 909 791-81-78', src: SRC.ofTour }, // src: OF-tour 2026, TL-guide
+    excursions: { value: '+7 906 238-18-30', src: SRC.communityUpdate }, // src: OF-tour 2026, TL-guide
     museum: { value: '+7 921 008-25-00', src: SRC.jmInfo }, // src: JM-info, VK-mus, 2GIS
-    kosher: { value: '+7 909 777-12-17', src: SRC.ofHome }, // src: OF-home, TL-comm
+    kosher: { value: '+7 981 457-94-17', src: SRC.communityUpdate }, // src: OF-home, TL-comm
     trustees: { value: '+7 909 777-12-17', src: SRC.ofHome }, // src: OF-home (попечительский совет)
     hesed: { value: '+7 (4012) 53-28-11', src: SRC.ofHome }, // src: OF-home
     sochnut: { value: '+7 (4012) 61-18-06', src: SRC.ofHome }, // src: OF-home
@@ -109,14 +108,10 @@ export const SITE = {
   hours: {
     /** Синагога: осмотр только в составе экскурсии, каждый день, кроме субботы. */
     synagogueClosedDay: { value: 6, src: SRC.ofTour },
-    /** Сеансы экскурсий в молельный зал (офсайт, 16.06.2026); расходится с VK-syn и Tilda. */
+    /** Сеансы по плакату общины, полученному 29.11.2026. */
     excursionSlots: {
-      value: ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'],
-      src: SRC.ofTour,
-      alt: [
-        { value: ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'], src: SRC.vkSyn },
-        { value: ['13:00', '14:00', '15:00', '16:00'], src: SRC.tlGuide },
-      ],
+      value: ['11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'],
+      src: SRC.communityUpdate,
     },
     /** Музей (сайт музея): Вс–Чт 11–17, Пт 11–17 летом / 11–15 зимой, Сб — выходной. VK-mus: Пт 11–14. */
     museum: {
@@ -135,14 +130,19 @@ export const SITE = {
     shabbat: { value: { kabbalat: '19:00', shacharit: '10:00' }, src: SRC.tlComm },
   },
 
-  /** Языки экскурсии (VK-mus: «на русском, немецком и английском»); иврита в источнике нет. */
-  excursionLanguages: { value: ['ru', 'de', 'en'], src: SRC.vkMus },
+  /** Языки записи, уточнённые общиной 24.11.2026. */
+  excursionLanguages: { value: ['ru', 'de', 'en', 'he', 'yi'], src: SRC.communityUpdate },
 
   /**
    * Руководство и люди общины (по источникам) — единственный источник имён:
    * «Об общине» (`content.about.people`) и формы (приёмная раввина).
    */
   people: {
+    golda: {
+      value: { ru: 'Голда Эстер', en: 'Golda Esther', he: 'גולדה אסתר' },
+      src: SRC.communityUpdate,
+    },
+    mira: { value: { ru: 'Мира', en: 'Mira', he: 'מירה' }, src: SRC.communityUpdate },
     rabbi: {
       value: { ru: 'Давид Шведик', en: 'David Shvedik', he: 'דוד שבדיק' },
       src: SRC.ofHome,
@@ -170,7 +170,10 @@ export const SITE = {
   } satisfies Record<string, Fact<L10n>>,
 
   prices: {
-    excursion: { value: { standard: 300, reduced: 200, couponPercent: 10 }, src: SRC.ofTour }, // src: OF-tour 16.06.2026, руб.
+    excursion: {
+      value: { standard: 500, reduced: 400 },
+      src: SRC.communityUpdate,
+    }, // Плакат общины, ноябрь 2026; руб.
     /** Билеты музея: самое свежее — 2ГИС (обновлено 01.12.2025); сайт музея — 500/400. */
     museum: {
       value: { adult: 550, reduced: 450 },

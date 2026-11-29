@@ -8,7 +8,7 @@ import { Reveal, useScrollProgress } from '@/ui/motion';
 import { num } from '../visit-shared/model';
 import { Figure, PageHero, QuoteBlock, SectionPage } from '../visit-shared/ui';
 
-import { chapterTone, type HistoryViewProps } from './model';
+import { chapterTone, TIMELINE_PHOTOS, type HistoryViewProps } from './model';
 
 /** «Созвездие» истории: «помни» — якорь обложки и тёмных глав. */
 const HERO_GHOSTS = [GW.zachor, GW.beitKnesset, GW.kehila, GW.yerushalayim, GW.torah, GW.emuna];
@@ -23,7 +23,12 @@ const Timeline = ({ items }: { items: { date: string; text: string }[] }) => {
       {items.map((it, i) => (
         <Reveal as="li" key={it.date} delay={(i % 4) * 0.05} className="sx-timeline__item">
           <span className="sx-timeline__date">{it.date}</span>
-          <span className="sx-timeline__text">{it.text}</span>
+          <div className="sx-timeline__text">
+            <p>{it.text}</p>
+            {TIMELINE_PHOTOS[it.date] ? (
+              <Figure id={TIMELINE_PHOTOS[it.date]} ratio="4 / 3" />
+            ) : null}
+          </div>
         </Reveal>
       ))}
     </ol>

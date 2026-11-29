@@ -200,3 +200,34 @@ describe('demoResponse (baseQuery of the demo build: snapshot instead of the net
     expect(await result('/fundraisers/demo-fund')).toEqual({ data: { ...row, status: 'closed' } });
   });
 });
+
+describe('community revision demo contracts', () => {
+  it('pins before pagination and keeps chronology within each group', async () => {
+    const rows = [
+      { slug: 'new', kind: 'news' },
+      { slug: 'old', kind: 'announcement', pinned: true },
+      { slug: 'older', kind: 'news' },
+    ];
+    const load = async () => rows;
+    const result = await demoResponse(
+      { url: '/news', params: { page: 1, limit: 1 } },
+      load,
+      new Date()
+    );
+    expect(result).toMatchObject({ data: { items: [{ slug: 'old' }], total: 3, hasMore: true } });
+    expect(rows[0].slug).toBe('new');
+  });
+  it('main supporters include all goals, target list filters before limit', async () => {
+    const load = async () => [
+      { id: 'a', fundraiser: null },
+      { id: 'b', fundraiser: { slug: 'roof' } },
+    ];
+    expect(
+      await demoResponse(
+        { url: '/supporters', params: { lang: 'he', fundraiserSlug: 'roof', limit: 1 } },
+        load,
+        new Date()
+      )
+    ).toEqual({ data: [{ id: 'b', fundraiser: { slug: 'roof' } }] });
+  });
+});

@@ -62,3 +62,8 @@ https://disk.yandex.ru/d/IO_DPE3W5m10FA). Автор — «Архив общин
 
 - `brand/synagogue-logo.svg` — оригинальный логотип из предоставленного общиной файла «лого синагога син.pdf», экспортирован в SVG 16.11.2026. Геометрия и надпись сохранены в векторных контурах, шрифты и растровые изображения не используются.
 - `brand/synagogue-logo-light.svg` — та же геометрия в белом цвете для тёмного фона. Иконки браузера генерируются из этого же логотипа командой `npm run build:favicon`.
+
+## Community revisions — November 2026
+- community/tour-official.webp: Новая синагога Калининграда, ©, from the community's former official tour page: https://web.archive.org/web/20231112133901/https://www.kldsynagogue.com/ekskursii-i-informatsiya-dlya-turistov/ex.webp
+- community/dining.webp: Денис Туголуков / Калининград.Ru, © 2019. Previously published on the community canteen page: https://web.archive.org/web/20241217010434/http://sinagoga39.tilda.ws/kosher . Original: https://static.tildacdn.com/tild3563-3435-4537-b233-623965363931/F39D447A-6702-4A9C-9.jpeg . Credit retained.
+- community/tzedakah-illustration.webp: AI-generated illustrative photograph, created for this site with the built-in image generation tool on 2026-11-29. Explicitly labelled as a photoillustration; no actual person or synagogue depicted. Prompt: close-up adult hand placing a banknote into a plain oak tzedakah box, warm natural light, cream and muted blue, no faces or text.

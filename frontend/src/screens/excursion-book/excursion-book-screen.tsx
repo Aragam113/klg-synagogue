@@ -29,6 +29,8 @@ const ExcursionFacts = () => {
   return (
     <ul className="fp__facts">
       <li>{t('excursion.rule')}</li>
+      <li>{t('excursion.paymentNote')}</li>
+      <li>{t('excursion.approvalNote')}</li>
       <li>
         {t('excursion.prices', {
           standard: EXCURSION.priceStandardRub,
@@ -67,6 +69,7 @@ export const ExcursionBookScreen = () => {
   const { values: v, set, error: e } = form;
   return (
     <FormPage
+      className="fp--excursion"
       title={t('excursion.title')}
       eyebrow={t('excursion.eyebrow')}
       heading={t('excursion.title')}
@@ -75,7 +78,11 @@ export const ExcursionBookScreen = () => {
       aside={<ExcursionFacts />}
     >
       {form.result ? (
-        <RequestAccepted result={form.result} onAgain={form.reset} />
+        <RequestAccepted
+          result={form.result}
+          onAgain={form.reset}
+          note={`${t('excursion.approvalNote')} ${t('excursion.paymentNote')}`}
+        />
       ) : (
         <Form onSubmit={form.submit} busy={form.busy}>
           <FormBanner text={form.banner} />

@@ -247,6 +247,32 @@ export const PHOTOS: Record<string, Photo> = {
   ),
 
   // ---- архив общины (Яндекс Диск «для сайта») ----
+  dining: {
+    src: assetUrl('/media/community/dining.webp'),
+    year: '2019',
+    author: 'Денис Туголуков / Калининград.Ru',
+    license: '©',
+    page: 'https://web.archive.org/web/20241217010434/http://sinagoga39.tilda.ws/kosher',
+    source: 'страница столовой общины',
+    alt: {
+      ru: 'Кошерная столовая в здании синагоги',
+      en: 'The kosher canteen inside the synagogue',
+      he: 'חדר האוכל הכשר בבית הכנסת',
+    },
+  },
+  tourOfficial: {
+    src: assetUrl('/media/community/tour-official.webp'),
+    year: '2023',
+    author: 'Новая синагога Калининграда',
+    license: '©',
+    page: 'https://web.archive.org/web/20231112133901/https://www.kldsynagogue.com/ekskursii-i-informatsiya-dlya-turistov/ex.webp',
+    source: 'kldsynagogue.com',
+    alt: {
+      ru: 'Экскурсия в молельном зале синагоги',
+      en: 'A tour in the synagogue prayer hall',
+      he: 'סיור באולם התפילה של בית הכנסת',
+    },
+  },
   prayer2026: community(
     'prayer.jpg',
     '2026',

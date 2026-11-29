@@ -3,7 +3,7 @@
     "name": "New Synagogue",
     "city": "Kaliningrad",
     "full": "$t(site.name), $t(site.city)",
-    "tagline": "The Jewish community of Kaliningrad"
+    "tagline": "New Synagogue of Kaliningrad"
   },
   "nav": {
     "main": "Main menu",
@@ -17,7 +17,8 @@
     "menu": "Menu",
     "close": "Close",
     "home": "Home",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "synagogue": "The synagogue"
   },
   "lang": {
     "label": "Language",

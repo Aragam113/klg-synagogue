@@ -60,7 +60,7 @@ describe('Сиды контента (npm run seed)', () => {
 
     const settings = (await http.get('/api/v1/settings/public').expect(200))
       .body.data;
-    expect(settings.headerPhones).toEqual(['+7 (4012) 46-43-45']);
+    expect(settings.headerPhones).toEqual(['+7 906 238-18-30']);
     expect(settings.requisites).toMatch(/^\[ВПИШИ:/);
 
     // событий в источниках нет — афиша пуста, никаких выдуманных событий

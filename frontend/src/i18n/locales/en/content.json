@@ -55,13 +55,16 @@
     "postLink": "Telegram post",
     "tgTitle": "Community news first",
     "tgText": "Photos, announcements and greetings right after events — in the community Telegram channel.",
-    "tgButton": "Open the channel"
+    "tgButton": "Open the channel",
+    "pinned": "Pinned",
+    "upcoming": "Upcoming events"
   },
   "fundraisers": {
     "help": "Help",
     "raised": "Raised",
     "left": "Still needed",
-    "supporters": "Supporters"
+    "supporters": "Supporters",
+    "times": "times"
   },
   "programs": {
     "eyebrow": "Community life",

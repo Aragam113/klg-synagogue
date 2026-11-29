@@ -54,6 +54,11 @@ export class CreateNewsDto extends SlugAndCover {
   @Type(() => LocalizedStringDto)
   body: LocalizedStringDto;
 
+  @ApiPropertyOptional({ description: 'Закрепить в начале ленты' })
+  @IsOptional()
+  @IsBoolean()
+  pinned?: boolean;
+
   @ApiPropertyOptional({ enum: ['news', 'announcement'] })
   @IsOptional()
   @IsIn(['news', 'announcement'])

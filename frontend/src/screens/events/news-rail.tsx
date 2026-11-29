@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import type { NewsItem } from '@/store/api/content';
+import { Link } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
 
 import { NewsCard } from './cards';
@@ -14,6 +15,7 @@ export interface NewsRailProps {
   /** Reveal stagger per card, seconds. */
   step?: number;
   testId?: string;
+  more?: { href: string; label: string };
 }
 
 /**
@@ -21,7 +23,7 @@ export interface NewsRailProps {
  * rail with native scroll + scroll-snap, ~84% cards with the next one peeking, 16px side fields, RTL in he,
  * and position dots. Vertical gestures stay with the page (touch engine, Lenis `data-lenis-prevent-horizontal`).
  */
-export const NewsRail = ({ items, className, step = 0.08, testId }: NewsRailProps) => {
+export const NewsRail = ({ items, className, step = 0.08, testId, more }: NewsRailProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -49,7 +51,7 @@ export const NewsRail = ({ items, className, step = 0.08, testId }: NewsRailProp
   }, [items.length]);
 
   return (
-    <div className="news-rail" data-news-rail>
+    <div className={`news-rail ${more ? 'news-rail--all-sizes' : ''}`} data-news-rail>
       <div
         ref={ref}
         className={`news-rail__track ${className}`}
@@ -61,15 +63,19 @@ export const NewsRail = ({ items, className, step = 0.08, testId }: NewsRailProp
             <NewsCard item={n} />
           </Reveal>
         ))}
+        {more ? (
+          <div className="news-rail__item">
+            <Link href={more.href} className="news-rail__more">
+              <span>{more.label}</span>
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        ) : null}
       </div>
       {items.length > 1 ? (
         <div className="news-rail__dots" aria-hidden data-active={active}>
-          {items.map((n, i) => (
-            <span
-              key={n.id}
-              className="news-rail__dot"
-              data-on={i === active ? 'true' : undefined}
-            />
+          {[...items.map((n) => n.id), ...(more ? ['more'] : [])].map((id, i) => (
+            <span key={id} className="news-rail__dot" data-on={i === active ? 'true' : undefined} />
           ))}
         </div>
       ) : null}

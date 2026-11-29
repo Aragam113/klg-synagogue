@@ -7,5 +7,9 @@ export interface FundraiserViewProps {
   notFound: boolean;
   error: ApiError | null;
   onRetry: () => void;
+  supporters: import('@/store/api/payments').Supporter[];
+  supportersLoading: boolean;
+  supportersFailed: boolean;
+  onSupportersRetry: () => void;
   requisites: string | null | undefined;
 }

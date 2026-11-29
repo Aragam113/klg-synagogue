@@ -111,7 +111,7 @@ export const SiteHeader = () => {
           <Link
             key={n.key}
             href={n.href}
-            className="hdr__link"
+            className={`hdr__link${n.key === 'donate' ? ' hdr__link--donate' : ''}`}
             ariaCurrent={isActivePath(pathname, n.href)}
           >
             {t(`nav.${n.key}`)}
@@ -119,6 +119,9 @@ export const SiteHeader = () => {
         ))}
       </nav>
       <div className="hdr__tools">
+        <Link href="/donate" className="hdr__donate">
+          {t('nav.donate')}
+        </Link>
         <div className="hdr__today">
           <TodayWidget variant="header" />
         </div>

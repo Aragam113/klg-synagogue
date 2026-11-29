@@ -29,6 +29,7 @@ export interface FieldProps {
   inputMode?: 'text' | 'email' | 'tel' | 'numeric' | 'decimal';
   min?: string;
   max?: string;
+  maxLength?: number;
   disabled?: boolean;
 }
 
@@ -37,6 +38,7 @@ export const Field = (p: FieldProps) => {
   const common = {
     id,
     name: p.name,
+    maxLength: p.maxLength,
     value: p.value,
     required: p.required,
     placeholder: p.placeholder,

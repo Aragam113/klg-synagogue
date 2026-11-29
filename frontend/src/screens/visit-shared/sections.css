@@ -552,3 +552,24 @@ html[data-motion='on'] .sx-timeline::before {
 .sx-person__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 7rem 7rem .5rem .5rem; }
 .sx-person__portrait figcaption { margin-top: .4rem; font-size: .75rem; opacity: .75; }
 .sx-person__symbol { flex: 0 0 5rem; height: 6.25rem; display: grid; place-items: center; color: var(--fg-mute); }
+
+/* Tourist information opens with useful facts within the first screen. */
+.sx--compact .sx-hero { padding-block: clamp(2rem, 5vw, 4rem); }
+.sx--compact .sx-hero h1 { font-size: clamp(2.5rem, 4.4vw, 4.5rem); line-height: 1.08; }
+.sx--compact .sx-hero__grid { gap: clamp(1.5rem, 4vw, 3rem); }
+.sx--compact .sx-hero__media { max-width: 26rem; }
+.sx--compact .sx-band { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.sx-hero__grid--media-first .sx-hero__media { grid-column: 1; grid-row: 1; max-width: none; width: 100%; }
+.sx-hero__grid--media-first .sx-hero__text { grid-column: 2; }
+.sx-watermark { position: absolute; inset: 1rem 0 auto; font: italic clamp(3rem, 10vw, 10rem)/1.1 var(--f-display); opacity: .045; pointer-events: none; text-align: center; }
+.sx-faq { border-block-start: 1px solid var(--line); }
+.sx-faq details { padding-block: 1.1rem; border-block-end: 1px solid var(--line); }
+.sx-faq summary { cursor: pointer; font-size: 1.2rem; padding-block: .4rem; }
+.sx-faq details > div { max-width: 52rem; padding-block: 1rem; }
+.sx-reviews { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+@media(max-width: 767px) {
+ .sx-hero__grid--media-first .sx-hero__text, .sx-hero__grid--media-first .sx-hero__media { grid-column: auto; grid-row: auto; }
+ .sx-hero__grid--media-first .sx-hero__media { order: -1; }
+ .sx--compact .sx-hero__media { max-width: 100%; }
+ .sx--compact .sx-hero__media .arch { max-height: 22rem; }
+}

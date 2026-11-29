@@ -24,6 +24,7 @@ export interface NewsItem {
   body?: string;
   cover: string | null;
   kind: 'news' | 'announcement';
+  pinned?: boolean;
   publishedAt: string | null;
   fallback: boolean;
   /** Все картинки поста (только в GET /news/:slug); обложка — первая. */

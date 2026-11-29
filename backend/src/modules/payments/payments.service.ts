@@ -100,6 +100,7 @@ export class PaymentsService {
             phone: dto.phone ?? null,
             comment: dto.comment ?? null,
             dedication: dto.dedication ?? null,
+            publishName: dto.publishName === true && !dto.anonymous,
             dedicationVisible: false,
             status: 'pending',
             accessToken: token(),
@@ -345,6 +346,35 @@ export class PaymentsService {
     return { id: sub.id, status: 'canceled' as const };
   }
 
+  /** Paid donations only; names require explicit publication consent, dedications require moderation. */
+  async supporters(limit = 30, fundraiserSlug?: string, lang: LangCode = 'ru') {
+    const rows = await this.payments.find({
+      where: {
+        status: 'paid',
+        purpose: 'donation',
+        idempotencyKey: Raw((k) => `(${k} IS NULL OR ${k} NOT LIKE 'demo-%')`),
+        ...(fundraiserSlug ? { fundraiser: { slug: fundraiserSlug } } : {}),
+      },
+      relations: { fundraiser: true },
+      order: { paidAt: 'DESC', id: 'DESC' },
+      take: limit,
+    });
+    return rows.map((p) => ({
+      id: p.id,
+      amountRub: p.amountRub,
+      name: p.publishName && !p.anonymous ? p.donorName : null,
+      anonymous: !p.publishName || p.anonymous || !p.donorName,
+      text: p.dedicationVisible ? p.dedication : null,
+      date: p.paidAt,
+      fundraiser: p.fundraiser
+        ? {
+            slug: p.fundraiser.slug,
+            title: localize(p.fundraiser.title, lang).value,
+          }
+        : null,
+    }));
+  }
+
   /** GET /dedications — одобренные посвящения оплаченных платежей, новые сверху. */
   async dedications(limit = 20) {
     const rows = await this.payments.find({
@@ -358,8 +388,8 @@ export class PaymentsService {
     });
     return rows.map((p) => ({
       id: p.id,
-      name: p.anonymous ? null : p.donorName,
-      anonymous: p.anonymous || !p.donorName,
+      name: p.publishName && !p.anonymous ? p.donorName : null,
+      anonymous: !p.publishName || p.anonymous || !p.donorName,
       text: p.dedication!,
       date: p.paidAt,
     }));

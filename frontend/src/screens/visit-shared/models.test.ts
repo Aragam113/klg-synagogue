@@ -12,11 +12,11 @@ const ru = getContent('ru');
 const en = getContent('en');
 
 describe('hoursModel', () => {
-  it('основные сеансы офсайта и расходящиеся варианты одной строкой', () => {
+  it('сеансы с актуального плаката общины заменяют старые варианты', () => {
     const m = hoursModel(ru);
     expect(m.slots[0]).toBe('11:00');
-    expect(m.slots[m.slots.length - 1]).toBe('19:00');
-    expect(m.slotVariants).toBe('11:00–17:00 / 13:00–16:00');
+    expect(m.slots[m.slots.length - 1]).toBe('18:00');
+    expect(m.slotVariants).toBe('');
     expect(m.museum.friWinter).toBe('11:00–15:00');
     expect(m.museumFriAlt).toBe('11:00–14:00');
   });
@@ -30,7 +30,7 @@ describe('museumModel / excursionsModel — рубли под язык', () => {
   });
   it('на EN разделитель тысяч английский', () => {
     expect(excursionsModel(en, 'en').prices.walking).toBe('4,500 ₽');
-    expect(excursionsModel(ru, 'ru').prices.standard).toBe('300 ₽');
+    expect(excursionsModel(ru, 'ru').prices.standard).toBe('500 ₽');
   });
 });
 
@@ -45,11 +45,11 @@ describe('howToModel', () => {
 });
 
 describe('contactsModel', () => {
-  it('телефон общины уходит во view вместе с вариантом «уточняйте»', () => {
+  it('актуальный телефон общины заменяет прежние варианты', () => {
     const m = contactsModel(ru, 'ru', []);
     const community = m.groups.find((g) => g.key === 'community');
-    expect(community?.phone.value).toBe('+7 (4012) 46-43-45');
-    expect(community?.phone.alt?.[0].value).toBe('+7 (4012) 99-41-94');
+    expect(community?.phone.value).toBe('+7 906 238-18-30');
+    expect(community?.phone.alt).toBeUndefined();
   });
   it('соцсети — из переданных (настройки или SITE), сайт музея добавляется', () => {
     const m = contactsModel(ru, 'ru', [{ kind: 'telegram', url: 'https://t.me/x' }]);

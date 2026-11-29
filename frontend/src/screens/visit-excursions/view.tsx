@@ -1,15 +1,31 @@
+import { SITE } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
-import { Button, Placeholder, Text } from '@/ui/kit';
+import { Button, Text } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
 
 import { num } from '../visit-shared/model';
-import { Band, Facts, PageHero, PhoneFact, SectionPage, SourceLink } from '../visit-shared/ui';
+import {
+  Band,
+  Facts,
+  Figure,
+  PageHero,
+  PhoneFact,
+  SectionPage,
+  SourceLink,
+} from '../visit-shared/ui';
 
 import type { ExcursionsViewProps } from './model';
 
-export const ExcursionsView = ({ content: e, prices, priceSrcs, phone }: ExcursionsViewProps) => {
-  const { t } = useLang('sections');
+export const ExcursionsView = ({
+  content: e,
+  prices,
+  priceSrcs,
+  phone,
+  nearby,
+  times,
+}: ExcursionsViewProps) => {
+  const { t, lang } = useLang('sections');
   return (
     <SectionPage titleKey="excursions">
       <PageHero
@@ -17,6 +33,17 @@ export const ExcursionsView = ({ content: e, prices, priceSrcs, phone }: Excursi
         photo="hallRosette2025"
         ghost={[GW.beitKnesset, GW.bruchim, GW.zachor, GW.yerushalayim, GW.kehila, GW.torah]}
       >
+        <Facts
+          rows={[
+            [t('tourHours'), times],
+            [t('standard'), prices.standard],
+            [t('reduced'), prices.reduced],
+          ]}
+        />
+        <p>{t('payOnSite')}</p>
+        <p>
+          {SITE.people.golda.value[lang]} · <PhoneFact fact={phone} />
+        </p>
         <div className="btns">
           <Button variant="gold" href="/visit/excursions/book" arrow>
             {t('book')}
@@ -51,10 +78,7 @@ export const ExcursionsView = ({ content: e, prices, priceSrcs, phone }: Excursi
                     {prices.reduced}
                   </span>,
                 ],
-                [t('coupon'), prices.coupon],
-                [t('combo'), prices.combo],
                 [t('walking'), prices.walking],
-                [t('duration'), <Placeholder key="d">{t('ph.duration')}</Placeholder>],
               ]}
             />
             <p className="sx-alt">
@@ -89,6 +113,21 @@ export const ExcursionsView = ({ content: e, prices, priceSrcs, phone }: Excursi
               </Button>
             </div>
           </Reveal>
+        </div>
+      </Band>
+      <Band tone="cream" title={t('nearby')}>
+        <div className="sx-list">
+          {nearby.map((n, i) => (
+            <Reveal key={n.title} className="sx-list__item">
+              <span className="sx-card__num">{num(i)}</span>
+              <h2 className="sx-h">{n.title}</h2>
+              <Text>{n.text}</Text>
+            </Reveal>
+          ))}
+        </div>
+        <div className="sx-gallery">
+          <Figure id="orphanage2025" />
+          <Figure id="tourOfficial" />
         </div>
       </Band>
     </SectionPage>

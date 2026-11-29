@@ -1,4 +1,5 @@
 import { useLang } from '@/i18n/use-lang';
+import { ShareAction } from '@/screens/donate/share-action';
 import '@/screens/donate/styles';
 import { formatRub } from '@/screens/events/content-model';
 import { MagenDavid } from '@/ui/judaica';
@@ -67,6 +68,16 @@ export const ThanksView = ({
                   </div>
                 ) : null}
               </dl>
+              {p.status === 'paid' && p.purpose === 'donation' ? (
+                <section className="don-share-box">
+                  <Title as="h2" size="sm" text={t('share.stronger')} />
+                  <ShareAction
+                    path={p.fundraiser ? '/fundraisers/' + p.fundraiser.slug : '/donate'}
+                    title={t('donate.pageTitle')}
+                    text={t('share.donated')}
+                  />
+                </section>
+              ) : null}
               <div className="don-actions">
                 {sub?.status === 'active' ? (
                   <Button

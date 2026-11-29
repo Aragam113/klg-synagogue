@@ -72,6 +72,7 @@ export function paymentBody(v: DonationValues, ctx: PaymentContext): Record<stri
     amountRub: Number.isFinite(amount) ? amount : undefined,
     recurring: ctx.purpose === 'donation' ? v.recurring : undefined,
     anonymous: v.anonymous,
+    publishName: ctx.purpose === 'donation' ? !v.anonymous : false,
     donorName: v.anonymous ? undefined : text(v.donorName),
     email: text(v.email),
     phone: text(v.phone),

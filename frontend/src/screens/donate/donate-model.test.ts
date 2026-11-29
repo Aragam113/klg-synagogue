@@ -66,6 +66,7 @@ describe('donate-model', () => {
       amountRub: 360,
       recurring: true,
       anonymous: true,
+      publishName: false,
       email: 'a@b.ru',
       dedication: 'Светлой памяти',
       consent: true,

@@ -62,3 +62,10 @@ export const historyModel = (c: SectionsContent, timelineLabel: string): History
     ],
   };
 };
+
+/** Illustrations have their own dated captions; these keys are common to all translations. */
+export const TIMELINE_PHOTOS: Readonly<Record<string, string>> = {
+  '25.08.1896': 'k1900',
+  '08.11.2018': 'eve2018',
+  '18.09.2022': 'museum2025',
+};

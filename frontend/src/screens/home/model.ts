@@ -131,4 +131,6 @@ export const VISIT = [
   { id: 'howTo', href: '/visit/how-to-get', photo: 'eve2018' },
   { id: 'excursions', href: '/visit/excursions', photo: 'hallAron2025' },
   { id: 'museum', href: '/visit/museum', photo: 'museum2025' },
+  { id: 'kosher', href: '/visit/kosher', photo: 'dining' },
+  { id: 'prayer', href: '/schedule', photo: 'prayer2026' },
 ] as const;

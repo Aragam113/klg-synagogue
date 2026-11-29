@@ -201,12 +201,25 @@ describe('Заявки форм (e2e)', () => {
         .expect(400);
       expect(res.body.fields).toEqual({ date: 'date' });
     });
-    it('язык экскурсии — только ru/de/en (как в источниках): he → invalid_choice', async () => {
+    it.each(['he', 'yi'])('принимает язык экскурсии %s', async (language) => {
+      await http
+        .post(`${API}/requests/excursion`)
+        .send({ ...base, language })
+        .expect(201);
+    });
+    it('неизвестный язык → invalid_choice', async () => {
       const res = await http
         .post(`${API}/requests/excursion`)
-        .send({ ...base, language: 'he' })
+        .send({ ...base, language: 'xx' })
         .expect(400);
       expect(res.body.fields).toEqual({ language: 'invalid_choice' });
+    });
+    it('19:00 отсутствует в текущем расписании → invalid_choice', async () => {
+      const res = await http
+        .post(`${API}/requests/excursion`)
+        .send({ ...base, time: '19:00' })
+        .expect(400);
+      expect(res.body.fields).toEqual({ time: 'invalid_choice' });
     });
   });
 

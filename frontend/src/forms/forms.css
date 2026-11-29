@@ -37,3 +37,5 @@
   .fp__form { padding: 1.429rem; border-radius: 1.286rem; }
   .fp__row { grid-template-columns: minmax(0, 1fr); }
 }
+
+.fp--excursion .fp__aside { position: static; }

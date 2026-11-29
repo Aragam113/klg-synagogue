@@ -16,7 +16,17 @@
     "dedications": "Dedications",
     "dedicationsEmpty": "Dedications appear here after an editor reviews them",
     "anonymous": "Anonymous",
-    "testMode": "Payments run in test mode: no real money is charged."
+    "testMode": "Payments run in test mode: no real money is charged.",
+    "patrons": "Patrons",
+    "patronsEmpty": "Confirmed donations will appear here. Thank you for your support.",
+    "commonFund": "Community fund",
+    "commonLead": "This form supports the general community fund. To support a particular cause, choose a fundraiser below.",
+    "targeted": "Support a specific cause",
+    "loading": "Loading…",
+    "loadFailed": "Could not load the list.",
+    "retry": "Try again",
+    "photoAlt": "A hand placing a banknote in a tzedakah box",
+    "photoCredit": "AI-generated photoillustration"
   },
   "form": {
     "title": "Donation amount",
@@ -31,7 +41,7 @@
     "anonymous": "Anonymously",
     "donorName": "Full name",
     "dedication": "Dedication",
-    "dedicationHint": "Wish health to a loved one, well-being to your family, honour the memory of the departed. The dedication is published on the site after an editor reviews it.",
+    "dedicationHint": "Up to 200 characters. Your dedication will be public after editorial review.",
     "comment": "Payment comment",
     "commentHint": "The comment is not published on the site.",
     "email": "E-mail",
@@ -40,7 +50,9 @@
     "toPay": "To pay",
     "kaddish": "{{months}} mo. × {{tariff}} = {{total}}",
     "eventTotal": "{{seats}} × {{price}} = {{total}}",
-    "eventNote": "The final amount is calculated at checkout using today's ticket price."
+    "eventNote": "The final amount is calculated at checkout using today's ticket price.",
+    "patrons": "Patrons",
+    "publicName": "Choosing “In my name” allows your name and donation amount to appear in the patrons list. You can donate anonymously. Dedications are published after review."
   },
   "slot": {
     "prayer": "Donation for the prayer",
@@ -48,8 +60,8 @@
     "event": "Ticket payment"
   },
   "requisites": {
-    "title": "Bank transfer",
-    "lead": "You can transfer a donation to the community's account from any bank.",
+    "title": "Other ways to help",
+    "lead": "For other donation methods, please contact the community.",
     "missing": "recipient / INN / KPP / bank / BIK / account"
   },
   "fundraiser": {
@@ -61,7 +73,9 @@
     "supporters": "Supporters",
     "closed": "This fundraiser is closed. Thank you to everyone who helped!",
     "donate": "Support this fundraiser",
-    "notFound": "Fundraiser not found"
+    "notFound": "Fundraiser not found",
+    "times": "{{count}} times",
+    "times_one": "{{count}} time"
   },
   "thanks": {
     "pageTitle": "Thank you",
@@ -99,5 +113,13 @@
     "done": "The payment has already been processed",
     "toThanks": "See the result",
     "notFound": "Payment not found or the link has expired"
+  },
+  "share": {
+    "button": "Share",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "copyFailed": "Select and copy the link below.",
+    "stronger": "Make your donation twice as powerful",
+    "donated": "I donated to the New Synagogue in Kaliningrad. Join me in supporting the community!"
   }
 }

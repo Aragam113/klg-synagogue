@@ -66,7 +66,9 @@ const MARQUEE = [
 
 const Head = ({ t, ns, light = false }: { t: T; ns: string; light?: boolean }) => (
   <div className={`home-head ${light ? 'home-head--light' : ''}`}>
-    <Eyebrow>{t(`${ns}.eyebrow`)}</Eyebrow>
+    <Eyebrow>
+      {ns === 'news' ? <Link href="/news">{t(`${ns}.eyebrow`)}</Link> : t(`${ns}.eyebrow`)}
+    </Eyebrow>
     <Title size="xl" text={t(`${ns}.title`)} italicWord={t(`${ns}.italic`)} stroke="reveal" />
   </div>
 );
@@ -231,7 +233,7 @@ export const HomeView = ({
               <Button href="/visit" arrow>
                 {t('hero.visit')}
               </Button>
-              <Button href="/donate" variant="ghost">
+              <Button href="/donate" variant="gold">
                 {t('hero.donate')}
               </Button>
             </div>
@@ -251,7 +253,8 @@ export const HomeView = ({
             <Skeleton />
           ) : news.state === 'ready' ? (
             <NewsRail
-              items={news.items.slice(0, 3)}
+              items={news.items.slice(0, 5)}
+              more={{ href: '/news', label: t('news.all') }}
               className="grid grid--3"
               testId="home-news-rail"
             />

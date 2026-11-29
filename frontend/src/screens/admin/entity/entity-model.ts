@@ -228,6 +228,7 @@ export const ENTITIES: Record<EntityKey, EntitySpec> = {
       { key: 'lead', kind: 'loc', multiline: true },
       { key: 'body', kind: 'loc', required: true, multiline: true },
       { key: 'kind', kind: 'select', options: ['news', 'announcement'] },
+      { key: 'pinned', kind: 'bool' },
       { key: 'status', kind: 'select', options: ['draft', 'published'] },
       { key: 'cover', kind: 'cover' },
       { key: 'slug', kind: 'slug' },

@@ -35,6 +35,16 @@ export interface Dedication {
   date: string;
 }
 
+export interface Supporter {
+  id: string;
+  name: string | null;
+  anonymous: boolean;
+  amountRub: number;
+  text: string | null;
+  date: string;
+  fundraiser: { slug: string; title: string } | null;
+}
+
 type Ref = { id: string; token: string };
 
 export const paymentsApi = emptyApi.injectEndpoints({
@@ -70,6 +80,9 @@ export const paymentsApi = emptyApi.injectEndpoints({
         params: { token },
       }),
     }),
+    getSupporters: b.query<Supporter[], { lang: string; fundraiserSlug?: string; limit?: number }>({
+      query: (params) => ({ url: '/supporters', params }),
+    }),
     getDedications: b.query<Dedication[], { limit?: number } | void>({
       query: (a) => ({ url: '/dedications', params: { limit: a?.limit ?? 20 } }),
     }),
@@ -83,4 +96,5 @@ export const {
   useFakePaymentMutation,
   useCancelRecurringMutation,
   useGetDedicationsQuery,
+  useGetSupportersQuery,
 } = paymentsApi;

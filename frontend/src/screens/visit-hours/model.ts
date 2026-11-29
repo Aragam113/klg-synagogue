@@ -1,8 +1,6 @@
 import { SITE } from '@/config/site';
 import type { SectionsContent } from '@/content';
 
-import { slotRange } from '../visit-shared/model';
-
 /** /visit/hours — часы синагоги, музея, столовой; Шаббат. */
 export interface HoursViewProps {
   content: SectionsContent['visit']['hours'];
@@ -24,7 +22,7 @@ export const hoursModel = (c: SectionsContent): HoursViewProps => {
   return {
     content: c.visit.hours,
     slots: H.excursionSlots.value,
-    slotVariants: H.excursionSlots.alt.map((a) => slotRange(a.value)).join(' / '),
+    slotVariants: '',
     slotsSrc: H.excursionSlots.src,
     museum: H.museum.value,
     museumFriAlt: H.museum.alt[0].value.friSummer,

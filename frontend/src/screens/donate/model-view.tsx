@@ -1,17 +1,19 @@
 import { useLang } from '@/i18n/use-lang';
 import { asApiError } from '@/store';
 import { useGetFundraisersQuery, useGetPublicSettingsQuery } from '@/store/api/content';
-import { useGetDedicationsQuery, useGetPaymentModeQuery } from '@/store/api/payments';
+import { useGetSupportersQuery, useGetPaymentModeQuery } from '@/store/api/payments';
 
-import { dedicationItems } from './donate-model';
 import { DonateView } from './view';
 
 /** /donate */
 export const DonateScreen = () => {
-  const { t, lang } = useLang('payments');
+  const { lang } = useLang('payments');
   const settings = useGetPublicSettingsQuery({ lang }, { refetchOnMountOrArgChange: true });
   const funds = useGetFundraisersQuery({ lang }, { refetchOnMountOrArgChange: true });
-  const dedications = useGetDedicationsQuery({ limit: 20 }, { refetchOnMountOrArgChange: true });
+  const supporters = useGetSupportersQuery(
+    { lang, limit: 50 },
+    { refetchOnMountOrArgChange: true }
+  );
   const mode = useGetPaymentModeQuery();
   return (
     <DonateView
@@ -20,7 +22,10 @@ export const DonateScreen = () => {
       fundraisers={funds.data ?? []}
       fundraisersError={funds.error ? (asApiError(funds.error) ?? null) : null}
       onRetry={funds.refetch}
-      dedications={dedicationItems(dedications.data ?? [], t('donate.anonymous'))}
+      supporters={supporters.data ?? []}
+      supportersLoading={supporters.isLoading}
+      supportersFailed={supporters.isError}
+      onSupportersRetry={supporters.refetch}
       testMode={mode.data?.mode !== 'real'}
     />
   );

@@ -110,7 +110,12 @@ export class ContentService {
     if (kind === 'news' || kind === 'announcement') where.kind = kind;
     const [rows, total] = await this.news.findAndCount({
       where,
-      order: { publishedAt: 'DESC', createdAt: 'DESC' },
+      order: {
+        pinned: 'DESC',
+        publishedAt: 'DESC',
+        createdAt: 'DESC',
+        id: 'DESC',
+      },
       skip: (paging.page - 1) * paging.limit,
       take: paging.limit,
     });
@@ -136,12 +141,12 @@ export class ContentService {
   }
 
   /**
-   * Сосед новости в ленте (порядок ленты: published_at DESC, created_at DESC; id — для полного порядка).
+   * Сосед новости в ленте (порядок ленты: pinned DESC, published_at DESC, created_at DESC; id — для полного порядка).
    * NULL published_at в ленте идёт первым (DESC) — считаем его +infinity.
    */
   private newsNeighbour(row: NewsEntity, side: 'older' | 'newer') {
     const cols = (a: string) =>
-      `COALESCE(${a}.published_at, 'infinity'::timestamptz), ${a}.created_at, ${a}.id`;
+      `${a}.pinned, COALESCE(${a}.published_at, 'infinity'::timestamptz), ${a}.created_at, ${a}.id`;
     // ключ текущей строки берём из БД: в JS Date теряются микросекунды created_at
     const at = `(SELECT ${cols('c')} FROM news c WHERE c.id = :id)`;
     const dir = side === 'older' ? 'DESC' : 'ASC';
@@ -151,7 +156,8 @@ export class ContentService {
       .andWhere(`(${cols('n')}) ${side === 'older' ? '<' : '>'} ${at}`, {
         id: row.id,
       })
-      .orderBy("COALESCE(n.published_at, 'infinity'::timestamptz)", dir)
+      .orderBy('n.pinned', dir)
+      .addOrderBy("COALESCE(n.published_at, 'infinity'::timestamptz)", dir)
       .addOrderBy('n.created_at', dir)
       .addOrderBy('n.id', dir)
       .getOne();

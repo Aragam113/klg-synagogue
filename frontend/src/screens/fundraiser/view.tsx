@@ -1,6 +1,8 @@
 import { useLang } from '@/i18n/use-lang';
 import { DonationForm } from '@/screens/donate/donation-form';
 import { Requisites } from '@/screens/donate/requisites';
+import { ShareAction } from '@/screens/donate/share-action';
+import { Supporters } from '@/screens/donate/supporters';
 import '@/screens/donate/styles';
 import { formatRub, fundraiserProgress } from '@/screens/events/content-model';
 import { RichText } from '@/screens/events/rich-text';
@@ -31,6 +33,10 @@ export const FundraiserView = ({
   error,
   onRetry,
   requisites,
+  supporters,
+  supportersLoading,
+  supportersFailed,
+  onSupportersRetry,
 }: FundraiserViewProps) => {
   const { t, lang } = useLang('payments');
   const progress = f ? fundraiserProgress(f) : null;
@@ -90,11 +96,20 @@ export const FundraiserView = ({
                   </div>
                   <div>
                     <dt>{t('fundraiser.supporters')}</dt>
-                    <dd data-supporters={f.supporters}>{f.supporters}</dd>
+                    <dd data-supporters={f.supporters}>
+                      {t('fundraiser.times', { count: f.supporters })}
+                    </dd>
                   </div>
                 </dl>
                 {f.cover ? <ArchFrame src={mediaUrl(f.cover)} alt={f.title} ratio="4 / 3" /> : null}
                 <RichText text={f.body ?? ''} />
+                <ShareAction path={'/fundraisers/' + f.slug} title={f.title} />
+                <Supporters
+                  items={supporters}
+                  loading={supportersLoading}
+                  failed={supportersFailed}
+                  onRetry={onSupportersRetry}
+                />
               </Reveal>
               <Reveal delay={0.12}>
                 {f.status === 'active' ? (

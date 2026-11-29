@@ -103,7 +103,8 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
 
         {!isEvent ? (
           <fieldset className="fp__group">
-            <legend>{t('form.who')}</legend>
+            <legend>{t(isDonation ? 'form.patrons' : 'form.who')}</legend>
+            {isDonation ? <p className="don-note">{t('form.publicName')}</p> : null}
             <div className="don-who" role="radiogroup">
               {[false, true].map((anon) => (
                 <label key={String(anon)} className="don-radio">
@@ -131,9 +132,10 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
             ) : null}
             <Field
               name="dedication"
+              maxLength={200}
               multiline
               label={t('form.dedication')}
-              hint={t('form.dedicationHint')}
+              hint={`${t('form.dedicationHint')} ${v.dedication.length}/200`}
               value={v.dedication}
               onChangeText={set('dedication')}
               error={e('dedication')}

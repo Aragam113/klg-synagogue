@@ -117,7 +117,7 @@ export const DEPARTMENTS: SeedDepartment[] = [
       en: 'Jewish and familiar European dishes. Meals for tourist groups can be arranged.', // src: TL-kosher
     },
     address: { ru: '[ВПИШИ: адрес/этаж столовой]' },
-    phones: ['+7 (909) 777-12-17'], // src: OF-home, TL-comm, 2GIS-mus
+    phones: ['+7 981 457-94-17'], // src: COMMUNITY-2026-11-24 — Мира
     email: null,
     hours: {
       ru: 'Вс–Чт 10:00–18:00, Пт 10:00–16:00, Сб — выходной', // src: TL-kosher
@@ -154,7 +154,7 @@ export const DEPARTMENTS: SeedDepartment[] = [
       en: 'The synagogue can be visited every day except Saturday as part of a guided tour. Private tours — call the excursion office.', // src: OF-tour
     },
     address: ADDRESS,
-    phones: ['+7 909 791-81-78'], // src: OF-tour, TL-guide
+    phones: ['+7 906 238-18-30'], // src: COMMUNITY-2026-11-24 — Голда Эстер
     email: null,
     hours: {
       ru: 'Ежедневно, кроме субботы', // src: OF-tour
@@ -942,5 +942,5 @@ export const SETTINGS: Record<string, unknown> = {
     { name: 'Telegram', url: 'https://t.me/B_C_Kaliningrad' }, // src: TG — канал «Бейт Хабад Калининград»
     { name: 'VK', url: 'https://vk.com/jewish39' }, // src: FEOR
   ],
-  header_phones: ['+7 (4012) 46-43-45'], // src: OF-home, OF-cont, FEOR
+  header_phones: ['+7 906 238-18-30'], // src: COMMUNITY-2026-11-24 — Голда Эстер, правки общины
 };

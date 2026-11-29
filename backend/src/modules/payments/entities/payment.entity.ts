@@ -85,6 +85,9 @@ export class PaymentEntity {
   @Column({ type: 'text', nullable: true })
   dedication: string | null;
 
+  @Column({ name: 'publish_name', type: 'boolean', default: false })
+  publishName: boolean;
+
   @Column({ name: 'dedication_visible', type: 'boolean', default: false })
   dedicationVisible: boolean;
 

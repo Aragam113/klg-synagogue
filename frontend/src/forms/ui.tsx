@@ -107,12 +107,14 @@ export const RequestAccepted = ({
   onAgain,
   payment,
   registered,
+  note,
 }: {
   result: SubmitFormResult;
   onAgain?: () => void;
   payment?: Omit<PaymentSlotProps, 'requestId' | 'registrationId'>;
   /** Event registration wording (seats). */
   registered?: boolean;
+  note?: ReactNode;
 }) => {
   const { t } = useLang('forms');
   const isEvent = payment?.purpose === 'event';
@@ -130,6 +132,7 @@ export const RequestAccepted = ({
       <Text>
         {registered ? t('accepted.registeredText', { n: result.seats ?? 1 }) : t('accepted.text')}
       </Text>
+      {note ? <Text>{note}</Text> : null}
       <p className="accepted__num">
         {t('accepted.number')}: <strong data-request-number>{requestNumber(result.id)}</strong>
       </p>

@@ -109,6 +109,7 @@ async function snapshotLang(lang, from, to) {
   await save(`${lang}/albums.json`, albums);
   await details(lang, 'albums', albums.map((a) => a.slug));
   await save(`${lang}/settings.json`, await get('/settings/public', { lang }));
+  await save(`${lang}/supporters.json`, await get('/supporters', { lang, limit: 50 }));
 
   const days = [];
   for (let a = from; a <= to; a = addDays(a, WINDOW)) {

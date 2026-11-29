@@ -176,17 +176,28 @@
     "eyebrow": "Visitors",
     "title": "Book a tour",
     "italic": "tour",
-    "lead": "The synagogue can be visited every day except Saturday as part of an organised tour.",
-    "rule": "The tour date must be at least 3 days from today. On Shabbat and Jewish holidays the synagogue is closed to visitors.",
+    "lead": "A single synagogue tour includes the prayer hall, an introduction to Jewish traditions and the history of the community in the museum.",
+    "rule": "The synagogue is closed to tourists on Shabbat and Jewish holidays.",
     "prices": "Standard ticket — {{standard}} RUB, reduced for students and pensioners — {{reduced}} RUB.",
-    "times": "Scheduled tours start at: {{times}}.",
-    "department": "Private tours — via the tour office: {{phone}}.",
+    "times": "Sunday–Friday, hourly departures: {{times}}.",
+    "department": "Tours and groups: {{phone}} — Golda Esther.",
     "people": "Number of people",
     "language": "Tour language",
-    "langs": { "ru": "Russian", "de": "German", "en": "English" },
+    "langs": {
+      "ru": "Russian",
+      "de": "German",
+      "en": "English",
+      "he": "Hebrew",
+      "yi": "Yiddish"
+    },
     "kind": "Type of tour",
-    "kinds": { "scheduled": "Scheduled", "individual": "Private" },
-    "anyTime": "Any"
+    "kinds": {
+      "scheduled": "Scheduled",
+      "individual": "Individual tours and group arrangements"
+    },
+    "anyTime": "Any",
+    "paymentNote": "Pay on arrival at the synagogue ticket desk.",
+    "approvalNote": "You will receive a notification if your booking is approved."
   },
   "register": {
     "title": "Registration",

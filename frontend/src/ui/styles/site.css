@@ -566,7 +566,10 @@ html:not([data-anim='on']) .marquee { overflow-x: auto; scrollbar-width: none; }
 
 /* ---------- header ---------- */
 .hdr {
-  position: relative;
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  box-shadow: 0 1px 0 var(--line);
   z-index: 30;
   display: flex;
   align-items: center;
@@ -793,3 +796,10 @@ a.social:hover { background: var(--light); color: var(--deep); }
 .demo-notice p { margin: .4rem 0; }
 .demo-notice a { text-decoration: underline; text-underline-offset: .2em; }
 .ph.ph--demo { background: none; outline: none; color: inherit; border: 1px solid var(--line); font-size: .85em; font-style: italic; }
+
+/* Persistent support action on every screen. */
+.hdr__link--donate, .hdr__donate { background: var(--gold); color: var(--ink); border-radius: var(--r-pill); padding: 0.75rem 1rem; font-family: var(--f-ui-md); text-decoration: none; white-space: nowrap; }
+.hdr__link--donate:hover, .hdr__donate:hover { background: var(--ink); color: var(--cream); }
+.hdr__donate { display: inline-flex; min-height: 44px; align-items: center; }
+@media (min-width: 1200px) { .hdr__donate { display: none; } .hdr__nav { gap: clamp(10px, 1vw, 18px); } }
+@media (max-width: 767px) { .hdr__donate { font-size: 12px; padding-inline: 12px; } }

@@ -7,7 +7,7 @@ export interface MuseumViewProps {
   content: SectionsContent['visit']['museum'];
   aboutSrc: string;
   hallsSrc: string;
-  prices: { adult: string; reduced: string; combo: string };
+  prices: { adult: string; reduced: string };
   priceAlt: { adult: string; reduced: string; src: string };
   priceSrc: string;
   hours: { sunThu: string; friSummer: string; friWinter: string };
@@ -27,7 +27,6 @@ export const museumModel = (c: SectionsContent, lang: string): MuseumViewProps =
     prices: {
       adult: rub(P.value.adult),
       reduced: rub(P.value.reduced),
-      combo: rub(SITE.prices.combo.value),
     },
     priceAlt: {
       adult: rub(P.alt[0].value.adult),
