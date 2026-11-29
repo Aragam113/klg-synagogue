@@ -83,7 +83,7 @@ export const PageHero = ({
         titleAt={photo ? 'start' : 'center'}
         anchor="center"
         placement={quiet ? 'margins' : 'free'}
-        density={quiet ? { desk: 2, phone: 2 } : { desk: 6, phone: 1 }}
+        density={quiet ? { desk: 8, phone: 4 } : { desk: 6, phone: 1 }}
       />
       <Container
         className={`sx-hero__grid ${photo || media ? '' : 'sx-hero__grid--solo'} ${mediaFirst ? 'sx-hero__grid--media-first' : ''}`}

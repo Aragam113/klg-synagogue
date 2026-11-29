@@ -51,6 +51,7 @@ export const GhostField = ({
               '--x': `${w.x}%`,
               '--y': `${w.y}%`,
               '--s': w.size,
+              '--letters': w.text.length,
               '--o': w.o,
               '--dx': `${w.dx}vw`,
               '--dy': `${w.dy}rem`,

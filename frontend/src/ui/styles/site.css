@@ -830,10 +830,22 @@ a.social:hover { background: var(--light); color: var(--deep); }
 @media (max-width: 767px) { .hdr__donate { padding-inline: 12px; } }
 @media (max-width: 359px) { .hdr { padding-inline: 12px; gap: 4px; } .hdr .logo__mark { width: 56px; } }
 
-/* Lettering in explicit margins cannot drift back underneath the reading column. */
-.gf--margins .gf-pos { inset-inline-start: auto; inset-inline-end: var(--gutter); top: 1.25rem; translate: none; font-size: clamp(2.5rem, 5vw, 5rem); transform: none !important; animation: none !important; }
-.gf--margins .gf-pos:nth-child(2) { inset-inline-start: var(--gutter); inset-inline-end: auto; top: auto; bottom: 1.25rem; }
+/* A full field of words, distributed across the reserved bands around the reading area.
+   Four corners remain on phones; desktop adds four more words between them. */
+.gf--margins .gf-pos { inline-size: 22%; inset-inline-start: 1.5%; inset-inline-end: auto; top: 1rem; translate: none; text-align: center; font-size: min(clamp(3rem, 5.5vw, 6rem), calc(36vw / var(--letters))); transform: none !important; animation: none !important; }
+.gf--margins .gf-pos:nth-child(even) { top: auto; bottom: 1rem; }
+.gf--margins .gf-pos:nth-child(2), .gf--margins .gf-pos:nth-child(3) { inset-inline-start: 76.5%; }
+.gf--margins .gf-pos:nth-child(5), .gf--margins .gf-pos:nth-child(8) { inset-inline-start: 26.5%; }
+.gf--margins .gf-pos:nth-child(6), .gf--margins .gf-pos:nth-child(7) { inset-inline-start: 51.5%; }
 .gf--margins .gf-w { opacity: .09; animation: none !important; }
+.gf--margins .gf-anchor .gf-w { opacity: .12; }
+.gf--margins .gf-pos:nth-child(3n) .gf-w { opacity: .065; }
+.home-hero .gf--margins .gf-pos:nth-child(6) { inset-inline-start: 56%; inline-size: 18%; }
+.home-hero .gf--margins .gf-pos:nth-child(8) { inset-inline-start: 26%; inline-size: 18%; }
+@media (max-width: 767px) {
+ .gf--margins .gf-pos { inline-size: 44%; inset-inline-start: 3%; font-size: min(clamp(2rem, 8vw, 3rem), calc(74vw / var(--letters))); }
+ .gf--margins .gf-pos:nth-child(2), .gf--margins .gf-pos:nth-child(3) { inset-inline-start: 53%; }
+}
 
 .sec[id] { scroll-margin-block-start: 9rem; }
 @media (max-width: 359px) { .hdr__donate { font-size: 11px; letter-spacing: .025em; padding-inline: 8px; margin-inline-end: 0; } }

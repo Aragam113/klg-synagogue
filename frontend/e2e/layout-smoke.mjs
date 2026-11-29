@@ -135,6 +135,11 @@ try {
           assert.ok(poster.gap >= 24, label + ': title and cards need breathing room');
           assert.ok(poster.words >= 2 && poster.pattern, label + ': complete afisha background');
         }
+        if (['visit', 'history', 'visit/kosher', 'events', ''].includes(route)) {
+          const lettering = await page.$$eval('.gf--margins .gf-pos', els => els.filter(el => el.getBoundingClientRect().width > 0).map(el => el.textContent));
+          assert.equal(lettering.length, width < 768 ? 4 : 8, label + ': full field of background words');
+          assert.equal(new Set(lettering).size, lettering.length, label + ': varied background vocabulary');
+        }
         if (['visit', 'history', 'visit/kosher', 'events'].includes(route)) {
           const overlaps = await page.evaluate(() => [...document.querySelectorAll('.gf--margins .gf-pos')].filter(el => {
             const word = el.getBoundingClientRect();
