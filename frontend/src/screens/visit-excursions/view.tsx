@@ -1,5 +1,6 @@
 import { SITE } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
+import { PlacesCollection, RegionalPlaces } from '@/screens/jewish-places/collection';
 import { RelatedNews } from '@/screens/news/related-news';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
 import { Button, Text } from '@/ui/kit';
@@ -10,7 +11,6 @@ import {
   Band,
   ContactLine,
   Facts,
-  Figure,
   PageHero,
   PhoneFact,
   SectionPage,
@@ -24,7 +24,6 @@ export const ExcursionsView = ({
   prices,
   priceSrcs,
   phone,
-  nearby,
   times,
 }: ExcursionsViewProps) => {
   const { t, lang } = useLang('sections');
@@ -116,19 +115,12 @@ export const ExcursionsView = ({
         </div>
       </Band>
       <Band tone="cream" title={t('nearby')}>
-        <div className="sx-list">
-          {nearby.map((n, i) => (
-            <Reveal key={n.title} className="sx-list__item">
-              <span className="sx-card__num">{num(i)}</span>
-              <h2 className="sx-h">{n.title}</h2>
-              <Text>{n.text}</Text>
-            </Reveal>
-          ))}
-        </div>
-        <div className="sx-gallery">
-          <Figure id="orphanage2025" />
-          <Figure id="tourOfficial" />
-        </div>
+        <PlacesCollection compact />
+        <h3 className="places-subtitle">{t('places.regional')}</h3>
+        <RegionalPlaces compact />
+        <Button href="/visit/jewish-places" variant="gold" arrow>
+          {t('places.all')}
+        </Button>
       </Band>
       <RelatedNews category="visit" subcategory="excursions" />
     </SectionPage>

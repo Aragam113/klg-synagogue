@@ -189,10 +189,149 @@ export const PLACES = [
       'הפארק שייסד התעשיין מוריץ בקר בשנת 1881 הוא תחנה נוספת במסלול תרבותי ביאנטארני.',
     ],
   },
+  {
+    id: 'tilsit-chapel',
+    photo: null,
+    source: 'https://jewsineastprussia.de/synagogues-in-east-prussia-a-z/',
+    href: null,
+    ru: [
+      'Часовня еврейского кладбища Тильзита',
+      'Советск · бывший Тильзит',
+      'Сохранившееся здание бывшей кладбищенской часовни. Синагога Тильзита была разрушена в 1938 году. Маршрут и доступ уточните в общине.',
+    ],
+    en: [
+      'Tilsit Jewish cemetery chapel',
+      'Sovetsk · former Tilsit',
+      'The former cemetery chapel survives. Tilsit’s synagogue was destroyed in 1938. Ask the community about directions and access.',
+    ],
+    he: [
+      'קפלת בית העלמין היהודי בטילזיט',
+      'סובטסק · טילזיט לשעבר',
+      'מבנה הקפלה של בית העלמין שרד. בית הכנסת בטילזיט נהרס ב־1938. מומלץ לברר בקהילה את המסלול ואת אפשרויות הגישה.',
+    ],
+  },
 ];
+
+/** Historical destinations; never presented as addresses of active synagogues. */
 export const REGIONAL = [
-  ['Зеленоградск · Кранц', 'Zelenogradsk · Cranz', 'זלנוגרדסק · קרנץ'],
-  ['Гусев · Гумбиннен', 'Gusev · Gumbinnen', 'גוסב · גומבינן'],
-  ['Черняховск · Инстербург', 'Chernyakhovsk · Insterburg', 'צ׳רניאחובסק · אינסטרבורג'],
-  ['Советск · Тильзит', 'Sovetsk · Tilsit', 'סובטסק · טילזיט'],
+  {
+    id: 'cranz',
+    ru: [
+      'Зеленоградск · Кранц',
+      'Синагога Кранца стояла на Rosenstraße — нынешней улице Тургенева. В каталоге сохранены исторические фотографии и документы.',
+    ],
+    en: [
+      'Zelenogradsk · Cranz',
+      'Cranz’s synagogue stood on Rosenstraße, now Turgeneva Street. Historical photographs and documents are available in the catalogue.',
+    ],
+    he: [
+      'זלנוגרדסק · קרנץ',
+      'בית הכנסת בקרנץ עמד ברחוב רוזנשטראסה, כיום טורגנבה. בקטלוג שמורים תצלומים ומסמכים היסטוריים.',
+    ],
+  },
+  {
+    id: 'gumbinnen',
+    ru: [
+      'Гусев · Гумбиннен',
+      'В городе была собственная синагога; в каталоге представлены её фасад, план и интерьер. Это исторический адрес еврейской общины.',
+    ],
+    en: [
+      'Gusev · Gumbinnen',
+      'The town had its own synagogue. The catalogue records its façade, plan and interior as part of the local Jewish community’s history.',
+    ],
+    he: [
+      'גוסב · גומבינן',
+      'בעיר היה בית כנסת. הקטלוג מציג את חזיתו, את תכניתו ואת פנים המבנה כחלק מתולדות הקהילה.',
+    ],
+  },
+  {
+    id: 'insterburg',
+    ru: [
+      'Черняховск · Инстербург',
+      'Синагога и еврейское кладбище — точки исторического маршрута по Инстербургу. Каталог позволяет сопоставить город с архивными видами.',
+    ],
+    en: [
+      'Chernyakhovsk · Insterburg',
+      'The synagogue and Jewish cemetery are landmarks in historic Insterburg. The catalogue helps connect the town with archival views.',
+    ],
+    he: [
+      'צ׳רניאחובסק · אינסטרבורג',
+      'בית הכנסת ובית העלמין היהודי הם נקודות במסלול ההיסטורי בעיר. הקטלוג מאפשר להשוות לתצלומי ארכיון.',
+    ],
+  },
+  {
+    id: 'labiau',
+    ru: [
+      'Полесск · Лабиау',
+      'Синагога Лабиау документирована историческими фотографиями. Место включено в каталог еврейского наследия Восточной Пруссии.',
+    ],
+    en: [
+      'Polessk · Labiau',
+      'Historical photographs document Labiau’s synagogue, included in the catalogue of East Prussian Jewish heritage.',
+    ],
+    he: [
+      'פולסק · לאביאו',
+      'בית הכנסת בלאביאו מתועד בתצלומים היסטוריים ונכלל בקטלוג המורשת היהודית של פרוסיה המזרחית.',
+    ],
+  },
+  {
+    id: 'darkehmen',
+    ru: [
+      'Озёрск · Даркемен',
+      'У местной общины была синагога. Архивные виды в историческом каталоге помогают познакомиться с её обликом.',
+    ],
+    en: [
+      'Ozyorsk · Darkehmen',
+      'The local community had a synagogue. Archival views in the historical catalogue document its appearance.',
+    ],
+    he: [
+      'אוזיורסק · דארקמן',
+      'לקהילה המקומית היה בית כנסת. תצלומי הארכיון בקטלוג מתעדים את מראהו.',
+    ],
+  },
+  {
+    id: 'eydtkuhnen',
+    ru: [
+      'Чернышевское · Эйдткунен',
+      'Приграничный посёлок с историей еврейской общины и синагоги. В каталоге опубликованы виды здания, в том числе со стороны сада.',
+    ],
+    en: [
+      'Chernyshevskoye · Eydtkuhnen',
+      'A border settlement with a Jewish community and synagogue history. The catalogue includes views of the building and its garden side.',
+    ],
+    he: [
+      'צ׳רנישבסקויה · איידטקונן',
+      'יישוב גבול עם היסטוריה של קהילה ובית כנסת. בקטלוג מופיעים תצלומי המבנה, גם מצד הגן.',
+    ],
+  },
+  {
+    id: 'friedland',
+    ru: [
+      'Правдинск · Фридланд',
+      'Синагога Фридланда отмечена в каталоге общин региона. Материалы предназначены для изучения истории города.',
+    ],
+    en: [
+      'Pravdinsk · Friedland',
+      'Friedland’s synagogue is recorded in the regional communities catalogue, a resource for exploring the town’s history.',
+    ],
+    he: [
+      'פראבדינסק · פרידלנד',
+      'בית הכנסת בפרידלנד מופיע בקטלוג קהילות האזור, כמקור לחקר תולדות העיר.',
+    ],
+  },
+  {
+    id: 'gerdauen',
+    ru: [
+      'Железнодорожный · Гердауэн',
+      'Ещё один город области, где существовала синагога. Исторический каталог сохраняет сведения об этой общине.',
+    ],
+    en: [
+      'Zheleznodorozhny · Gerdauen',
+      'Another town in the region that had a synagogue. The historical catalogue preserves information about its Jewish community.',
+    ],
+    he: [
+      'ז׳לזנודורוז׳ני · גרדאואן',
+      'עיר נוספת באזור שבה היה בית כנסת. הקטלוג ההיסטורי שומר מידע על קהילתה היהודית.',
+    ],
+  },
 ];

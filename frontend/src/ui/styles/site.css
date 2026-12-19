@@ -173,46 +173,14 @@ a[href^='tel:'] {
   width: 100%;
 }
 
-/* ---------- native scrollbars, in the site's palette ---------- */
-@media (forced-colors: none) {
-  :where(html, body, body *) {
-    scrollbar-width: thin;
-    scrollbar-color: var(--gold) color-mix(in srgb, var(--fg) 8%, var(--bg));
-  }
-  /* Chromium and Safari use rounded thumbs; Firefox uses the native thin variant. */
-  @supports selector(::-webkit-scrollbar) {
-    :where(html, body, body *) {
-      scrollbar-width: auto;
-      scrollbar-color: auto;
-    }
-    ::-webkit-scrollbar {
-      width: 10px;
-      height: 10px;
-    }
-    ::-webkit-scrollbar-track {
-      background: color-mix(in srgb, var(--fg) 8%, var(--bg));
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb {
-      min-height: 40px;
-      border: 2px solid transparent;
-      border-radius: 999px;
-      background: var(--gold);
-      background-clip: padding-box;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: color-mix(in srgb, var(--gold) 75%, var(--fg));
-    }
-    ::-webkit-scrollbar-thumb:active {
-      background-color: var(--fg-mute);
-    }
-    ::-webkit-scrollbar-corner {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-button {
-      display: none;
-    }
-  }
+/* Hide the chrome; native wheel, touch and keyboard scrolling remain available. */
+:where(html, body, body *) {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* ---------- tones & sections ---------- */
@@ -1361,7 +1329,8 @@ html:not([data-anim='on']) .marquee {
 .hdr {
   position: sticky;
   top: 0;
-  background: var(--cream);
+  background: var(--bg);
+  color: var(--fg);
   box-shadow: 0 1px 0 var(--line);
   z-index: 30;
   display: flex;
@@ -2164,4 +2133,68 @@ a.social:hover {
 }
 .custom-select__option[data-current='true'] {
   font-family: var(--f-ui-sb);
+}
+
+/* Header inherits the palette of the section at the top of the reading area. */
+.hdr {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    padding 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.hdr .hdr__link,
+.hdr .hdr__icon,
+.hdr .hdr__burger,
+.hdr .hdr__donate {
+  color: var(--fg);
+}
+.hdr .hdr__link--donate,
+.hdr .hdr__donate {
+  border-color: var(--fg);
+}
+.hdr .hdr__link--donate:hover,
+.hdr .hdr__link--donate[aria-current='page'],
+.hdr .hdr__donate:hover,
+.hdr .hdr__donate[aria-current='page'] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.hdr .lang__btn {
+  color: var(--fg-mute);
+}
+.hdr .lang__btn:hover,
+.hdr .lang__btn[aria-pressed='true'] {
+  color: var(--fg);
+}
+.hdr .tw {
+  color: var(--fg);
+}
+.hdr .tw__heb,
+.hdr .tw__label {
+  color: var(--fg-mute);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hdr {
+    transition: none;
+  }
+}
+
+.tw-bar-host {
+  background: var(--bg);
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease;
+}
+.tw-bar-host .tw--bar {
+  color: var(--fg);
+  --fg-mute: inherit;
+  --line: inherit;
+  border-color: var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-bar-host {
+    transition: none;
+  }
 }

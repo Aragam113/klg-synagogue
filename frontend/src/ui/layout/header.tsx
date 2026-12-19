@@ -11,6 +11,7 @@ import { LangSwitch } from './lang-switch';
 import { isActivePath, MAIN_NAV } from './nav';
 import { TodayWidget } from './slots/today-widget';
 import { useSiteContacts } from './slots/use-site-contacts';
+import { useHeaderTone } from './use-header-tone';
 
 export const Logo = ({ light }: { light?: boolean }) => {
   const { t } = useLang();
@@ -57,20 +58,13 @@ const PhoneIcon = () => (
 export const SiteHeader = () => {
   const { t } = useLang();
   const pathname = usePathname();
+  const tone = useHeaderTone(pathname);
+  const dark = tone === 'deep' || tone === 'deeper' || tone === 'ink';
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const { phone } = useSiteContacts();
   useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    const header = document.querySelector<HTMLElement>('.hdr');
-    const update = () => {
-      if (header) header.dataset.scrolled = String(window.scrollY > 24);
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
   useEffect(() => {
     lockScroll(open);
     if (!open) return;
@@ -113,13 +107,11 @@ export const SiteHeader = () => {
   }, [open]);
 
   return (
-    <header className="hdr">
-      <Logo />
-      {pathname === '/' ? (
-        <span className="hdr__bh" lang="he" dir="rtl" title="ברוך השם">
-          ב״ה
-        </span>
-      ) : null}
+    <header className={'hdr tone-' + tone}>
+      <Logo light={dark} />
+      <span className="hdr__bh" lang="he" dir="rtl" title="ברוך השם">
+        ב״ה
+      </span>
       <nav className="hdr__nav" aria-label={t('nav.main')}>
         {MAIN_NAV.map((n) => (
           <Link

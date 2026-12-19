@@ -8,7 +8,6 @@ export interface ExcursionsViewProps {
   prices: { standard: string; reduced: string; walking: string };
   priceSrcs: string[];
   phone: Fact<string>;
-  nearby: SectionsContent['visit']['howTo']['nearby'];
   times: string;
 }
 
@@ -17,7 +16,6 @@ export const excursionsModel = (c: SectionsContent, lang: string): ExcursionsVie
   const rub = (n: number) => formatRub(n, lang);
   return {
     content: c.visit.excursions,
-    nearby: c.visit.howTo.nearby.slice(2),
     times: SITE.hours.excursionSlots.value.join(' · '),
     prices: {
       standard: rub(P.excursion.value.standard),

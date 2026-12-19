@@ -38,10 +38,40 @@ try {
         if (i === 1) { assert.match(chapter.href, /type=events/); assert.match(chapter.href, /subcategory=holidays/); }
       }
     }
+    // Same page with and without ?lang must share the reading position.
+    if (mobile) {
+      for (const selector of ['.home-hero', '#welcome']) {
+        const buttons = await page.$$eval(selector + ' .home-hero__actions a', es => es.map(e => { const r = e.getBoundingClientRect(); return {x:r.x,width:r.width}; }));
+        assert.equal(buttons.length, 3);
+        assert.ok(buttons.every(r => Math.abs(r.x-buttons[0].x)<1 && Math.abs(r.width-buttons[0].width)<1), 'balanced phone buttons');
+      }
+    }
+    assert.equal(await page.$eval('html', e => getComputedStyle(e).scrollbarWidth), 'none');
+    const scrollSection = async (selector, tone) => {
+      await page.evaluate(selector => { window.dispatchEvent(new WheelEvent('wheel')); const e = document.querySelector(selector); scrollTo(0,e.getBoundingClientRect().top + scrollY + 50); }, selector);
+      await page.waitForFunction(tone => document.querySelector('.hdr').classList.contains('tone-'+tone), {}, tone);
+    };
+    await scrollSection('#welcome', 'deep');
+    await scrollSection('.home-events', 'ink');
+    await page.evaluate(() => { window.dispatchEvent(new WheelEvent('wheel')); scrollTo(0,1000); });
+    await pause(450);
+    const homePosition = await page.evaluate(() => scrollY);
+    // Use real header links, including the phone menu.
+    if (mobile) { await page.click('.hdr__burger'); await page.waitForSelector('.mnav[data-open="true"]'); await pause(350); await page.click('.mnav__link[href$="/community"]'); }
+    else await page.$eval('.hdr__nav a[href$="/community"]', e => e.click());
+    await page.waitForSelector('.community-photo-bg'); await pause(450);
+    await page.evaluate(() => { window.dispatchEvent(new WheelEvent('wheel')); scrollTo(0,550); }); await pause(450);
+    const communityPosition = await page.evaluate(() => scrollY);
+    await page.$eval('.hdr > .logo', e => e.click()); await page.waitForSelector('.home-hero'); await pause(700);
+    assert.ok(Math.abs((await page.evaluate(() => scrollY))-homePosition)<8, label+': logo restores home without lang query');
+    await page.goBack(); await page.waitForSelector('.community-photo-bg'); await pause(700);
+    assert.ok(Math.abs((await page.evaluate(() => scrollY))-communityPosition)<8, label+': browser back restores community');
     await goto('community/');
     assert.match(await page.$eval('h1', e => e.textContent), /Еврейская община города Калининграда/);
     for (const route of ['programs', 'donate', 'ask-rabbi', 'schedule']) assert.ok(await page.$('.sx-hero a[href$="/' + route + '"]'), 'community action ' + route);
     assert.ok(await page.$('.community-photo-bg'));
+    assert.equal(await page.$('.sx-hero__media'), null, 'the foreground arch is completely removed');
+    assert.ok(await page.$('.hdr__bh'), 'blessing persists on inner pages');
     await goto('news/?type=events');
     assert.equal(await page.$eval('h1', e => e.textContent), 'Что нового');
     assert.equal(await page.$$('select').then(e => e.length), 0);
@@ -94,7 +124,13 @@ try {
     assert.ok(await page.$('.sx-hero a[href$="/visit/how-to-get"]'));
     const secondary = await page.$$eval('.sx-visit-links a', es => es.map(e => e.getAttribute('href')));
     assert.deepEqual(secondary.map(e=>e.split('/').pop()), ['schedule','kosher','museum']);
-    await goto('visit/jewish-places/'); assert.equal(await page.$$('.place-card').then(e=>e.length), 9);
+    await goto('visit/excursions/');
+    assert.equal(await page.$$('.places-grid--compact .place-card').then(e=>e.length), 10);
+    assert.equal(await page.$$('.places-regional--compact article').then(e=>e.length), 8);
+    assert.equal(await page.$$('.places-grid--compact img').then(e=>e.length), 0);
+    assert.ok(await page.$eval('.places-grid--compact', e => e.getBoundingClientRect().right <= innerWidth));
+    await goto('visit/jewish-places/'); assert.equal(await page.$$('.place-card').then(e=>e.length), 10);
+    assert.equal(await page.$$('.places-regional > article').then(e=>e.length), 8);
     await page.evaluate(async () => { const imgs=[...document.querySelectorAll('.place-card img')]; imgs.forEach(img => { img.loading = 'eager'; }); await Promise.all(imgs.map(img => img.decode())); });
     await page.close(); console.log(label + ': December community scenarios passed');
   }

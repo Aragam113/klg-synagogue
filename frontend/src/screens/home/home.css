@@ -1281,3 +1281,17 @@ html[data-motion='on'] .pinned__chapter[data-current='false'] {
     opacity: 1;
   }
 }
+
+/* Both welcome blocks keep one clear action per row on a phone. */
+@media (max-width: 767px) {
+  .home-hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 24rem);
+    gap: 12px;
+  }
+  .home-hero__actions .btn {
+    width: 100%;
+    min-height: 50px;
+  }
+}

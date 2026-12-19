@@ -1,12 +1,11 @@
 import { useLang } from '@/i18n/use-lang';
-import { Band, Figure, PageHero, SectionPage, SourceLink } from '@/screens/visit-shared/ui';
-import { Button, Link, Text } from '@/ui/kit';
+import { Band, PageHero, SectionPage } from '@/screens/visit-shared/ui';
+import { Button, Text } from '@/ui/kit';
 
-import { PLACES, REGIONAL } from './data';
+import { PlacesCollection, RegionalPlaces } from './collection';
 
 export const JewishPlacesScreen = () => {
-  const { lang, t } = useLang('sections');
-  const index = { ru: 0, en: 1, he: 2 }[lang];
+  const { t } = useLang('sections');
   return (
     <SectionPage titleKey="jewishPlaces">
       <PageHero
@@ -24,41 +23,11 @@ export const JewishPlacesScreen = () => {
         </Button>
       </PageHero>
       <Band title={t('places.route')}>
-        <div className="places-grid">
-          {PLACES.map((p, i) => (
-            <article className="place-card" key={p.id} id={p.id}>
-              {p.photo ? (
-                <Figure id={p.photo} ratio="4 / 3" />
-              ) : (
-                <span className="place-card__number" aria-hidden>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              )}
-              <div>
-                <p className="eyebrow">{p[lang][1]}</p>
-                <h2>{p[lang][0]}</h2>
-                <Text>{p[lang][2]}</Text>
-                <div className="btns">
-                  {p.href ? <Link href={p.href}>{t('places.details')} →</Link> : null}
-                  <SourceLink href={p.source} />
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <PlacesCollection />
       </Band>
       <Band tone="deep" pattern title={t('places.regional')}>
         <Text>{t('places.historical')}</Text>
-        <div className="places-regional">
-          {REGIONAL.map((row) => (
-            <Link
-              key={row[0]}
-              href="https://jewsineastprussia.de/synagogues-in-east-prussia-a-z-2/"
-            >
-              {row[index]} ↗
-            </Link>
-          ))}
-        </div>
+        <RegionalPlaces />
         <Text>{t('places.routeHelp')}</Text>
         <Button href="/contacts" variant="light" arrow>
           {t('places.ask')}

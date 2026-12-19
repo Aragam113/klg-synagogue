@@ -1071,3 +1071,74 @@ html[data-motion='on'] .sx-figure .arch img {
     max-height: 250px;
   }
 }
+
+/* Heritage cards stay within the screen; the excursions overview shares the catalogue. */
+.place-card .sx-figure__frame {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+}
+.place-card .sx-figure__frame .arch {
+  border-radius: 12px;
+}
+.places-grid--compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+}
+.places-grid--compact .place-card {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
+.places-grid--compact .place-card__number {
+  font-size: 1.8rem;
+  margin-top: 2px;
+}
+.places-grid--compact .place-card h2 {
+  font-size: 1.5rem;
+  margin: 8px 0 12px;
+}
+.places-grid--compact .place-card .btns {
+  margin-top: 16px;
+  font-size: 1rem;
+}
+.places-regional > article {
+  min-width: 0;
+  border-block-end: 1px solid var(--line);
+  padding-block: 18px;
+}
+.places-regional h3 {
+  font: 1.5rem/1.35 var(--f-display);
+  margin: 0 0 12px;
+}
+.places-regional a {
+  display: inline-block;
+  border: 0;
+  padding: 8px 0;
+  font-size: 1rem;
+}
+.places-regional--compact h3,
+.places-regional--compact a {
+  margin: 0;
+  font: 1.05rem/1.45 var(--f-ui-md);
+}
+.places-regional--compact > article {
+  padding-block: 4px;
+}
+.places-subtitle {
+  font: 2rem/1.25 var(--f-display);
+  margin-block: 3rem 1rem;
+}
+.sx-hero:has(.community-photo-bg) .sx-hero__text {
+  max-width: 58rem;
+}
+@media (max-width: 767px) {
+  .places-grid--compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+.places-regional > article {
+  scroll-margin-block-start: 130px;
+}

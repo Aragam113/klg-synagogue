@@ -23,7 +23,7 @@ try {
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewport({ width, height: 900, deviceScaleFactor: 1 });
     for (const lang of ['ru', 'en', 'he']) {
-      for (const route of ['', 'donate', 'visit', 'history', 'visit/kosher', 'events']) {
+      for (const route of ['', 'donate', 'visit', 'history', 'visit/kosher', 'events', 'community', 'visit/excursions', 'visit/jewish-places']) {
         const label = (route || 'home') + ' / ' + lang + ' / ' + width;
         await page.goto(BASE + route + '?lang=' + lang, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.hdr');
@@ -39,6 +39,16 @@ try {
         if (['visit', 'history', 'visit/kosher'].includes(route)) assert.ok(layout.quietWords > 0, label + ': background lettering is preserved');
         const supportCaps = await page.$eval('.hdr__link--donate', el => getComputedStyle(el).textTransform);
         assert.equal(supportCaps, 'uppercase', label + ': support action matches navigation');
+        if (route === 'community') {
+          assert.equal(await page.$('.sx-hero__media'), null, label + ': foreground arch removed');
+          assert.ok(await page.$('.community-photo-bg'), label + ': photo background kept');
+        }
+        if (route === 'visit/excursions' || route === 'visit/jewish-places') {
+          assert.equal(await page.$$('.place-card').then(es => es.length), 10, label + ': complete shared catalogue');
+          assert.equal(await page.$$('.places-regional > article').then(es => es.length), 8, label + ': regional history');
+          assert.ok(await page.$$eval('.place-card', es => es.every(e => { const r=e.getBoundingClientRect();return r.left >= 0 && r.right <= innerWidth+1; })), label + ': cards fit screen');
+          assert.ok(await page.$$eval('.place-card .sx-figure__frame', es => es.every(e => e.getBoundingClientRect().height <= 271)), label + ': bounded catalogue photos');
+        }
         if (route === 'visit') {
           assert.equal(await page.$$eval('[data-visit-gallery] img', (images) => images.length), 6, label + ': more than three initial pictures');
           if ((width === 390 || width === 1440) && lang === 'ru') {
