@@ -1405,6 +1405,7 @@ html:not([data-anim='on']) .marquee {
 @media (min-width: 1200px) {
   .hdr__nav {
     display: flex;
+    margin-inline-end: auto;
     gap: clamp(12px, 1.5vw, 24px);
     align-items: center;
   }
