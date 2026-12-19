@@ -27,6 +27,7 @@ export const CommunityView = (p: CommunityViewProps) => {
     <SectionPage titleKey="community">
       <PageHero
         hero={m.hero}
+        ghostSeed={`hero|torah2026|${GW.kehila}`}
         background={<CommunityPhotoBackground />}
         watermark={t('brandWatermark')}
         quiet

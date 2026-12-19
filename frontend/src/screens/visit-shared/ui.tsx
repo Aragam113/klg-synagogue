@@ -91,7 +91,7 @@ export const PageHero = ({
         seed={ghostSeed ?? `hero|${photo ?? ''}|${words[0]}`}
         words={words}
         tone="dark"
-        titleAt={photo ? 'start' : 'center'}
+        titleAt={photo || background ? 'start' : 'center'}
         anchor="center"
         density={{ desk: 6, phone: 1 }}
       />

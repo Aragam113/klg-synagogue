@@ -70,6 +70,7 @@ try {
     assert.match(await page.$eval('h1', e => e.textContent), /Еврейская община города Калининграда/);
     for (const route of ['programs', 'donate', 'ask-rabbi', 'schedule']) assert.ok(await page.$('.sx-hero a[href$="/' + route + '"]'), 'community action ' + route);
     assert.ok(await page.$('.community-photo-bg'));
+    assert.match(await page.$eval('.sx-hero .gf', e => e.dataset.ghost), /^hero\|torah2026\|/, 'original community lettering pattern stays');
     assert.equal(await page.$('.sx-hero__media'), null, 'the foreground arch is completely removed');
     assert.ok(await page.$('.hdr__bh'), 'blessing persists on inner pages');
     await goto('news/?type=events');
