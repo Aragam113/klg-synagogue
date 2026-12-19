@@ -57,7 +57,7 @@ try {
     await pause(450);
     const homePosition = await page.evaluate(() => scrollY);
     // Use real header links, including the phone menu.
-    if (mobile) { await page.click('.hdr__burger'); await page.waitForSelector('.mnav[data-open="true"]'); await pause(350); await page.click('.mnav__link[href$="/community"]'); }
+    if (mobile) { await page.tap('.hdr__burger'); await page.waitForSelector('.mnav[data-open="true"]'); await pause(350); await page.click('.mnav__link[href$="/community"]'); }
     else await page.$eval('.hdr__nav a[href$="/community"]', e => e.click());
     await page.waitForSelector('.community-photo-bg'); await pause(450);
     await page.evaluate(() => { window.dispatchEvent(new WheelEvent('wheel')); scrollTo(0,550); }); await pause(450);
