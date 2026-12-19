@@ -4,6 +4,7 @@ import { SRC } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
 import type { Day, Zmanim } from '@/store/api/calendar';
 import {
+  Button,
   Container,
   Empty,
   ErrorBox,
@@ -31,6 +32,9 @@ const ZMANIM: (keyof Zmanim)[] = [
   'shma',
   'tfila',
   'chatzot',
+  'minchaGedola',
+  'minchaKetana',
+  'plag',
   'shkia',
   'tzet',
 ];
@@ -136,7 +140,12 @@ const DayCard = ({
         </dl>
       ) : null}
     </div>
-    <dl className="sch-day__times">
+    <dl className="sch-day__times" aria-label={t('page.serviceTimes')}>
+      {d.services ? (
+        <div className="sch-service-label">
+          <dt>{t('page.serviceTimes')}</dt>
+        </div>
+      ) : null}
       {
         d.services
           ? SERVICES.filter((s) => d.services?.[s]).map((s) => (
@@ -261,7 +270,13 @@ export const ScheduleView = (m: ScheduleViewProps) => {
 
       <Section tone="canvas" className="sch">
         <Container>
-          <CandlesWidget className="sch-candles" />
+          <CandlesWidget className="sch-candles" expandable />
+          <div className="sch-guide">
+            <h2>{t('page.guideTitle')}</h2>
+            <p>{t('page.guide')}</p>
+            <p>{t('page.servicesNote')}</p>
+            <p>{t('page.zmanimNote')}</p>
+          </div>
           <div className="sch-controls">
             <div className="sch-controls__period">
               <Select
@@ -292,14 +307,9 @@ export const ScheduleView = (m: ScheduleViewProps) => {
                   {t(`page.${v}`)}
                 </button>
               ))}
-              <button
-                type="button"
-                className="sch-toggle sch-toggle--zmanim"
-                aria-pressed={m.zmanim}
-                onClick={m.onToggleZmanim}
-              >
-                {t(m.zmanim ? 'page.hideZmanim' : 'page.showZmanim')}
-              </button>
+              <Button variant="ghost" onPress={m.onReset}>
+                {t('page.reset')}
+              </Button>
             </div>
           </div>
 

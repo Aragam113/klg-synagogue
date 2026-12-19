@@ -1,4 +1,27 @@
-import { Module, NotFoundException, forwardRef } from '@nestjs/common';
+import {
+  Module,
+  NotFoundException,
+  BadRequestException,
+  forwardRef,
+} from '@nestjs/common';
+import { subcategories } from './categories';
+
+function validateRubric(
+  data: Record<string, unknown>,
+  existing?: { category: string; subcategory: string }
+) {
+  const category = String(data.category ?? existing?.category ?? 'community');
+  const subcategory = String(
+    data.subcategory ?? existing?.subcategory ?? subcategories(category)[0]
+  );
+  if (!subcategories(category).includes(subcategory))
+    throw new BadRequestException({
+      message: 'Рубрика не соответствует разделу',
+      fields: { subcategory: 'out_of_range' },
+    });
+  data.category = category;
+  data.subcategory = subcategory;
+}
 import { TypeOrmModule } from '@nestjs/typeorm';
 import {
   AlbumEntity,
@@ -48,6 +71,7 @@ const adminControllers = [
       notFound: 'Новость не найдена',
       // Первая публикация проставляет дату, если редактор её не задал.
       prepare: (data, _em, existing) => {
+        validateRubric(data, existing);
         const publishing = data.status === 'published';
         if (publishing && !data.publishedAt && !existing?.publishedAt) {
           data.publishedAt = new Date();
@@ -64,6 +88,7 @@ const adminControllers = [
       order: { startsAt: 'DESC' },
       slug: true,
       notFound: 'Событие не найдено',
+      prepare: (data, _em, existing) => validateRubric(data, existing),
     },
     CreateEventDto,
     UpdateEventDto

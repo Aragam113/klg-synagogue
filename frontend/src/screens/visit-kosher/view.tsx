@@ -1,5 +1,6 @@
 import { SITE } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
+import { RelatedNews } from '@/screens/news/related-news';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
 
 import {
@@ -44,6 +45,7 @@ export const KosherView = (p: KosherViewProps) => {
         </div>
         <SourceNotes urls={[p.hoursSrc, p.phone.src, ...p.aboutSrcs]} />
       </Band>
+      <RelatedNews category="visit" subcategory="kosher" />
     </SectionPage>
   );
 };

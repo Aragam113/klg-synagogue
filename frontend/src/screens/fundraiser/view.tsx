@@ -8,7 +8,7 @@ import { formatRub, fundraiserProgress } from '@/screens/events/content-model';
 import { RichText } from '@/screens/events/rich-text';
 import '@/screens/events/styles';
 import { mediaUrl } from '@/store/api/content';
-import { ArchFrame, Rosette } from '@/ui/judaica';
+import { Rosette } from '@/ui/judaica';
 import {
   Button,
   Container,
@@ -66,7 +66,23 @@ export const FundraiserView = ({
             <div className="don-hero__grid" data-fundraiser={f.slug}>
               <Reveal>
                 <Eyebrow>{t('fundraiser.eyebrow')}</Eyebrow>
-                <Title as="h1" size="lg" stroke="reveal" text={f.title} />
+                <div className="fund-intro">
+                  <Title as="h1" size="lg" stroke="reveal" text={f.title} />
+                  {f.cover ? (
+                    <img className="fund-intro__photo" src={mediaUrl(f.cover)} alt={f.title} />
+                  ) : null}
+                </div>
+                {f.status === 'active' ? (
+                  <Button href="#donation-form" arrow>
+                    {t('fundraiser.participate')}
+                  </Button>
+                ) : null}
+                <Supporters
+                  items={supporters}
+                  loading={supportersLoading}
+                  failed={supportersFailed}
+                  onRetry={onSupportersRetry}
+                />
                 <DemoBadge slug={f.slug} />
                 <FallbackBadge show={f.fallback} />
                 <div
@@ -101,17 +117,11 @@ export const FundraiserView = ({
                     </dd>
                   </div>
                 </dl>
-                {f.cover ? <ArchFrame src={mediaUrl(f.cover)} alt={f.title} ratio="4 / 3" /> : null}
+
                 <RichText text={f.body ?? ''} />
                 <ShareAction path={'/fundraisers/' + f.slug} title={f.title} />
-                <Supporters
-                  items={supporters}
-                  loading={supportersLoading}
-                  failed={supportersFailed}
-                  onRetry={onSupportersRetry}
-                />
               </Reveal>
-              <Reveal delay={0.12}>
+              <Reveal delay={0.12} id="donation-form">
                 {f.status === 'active' ? (
                   <>
                     <Title as="h2" size="sm" text={t('fundraiser.donate')} />

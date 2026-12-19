@@ -52,7 +52,7 @@ export async function resetDb(app: INestApplication): Promise<void> {
   if (tables) await db.query(`TRUNCATE ${tables} RESTART IDENTITY CASCADE`);
   const empty = '{"shacharit": null, "mincha": null, "maariv": null}';
   await db.query(
-    `UPDATE schedule_template SET weekday = $1, friday = $1, shabbat = $1 WHERE id = 1`,
+    `UPDATE schedule_template SET weekday = $1, friday = $1, shabbat = $1, days = NULL WHERE id = 1`,
     [empty]
   );
 }

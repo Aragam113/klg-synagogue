@@ -1,6 +1,7 @@
 import { useLang } from '@/i18n/use-lang';
+import { RelatedNews } from '@/screens/news/related-news';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
-import { Link, Text } from '@/ui/kit';
+import { Button, Link, Text } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
 
 import { num } from '../visit-shared/model';
@@ -27,6 +28,22 @@ export const MuseumView = (p: MuseumViewProps) => {
         photo="museum2025"
         ghost={[GW.zachor, GW.beitKnesset, GW.kehila, GW.yerushalayim, GW.emuna, GW.torah]}
       />
+      <Band tone="cream" title={t('currentExhibition')} id="current-exhibition">
+        <div className="sx-cols">
+          <div>
+            <Text lead>{t('currentExhibitionText')}</Text>
+            <div className="btns">
+              <Button href="/news?category=visit&subcategory=museum" arrow>
+                {t('museumNews')}
+              </Button>
+              <Button href={p.site} variant="ghost">
+                {t('museumSite')}
+              </Button>
+            </div>
+          </div>
+          <Figure id="museum2025" ratio="4 / 3" />
+        </div>
+      </Band>
       <Band tone="cream" title={m.about.title}>
         <Paras items={m.about.paragraphs} />
         <SourceLink href={p.aboutSrc} />
@@ -101,6 +118,7 @@ export const MuseumView = (p: MuseumViewProps) => {
           <Figure id="k1900" />
         </div>
       </Band>
+      <RelatedNews category="visit" subcategory="museum" />
     </SectionPage>
   );
 };

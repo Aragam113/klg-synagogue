@@ -43,6 +43,9 @@ describe('Календарь и расписание (e2e)', () => {
       'shma',
       'tfila',
       'chatzot',
+      'minchaGedola',
+      'minchaKetana',
+      'plag',
       'shkia',
       'tzet',
     ]);

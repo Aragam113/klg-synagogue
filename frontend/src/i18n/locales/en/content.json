@@ -28,15 +28,15 @@
   },
   "news": {
     "eyebrow": "News",
-    "title": "News and announcements",
-    "italic": "announcements",
+    "title": "What’s new",
+    "italic": "new",
     "announcement": "Announcement",
     "back": "All news",
     "source": "Source: Telegram channel",
     "photos": "Photos",
     "morePosts": "photos also from posts",
-    "empty": "No news yet",
-    "emptyText": "Check the events page for what's coming up.",
+    "empty": "No posts in this topic yet",
+    "emptyText": "Choose another section or reset the filters.",
     "home": "Home",
     "crumbs": "Breadcrumbs",
     "readTime": "{{n}} min read",
@@ -57,7 +57,36 @@
     "tgText": "Photos, announcements and greetings right after events — in the community Telegram channel.",
     "tgButton": "Open the channel",
     "pinned": "Pinned",
-    "upcoming": "Upcoming events"
+    "upcoming": "Upcoming events",
+    "feedLead": "Community news, announcements and upcoming events in one feed.",
+    "feedType": "Show",
+    "types": {
+      "all": "All",
+      "news": "News",
+      "events": "Events"
+    },
+    "category": "Section",
+    "subcategory": "Topic",
+    "allCategories": "All sections",
+    "allSubcategories": "All topics",
+    "period": "Period",
+    "past": "Past events",
+    "reset": "Reset filters",
+    "categories": {
+      "community": "Community",
+      "visit": "Visitors"
+    },
+    "subcategories": {
+      "general": "Community life",
+      "prayer": "Prayer and Shabbat",
+      "holidays": "Holidays",
+      "programs": "Programs and classes",
+      "charity": "Help and charity",
+      "museum": "Museum",
+      "kosher": "Kosher canteen",
+      "excursions": "Tours",
+      "history": "History"
+    }
   },
   "fundraisers": {
     "help": "Help",
@@ -74,7 +103,14 @@
     "schedule": "When",
     "contact": "Contact",
     "empty": "Programs are coming soon",
-    "emptyText": "Ask the community office about classes."
+    "emptyText": "Ask the community office about classes.",
+    "back": "All programs",
+    "details": "About the program",
+    "id": "Program ID",
+    "join": "Ask about joining",
+    "notFound": "No posts in this topic yet",
+    "enerjew": "EnerJew youth club",
+    "enerjewText": "Meetings, trips and holidays with the community youth club."
   },
   "departments": {
     "eyebrow": "At the synagogue",

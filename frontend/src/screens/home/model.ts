@@ -49,7 +49,11 @@ export const LEDGER = [
 /** «Community life» pinned chapters: texts in `home:community.<id>`, photos from PHOTOS. */
 export const COMMUNITY = [
   { id: 'prayer', href: '/schedule', photo: 'prayer2026' },
-  { id: 'holidays', href: '/schedule', photo: 'chanukah2025' },
+  {
+    id: 'holidays',
+    href: '/news?type=events&category=community&subcategory=holidays',
+    photo: 'chanukah2025',
+  },
   { id: 'programs', href: '/programs', photo: 'concert2024' },
   { id: 'help', href: '/help', photo: 'table2025' },
 ] as const;
@@ -132,5 +136,7 @@ export const VISIT = [
   { id: 'excursions', href: '/visit/excursions', photo: 'hallAron2025' },
   { id: 'museum', href: '/visit/museum', photo: 'museum2025' },
   { id: 'kosher', href: '/visit/kosher', photo: 'dining' },
-  { id: 'prayer', href: '/schedule', photo: 'prayer2026' },
+  { id: 'rules', href: '/visit/rules', photo: 'prayer2026' },
+  { id: 'history', href: '/history', photo: 'eve2018' },
+  { id: 'jewishPlaces', href: '/visit/jewish-places', photo: 'orphanage2025' },
 ] as const;

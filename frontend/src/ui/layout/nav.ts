@@ -3,8 +3,6 @@ export const MAIN_NAV = [
   { key: 'community', href: '/community' },
   { key: 'visit', href: '/visit' },
   { key: 'synagogue', href: '/history' },
-  { key: 'schedule', href: '/schedule' },
-  { key: 'events', href: '/events' },
   { key: 'news', href: '/news' },
   { key: 'donate', href: '/donate' },
 ] as const;
@@ -35,7 +33,7 @@ export const FOOTER_COLUMNS = [
     key: 'colLife',
     links: [
       { key: 'schedule', href: '/schedule' },
-      { key: 'events', href: '/events' },
+      { key: 'events', href: '/news?type=events' },
       { key: 'news', href: '/news' },
       { key: 'gallery', href: '/gallery' },
     ],

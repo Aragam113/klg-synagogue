@@ -67,3 +67,9 @@ https://disk.yandex.ru/d/IO_DPE3W5m10FA). Автор — «Архив общин
 - community/tour-official.webp: Новая синагога Калининграда, ©, from the community's former official tour page: https://web.archive.org/web/20231112133901/https://www.kldsynagogue.com/ekskursii-i-informatsiya-dlya-turistov/ex.webp
 - community/dining.webp: Денис Туголуков / Калининград.Ru, © 2019. Previously published on the community canteen page: https://web.archive.org/web/20241217010434/http://sinagoga39.tilda.ws/kosher . Original: https://static.tildacdn.com/tild3563-3435-4537-b233-623965363931/F39D447A-6702-4A9C-9.jpeg . Credit retained.
 - community/tzedakah-illustration.webp: AI-generated illustrative photograph, created for this site with the built-in image generation tool on 2026-11-29. Explicitly labelled as a photoillustration; no actual person or synagogue depicted. Prompt: close-up adult hand placing a banknote into a plain oak tzedakah box, warm natural light, cream and muted blue, no faces or text.
+
+- yantarny-stone.jpg: Hans-Christian Kords, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Memorial_at_Yantarnyj.jpg. Resized to 1400px.
+
+- becker-park.jpg: Rost.galis, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%BA_%D0%91%D0%B5%D0%BA%D0%BA%D0%B5%D1%80%D0%B0_01.jpg. Resized to 1400px.
+
+- mendelsohn-hall.jpg: Bildarchiv Foto Marburg / unknown, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:K%C3%B6nigsberg,_Friedhof_der_Synagogengemeinde,_Innenansicht.jpg. Resized to 1400px.

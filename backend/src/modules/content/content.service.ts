@@ -104,10 +104,14 @@ export class ContentService {
   async listNews(
     lang: LangCode,
     paging: { page: number; limit: number },
-    kind?: string
+    kind?: string,
+    category?: string,
+    subcategory?: string
   ) {
     const where: FindOptionsWhere<NewsEntity> = { status: 'published' };
     if (kind === 'news' || kind === 'announcement') where.kind = kind;
+    if (category) where.category = category;
+    if (subcategory) where.subcategory = subcategory;
     const [rows, total] = await this.news.findAndCount({
       where,
       order: {
@@ -167,11 +171,15 @@ export class ContentService {
     lang: LangCode,
     paging: { page: number; limit: number },
     past: boolean,
-    now = new Date()
+    now = new Date(),
+    category?: string,
+    subcategory?: string
   ) {
     const [rows, total] = await this.events.findAndCount({
       where: {
         status: 'published',
+        ...(category ? { category } : {}),
+        ...(subcategory ? { subcategory } : {}),
         startsAt: past ? LessThan(now) : MoreThanOrEqual(now),
       },
       order: { startsAt: past ? 'DESC' : 'ASC' },
@@ -301,11 +309,14 @@ export class ContentService {
       snippet: string;
       fb: boolean;
     }[] = await this.news.query(sql, [pattern, l]);
-    const urls: Record<SearchType, (slug: string | null) => string> = {
+    const urls: Record<
+      SearchType,
+      (slug: string | null, id: string) => string
+    > = {
       news: (s) => `/news/${s}`,
       event: (s) => `/events/${s}`,
       fundraiser: (s) => `/fundraisers/${s}`,
-      program: () => '/programs',
+      program: (_s, id) => `/programs/${id}`,
       department: () => '/departments',
     };
     return {
@@ -316,7 +327,7 @@ export class ContentService {
         slug: r.slug,
         title: r.title,
         snippet: r.snippet ?? '',
-        url: urls[r.type](r.slug),
+        url: urls[r.type](r.slug, r.id),
         fallback: l !== 'ru' && r.fb,
       })),
     };

@@ -22,11 +22,19 @@ export const useSections = () => {
 };
 
 /** Страница раздела: <title> «Страница — Новая синагога Калининграда». */
-export const SectionPage = ({ titleKey, children }: { titleKey: string; children: ReactNode }) => {
+export const SectionPage = ({
+  titleKey,
+  title,
+  children,
+}: {
+  titleKey: string;
+  title?: string;
+  children: ReactNode;
+}) => {
   const { t } = useLang('sections');
   return (
     <Page
-      title={`${t(`page.${titleKey}`)}`}
+      title={title ?? t(`page.${titleKey}`)}
       className={`sx ${['visit', 'hours', 'howTo', 'rules', 'excursions', 'museum', 'kosher'].includes(titleKey) ? 'sx--compact' : ''}`}
     >
       {children}
@@ -46,6 +54,7 @@ export const PageHero = ({
   ghostSeed,
   media,
   mediaFirst,
+  background,
   watermark,
   quiet = false,
   children,
@@ -54,6 +63,7 @@ export const PageHero = ({
   photo?: string;
   media?: ReactNode;
   mediaFirst?: boolean;
+  background?: ReactNode;
   watermark?: string;
   /** Keep the reading area clear of background lettering. */
   quiet?: boolean;
@@ -71,6 +81,7 @@ export const PageHero = ({
       className={`sx-hero${quiet ? ' sx-hero--quiet' : ''}`}
       ariaLabel={hero.title}
     >
+      {background}
       {watermark ? (
         <span className="sx-watermark" aria-hidden>
           {watermark}

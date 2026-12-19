@@ -12,6 +12,8 @@ export const TEST_EDITOR_EMAIL = 'editor2@test.local';
 export const TEST_EDITOR_PASSWORD = 'e2e-editor-password';
 
 process.env.NODE_ENV = 'test';
+// API integration tests use deterministic local astronomy. RSS parsing has separate fixtures.
+process.env.CHABAD_ZMANIM = 'off';
 process.env.DB_HOST = local.DB_HOST ?? 'localhost';
 process.env.DB_PORT = local.DB_PORT ?? '5432';
 process.env.DB_USERNAME = local.DB_USERNAME ?? 'synagogue';

@@ -473,6 +473,16 @@ export const scrollToAnchor = (hash: string): boolean => {
   return true;
 };
 
+export const restoreScroll = (y: number): void => {
+  tp.intent = false;
+  tp.settled = true;
+  cancelGlide();
+  if (lenis) {
+    lenis.resize();
+    lenis.scrollTo(y, { immediate: true });
+  } else window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+};
+
 export const scrollToTop = (): void => {
   tp.intent = false;
   cancelGlide();

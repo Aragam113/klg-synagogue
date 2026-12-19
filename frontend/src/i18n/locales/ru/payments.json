@@ -83,7 +83,8 @@
     "times_one": "{{count}} раз",
     "times_few": "{{count}} раза",
     "times_many": "{{count}} раз",
-    "times_other": "{{count}} раза"
+    "times_other": "{{count}} раза",
+    "participate": "Поучаствовать"
   },
   "thanks": {
     "pageTitle": "Спасибо",

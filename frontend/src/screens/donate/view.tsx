@@ -3,7 +3,7 @@ import { useLang } from '@/i18n/use-lang';
 import { FundraiserCard } from '@/screens/events/cards';
 import '@/screens/events/styles';
 import { Rosette } from '@/ui/judaica';
-import { Arrow, Container, ErrorBox, Eyebrow, Link, Page, Section, Text, Title } from '@/ui/kit';
+import { Button, Container, ErrorBox, Eyebrow, Page, Section, Text, Title } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
 
 import { DonationForm } from './donation-form';
@@ -42,6 +42,14 @@ export const DonateView = ({
                 text={t('donate.title')}
                 italicWord={t('donate.italic')}
               />
+              <div className="don-intro__actions">
+                <Button href="#donation-form" arrow className="don-mobile-cta">
+                  {t('fundraiser.donate')}
+                </Button>
+                <Button href="#fundraisers" variant="ghost" arrow>
+                  {t('donate.targeted')}
+                </Button>
+              </div>
               <Text lead>{t('donate.lead')}</Text>
               <figure className="don-photo">
                 <img
@@ -55,16 +63,7 @@ export const DonateView = ({
                   {t('donate.counter', { count: supportersCount })}
                 </p>
               ) : null}
-              <Link href="#fundraisers" className="don-target">
-                <span className="don-target__body">
-                  <strong>{t('donate.fundraisers')}</strong>
-                  <span>{t('donate.commonLead')}</span>
-                  <span className="don-target__action">{t('donate.targeted')}</span>
-                </span>
-                <span className="don-target__arrow">
-                  <Arrow />
-                </span>
-              </Link>
+
               <Supporters
                 items={supporters}
                 loading={supportersLoading}
@@ -74,7 +73,7 @@ export const DonateView = ({
               <Requisites requisites={requisites} />
               {testMode ? <p className="don-test">{t('donate.testMode')}</p> : null}
             </Reveal>
-            <Reveal delay={0.12} className="don-hero__form">
+            <Reveal delay={0.12} className="don-hero__form" id="donation-form">
               <DonationForm ctx={{ purpose: 'donation' }} />
             </Reveal>
           </div>
@@ -87,11 +86,9 @@ export const DonateView = ({
             <Title as="h2" size="lg" text={t('donate.fundraisers')} stroke="reveal" />
           </div>
           <ErrorBox error={fundraisersError} onRetry={onRetry} />
-          <div className="cnt-grid" data-fundraisers>
-            {fundraisers.map((f, i) => (
-              <Reveal key={f.id} delay={i * 0.06}>
-                <FundraiserCard fundraiser={f} />
-              </Reveal>
+          <div className="fundraiser-rail" data-fundraisers>
+            {fundraisers.map((f) => (
+              <FundraiserCard key={f.id} fundraiser={f} />
             ))}
           </div>
         </Container>

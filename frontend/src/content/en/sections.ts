@@ -10,8 +10,8 @@ export const content: SectionsContent = {
   community: {
     hero: {
       eyebrow: 'Community',
-      title: 'A home where the community lives',
-      italic: 'lives',
+      title: 'The Jewish community of Kaliningrad',
+      italic: 'Kaliningrad',
       lead: 'Prayer and Shabbat, Torah classes, holidays, help and support — everything the New Synagogue does for the Jews of Kaliningrad and the region.',
     },
     // src: FEOR https://feor.ru/administrative-units/kaliningrad/
@@ -70,7 +70,7 @@ export const content: SectionsContent = {
       {
         title: 'Events and news',
         text: 'Holidays, lectures, gatherings and memorial dates.',
-        href: '/events',
+        href: '/news?category=community',
       },
     ],
     // src: TL-comm (10.02.2025), OF-prak (2021), gotov.org programs
@@ -156,7 +156,7 @@ export const content: SectionsContent = {
         href: '/visit/rules',
       },
       {
-        title: 'Tours',
+        title: 'About the tour',
         text: 'The prayer hall, Jewish traditions and the museum are included in one tour: a conversation about Jewish history, religion and culture.',
         href: '/visit/excursions',
       },
@@ -174,6 +174,11 @@ export const content: SectionsContent = {
         title: 'History of the synagogue',
         text: 'From the consecration in 1896 to the revival in 2018.',
         href: '/history',
+      },
+      {
+        title: 'Jewish sites in the region',
+        text: 'Jewish heritage across Kaliningrad and its region: the synagogue, museum, surviving buildings and places of remembrance.',
+        href: '/visit/jewish-places',
       },
     ],
     hours: {

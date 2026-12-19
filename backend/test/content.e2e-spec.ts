@@ -389,7 +389,7 @@ describe('Контент: новости, события, сборы, загру
         expect.objectContaining({
           type: 'program',
           title: 'Kollel Torah',
-          url: '/programs',
+          url: expect.stringMatching(/^\/programs\/[0-9a-f-]+$/),
         }),
       ]);
       const ru = await http

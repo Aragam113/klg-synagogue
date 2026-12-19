@@ -10,6 +10,7 @@ export interface RevealProps {
   delay?: number;
   as?: ElementType;
   className?: string;
+  id?: string;
   style?: CSSProperties;
 }
 
@@ -20,6 +21,7 @@ export const Reveal = ({
   delay = 0,
   as: Tag = 'div',
   className = '',
+  id,
   style,
 }: RevealProps) => {
   const ref = useRef<HTMLElement>(null);
@@ -27,6 +29,7 @@ export const Reveal = ({
   return (
     <Tag
       ref={ref}
+      id={id}
       className={`reveal reveal--${variant} ${className}`}
       style={{ ...style, ['--delay' as string]: `${delay}s` }}
     >

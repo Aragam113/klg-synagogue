@@ -1,3 +1,5 @@
-import { EventsScreen } from '@/screens/events/model-view';
+import { Redirect } from 'expo-router';
 
-export default EventsScreen;
+export default function EventsRedirect() {
+  return <Redirect href="/news?type=events" />;
+}

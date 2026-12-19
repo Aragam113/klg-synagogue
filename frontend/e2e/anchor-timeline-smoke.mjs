@@ -26,6 +26,8 @@ try {
       localStorage.setItem('synagogue.cookieConsent', '1');
     });
     await page.goto(BASE + 'donate/?lang=ru', { waitUntil: 'networkidle0' });
+    await page.waitForSelector('[data-fundraisers] > a');
+    await new Promise(resolve => setTimeout(resolve, 450));
     check(
       await page.$eval(
         'textarea[name="dedication"]',
@@ -41,7 +43,7 @@ try {
       label + ': comment must be visible without expanding'
     );
     await page.evaluate(() =>
-      document.querySelector('a.don-target').scrollIntoView({ block: 'center' })
+      document.querySelector('a[href="#fundraisers"]').scrollIntoView({ block: 'center' })
     );
     await page.evaluate(
       () =>
@@ -61,7 +63,7 @@ try {
       window.__scrollSamples = [scrollY];
       window.addEventListener('scroll', () => window.__scrollSamples.push(scrollY));
     });
-    await page.click('a.don-target');
+    await page.click('a[href="#fundraisers"]');
     await page.waitForFunction(() => {
       const r = document.querySelector('#fundraisers h2').getBoundingClientRect();
       return (
@@ -69,6 +71,7 @@ try {
         r.top < innerHeight * 0.65
       );
     });
+    await page.evaluate(() => new Promise(resolve => { let last = scrollY, stable = 0; const tick = () => { stable = Math.abs(scrollY-last) < .1 ? stable+1 : 0; last=scrollY; if(stable>10) resolve(); else requestAnimationFrame(tick); }; tick(); }));
     const scroll = await page.evaluate(() => ({
       samples: window.__scrollSamples,
       hash: location.hash,

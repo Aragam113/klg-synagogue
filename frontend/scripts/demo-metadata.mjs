@@ -48,6 +48,8 @@ export async function writeDemoMetadata(root, dist, base) {
         article: kind === 'news',
       });
   }
+  for (const program of await json('public/demo-data/ru/programs.json')) routes.set('/programs/'+program.id,{title:program.title,description:[program.audience,program.schedule,program.contact].filter(Boolean).join(' · ') || common.demo.description,image:program.cover});
+  for (const [id,title] of Object.entries({kolel:'Колель Тора',stars:'STARS',bereshit:'Берешит — воскресная школа',enerjew:'EnerJew'})) routes.set('/programs/'+id,{title,description:common.demo.description});
   for (const [route, page] of routes) {
     const title = page.title
       ? page.title + ' — Новая синагога, Калининград'

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { useAdminGate, useAdminT, useDirtyGuard } from '@/screens/admin/shared/gate';
 import { confirmDelete } from '@/screens/admin/shared/ui';
+import { subcategories } from '@/screens/news/categories';
 import {
   type Row,
   useAdminCreateMutation,
@@ -126,7 +127,15 @@ export const EntityEditScreen = ({ entity, id }: { entity: EntityKey; id: string
       spec={spec}
       isNew={isNew}
       form={form}
-      onField={(k, v) => setForm((s) => ({ ...s, [k]: v }))}
+      onField={(k, v) =>
+        setForm((s) => ({
+          ...s,
+          [k]: v,
+          ...(k === 'category' && !subcategories(String(v)).includes(String(s.subcategory))
+            ? { subcategory: subcategories(String(v))[0] }
+            : {}),
+        }))
+      }
       errors={errors}
       loading={!isNew && q.isLoading}
       loadError={q.error}

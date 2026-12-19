@@ -1,5 +1,6 @@
 import { SRC } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
+import { RelatedNews } from '@/screens/news/related-news';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
 import { Button, Link } from '@/ui/kit';
 
@@ -23,19 +24,19 @@ export const VisitView = ({ content, gallery }: VisitViewProps) => {
           <Button variant="gold" href="/visit/excursions/book" arrow>
             {t('book')}
           </Button>
-          <Link href="/visit/excursions" className="sx-action-link">
-            {t('tourDetails')} <span aria-hidden>↗</span>
+          <Link href="/visit/how-to-get" className="sx-action-link">
+            {t('page.howTo')} <span aria-hidden>↗</span>
           </Link>
         </div>
         <nav className="sx-visit-links" aria-label={t('visitPlan')}>
-          <Link href="/visit/how-to-get">
-            {t('page.howTo')} <span aria-hidden>↗</span>
+          <Link href="/schedule">
+            {t('prayerSchedule')} <span aria-hidden>↗</span>
           </Link>
           <Link href="/visit/kosher">
             {t('page.kosher')} <span aria-hidden>↗</span>
           </Link>
-          <Link href="/schedule">
-            {t('prayerSchedule')} <span aria-hidden>↗</span>
+          <Link href="/visit/museum">
+            {t('page.museum')} <span aria-hidden>↗</span>
           </Link>
         </nav>
       </PageHero>
@@ -54,6 +55,7 @@ export const VisitView = ({ content, gallery }: VisitViewProps) => {
           </Button>
         </div>
       </Band>
+      <RelatedNews category="visit" />
     </SectionPage>
   );
 };

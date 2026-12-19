@@ -18,7 +18,6 @@ export const ScheduleScreen = () => {
   const [month, setMonth] = useState(0);
   const [year, setYear] = useState(thisYear);
   const [mode, setMode] = useState<ScheduleMode>('list');
-  const [zmanim, setZmanim] = useState(false);
 
   const q = useGetDaysQuery(month ? monthRange(year, month) : undefined);
 
@@ -52,8 +51,12 @@ export const ScheduleScreen = () => {
       yearOptions={yearOptions}
       mode={mode}
       onMode={setMode}
-      zmanim={zmanim}
-      onToggleZmanim={() => setZmanim((z) => !z)}
+      zmanim={true}
+      onReset={() => {
+        setMonth(0);
+        setYear(thisYear);
+        setMode('list');
+      }}
     />
   );
 };

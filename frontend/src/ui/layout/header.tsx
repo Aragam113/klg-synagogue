@@ -63,6 +63,15 @@ export const SiteHeader = () => {
   const { phone } = useSiteContacts();
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
+    const header = document.querySelector<HTMLElement>('.hdr');
+    const update = () => {
+      if (header) header.dataset.scrolled = String(window.scrollY > 24);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  useEffect(() => {
     lockScroll(open);
     if (!open) return;
     // During the opening transition Chrome can still report visibility:hidden on its first frame.
@@ -106,6 +115,11 @@ export const SiteHeader = () => {
   return (
     <header className="hdr">
       <Logo />
+      {pathname === '/' ? (
+        <span className="hdr__bh" lang="he" dir="rtl" title="ברוך השם">
+          ב״ה
+        </span>
+      ) : null}
       <nav className="hdr__nav" aria-label={t('nav.main')}>
         {MAIN_NAV.map((n) => (
           <Link

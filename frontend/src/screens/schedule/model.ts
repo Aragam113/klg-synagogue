@@ -98,5 +98,5 @@ export interface ScheduleViewProps {
   mode: ScheduleMode;
   onMode: (m: ScheduleMode) => void;
   zmanim: boolean;
-  onToggleZmanim: () => void;
+  onReset: () => void;
 }

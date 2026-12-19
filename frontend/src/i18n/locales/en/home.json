@@ -7,7 +7,8 @@
     "lead": "On the historic site of the 1896 synagogue: prayers and Shabbat, holidays, classes, help, and tours for visitors to the city.",
     "visit": "Visit the synagogue",
     "donate": "Support the community",
-    "cue": "Scroll"
+    "cue": "Scroll",
+    "community": "Community"
   },
   "scene": {
     "today": "Today",
@@ -25,7 +26,7 @@
   },
   "today": {
     "eyebrow": "Today at the synagogue",
-    "title": "Time by the Jewish calendar",
+    "title": "Jewish calendar",
     "italic": "calendar",
     "hebrew": "Hebrew date",
     "clock": "Kaliningrad, now",
@@ -34,7 +35,7 @@
     "passed": "The next time will appear in the schedule",
     "parasha": "Torah portion",
     "holidayReading": "Holiday reading",
-    "all": "Full schedule",
+    "all": "Prayer schedule",
     "unavailable": "The calendar is unavailable right now — see prayer times and candle lighting on the schedule page."
   },
   "community": {
@@ -97,6 +98,18 @@
     "prayer": {
       "title": "Prayer schedule",
       "text": "Services, Shabbat and holidays."
+    },
+    "rules": {
+      "title": "Visitor rules",
+      "text": "What to know before visiting the synagogue."
+    },
+    "history": {
+      "title": "Synagogue history",
+      "text": "From Königsberg in 1896 to the New Synagogue."
+    },
+    "jewishPlaces": {
+      "title": "Jewish sites in the region",
+      "text": "Jewish heritage and places of remembrance in Kaliningrad and the region."
     }
   },
   "events": {
@@ -121,7 +134,7 @@
   },
   "news": {
     "eyebrow": "News",
-    "title": "What’s new in the community",
+    "title": "What’s new",
     "italic": "new",
     "all": "All news",
     "empty": "No news yet — check back later.",

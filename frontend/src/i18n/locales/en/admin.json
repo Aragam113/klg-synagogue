@@ -151,7 +151,9 @@
     "operator": "Оператор персональных данных",
     "socials": "Соцсети",
     "header_phones": "Телефоны в шапке",
-    "pinned": "Pin to the top of the feed"
+    "pinned": "Pin to the top of the feed",
+    "category": "Section",
+    "subcategory": "Topic"
   },
   "hints": {
     "slug": "Латиница и дефисы. Пусто — сделаем из русского заголовка.",
@@ -344,5 +346,20 @@
   "settings": {
     "money": "Пожертвования",
     "contacts": "Контакты и юридическое"
+  },
+  "category": {
+    "community": "Community",
+    "visit": "Visitors"
+  },
+  "subcategory": {
+    "general": "Community life",
+    "prayer": "Prayer and Shabbat",
+    "holidays": "Holidays",
+    "programs": "Programs and classes",
+    "charity": "Help and charity",
+    "museum": "Museum",
+    "kosher": "Kosher canteen",
+    "excursions": "Tours",
+    "history": "History"
   }
 }

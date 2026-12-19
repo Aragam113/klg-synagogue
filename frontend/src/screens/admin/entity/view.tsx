@@ -10,6 +10,7 @@ import {
   Pager,
   fieldError,
 } from '@/screens/admin/shared/ui';
+import { subcategories } from '@/screens/news/categories';
 import type { Row } from '@/store/api/admin';
 import { mediaUrl } from '@/store/api/content';
 import { Checkbox, Empty, Field, Link, Select } from '@/ui/kit';
@@ -291,7 +292,11 @@ export const EntityEditView = (p: EntityEditViewProps) => {
             {p.spec.fields.map((f) => (
               <FieldInput
                 key={f.key}
-                f={f}
+                f={
+                  f.key === 'subcategory'
+                    ? { ...f, options: [...subcategories(String(p.form.category))] }
+                    : f
+                }
                 value={p.form[f.key]}
                 onChange={(v) => p.onField(f.key, v)}
                 error={fieldError(errorFor(p.errors, f.key))}

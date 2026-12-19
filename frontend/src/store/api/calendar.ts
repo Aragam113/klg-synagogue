@@ -16,6 +16,9 @@ export interface DayHoliday {
 }
 
 export interface Zmanim {
+  minchaGedola?: string | null;
+  minchaKetana?: string | null;
+  plag?: string | null;
   /** null — рассвет (алот) не наступает: белые ночи лета */
   alot: string | null;
   talit: string | null;

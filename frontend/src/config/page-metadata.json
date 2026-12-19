@@ -2,9 +2,9 @@
   {
     "path": "/news",
     "title": {
-      "ru": "Новости и анонсы",
-      "en": "News and announcements",
-      "he": "חדשות והודעות"
+      "ru": "Что нового",
+      "en": "What’s new",
+      "he": "מה חדש"
     },
     "description": {
       "ru": "Новости, фотографии и объявления еврейской общины Калининграда.",
@@ -15,9 +15,9 @@
   {
     "path": "/events",
     "title": {
-      "ru": "Афиша событий",
-      "en": "Events",
-      "he": "אירועים"
+      "ru": "Что нового",
+      "en": "What’s new",
+      "he": "מה חדש"
     },
     "description": {
       "ru": "Афиша демо: примеры бесплатных и платных событий, регистрация и архив.",
@@ -324,6 +324,19 @@
       "ru": "Почему в демо не запрашивается согласие и не отправляются данные форм.",
       "en": "Why the demo does not request consent or submit form data.",
       "he": "מדוע בגרסת ההדגמה לא מתבקשת הסכמה ולא נשלחים נתוני טפסים."
+    }
+  },
+  {
+    "path": "/visit/jewish-places",
+    "title": {
+      "ru": "Еврейские места области",
+      "en": "Jewish sites in the region",
+      "he": "אתרים יהודיים באזור"
+    },
+    "description": {
+      "ru": "Еврейское наследие Калининграда и области: синагога, музей, сохранившиеся здания и места памяти.",
+      "en": "Jewish heritage across Kaliningrad and its region: the synagogue, museum, surviving buildings and places of remembrance.",
+      "he": "המורשת היהודית בקלינינגרד ובמחוז: בית הכנסת, המוזיאון, מבנים ששרדו ואתרי זיכרון."
     }
   }
 ]

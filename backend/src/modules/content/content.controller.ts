@@ -25,9 +25,17 @@ export class ContentController {
     @Lang() lang: LangCode,
     @Query('page') page?: string,
     @Query('limit') limit?: string,
-    @Query('kind') kind?: string
+    @Query('kind') kind?: string,
+    @Query('category') category?: string,
+    @Query('subcategory') subcategory?: string
   ) {
-    return this.content.listNews(lang, parsePaging(page, limit, 9, 50), kind);
+    return this.content.listNews(
+      lang,
+      parsePaging(page, limit, 9, 50),
+      kind,
+      category,
+      subcategory
+    );
   }
 
   @Get('news/:slug')
@@ -43,12 +51,17 @@ export class ContentController {
     @Lang() lang: LangCode,
     @Query('page') page?: string,
     @Query('limit') limit?: string,
-    @Query('past') past?: string
+    @Query('past') past?: string,
+    @Query('category') category?: string,
+    @Query('subcategory') subcategory?: string
   ) {
     return this.content.listEvents(
       lang,
       parsePaging(page, limit, 12, 50),
-      past === '1' || past === 'true'
+      past === '1' || past === 'true',
+      undefined,
+      category,
+      subcategory
     );
   }
 

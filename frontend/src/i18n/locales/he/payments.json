@@ -78,7 +78,8 @@
     "closed": "המגבית הסתיימה. תודה לכל מי שעזר!",
     "donate": "לתמוך במגבית",
     "notFound": "המגבית לא נמצאה",
-    "times": "{{count}} פעמים"
+    "times": "{{count}} פעמים",
+    "participate": "להשתתפות"
   },
   "thanks": {
     "pageTitle": "תודה",

@@ -87,41 +87,7 @@ export interface SelectProps {
   placeholder?: string;
 }
 
-export const Select = (p: SelectProps) => {
-  const id = useId();
-  return (
-    <div className={`field${p.error ? ' field--error' : ''}`}>
-      <label className="field__label" htmlFor={id}>
-        {p.label}
-        {p.required ? <span className="field__req"> *</span> : null}
-      </label>
-      <select
-        id={id}
-        name={p.name}
-        className="field__input field__select"
-        value={p.value}
-        onChange={(e) => p.onChange(e.target.value)}
-        aria-invalid={p.error ? true : undefined}
-      >
-        {p.placeholder !== undefined ? (
-          <option value="" disabled>
-            {p.placeholder}
-          </option>
-        ) : null}
-        {p.options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      {p.error ? (
-        <span className="field__error" role="alert">
-          {p.error}
-        </span>
-      ) : null}
-    </div>
-  );
-};
+export { Select } from './select';
 
 export interface CheckboxProps {
   label: ReactNode;

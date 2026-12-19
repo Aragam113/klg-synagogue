@@ -59,6 +59,9 @@ export interface DayHoliday {
 
 /** 'HH:MM' по Калининграду; null — в этот день зман не наступает (белые ночи). */
 export interface Zmanim8 {
+  minchaGedola: string | null;
+  minchaKetana: string | null;
+  plag: string | null;
   alot: string | null;
   talit: string | null;
   sunrise: string | null;
@@ -559,6 +562,9 @@ export class CalendarService {
         shma: hhmmOrNull(z.sofZmanShma()),
         tfila: hhmmOrNull(z.sofZmanTfilla()),
         chatzot: hhmmOrNull(z.chatzot()),
+        minchaGedola: hhmmOrNull(z.minchaGedola()),
+        minchaKetana: hhmmOrNull(z.minchaKetana()),
+        plag: hhmmOrNull(z.plagHaMincha()),
         shkia: hhmmOrNull(z.shkiah()),
         tzet: hhmmOrNull(nightfall(z)),
       };
@@ -580,6 +586,9 @@ export class CalendarService {
           shma: cd.zmanim.shma ?? zmanim.shma,
           tfila: cd.zmanim.tfila ?? zmanim.tfila,
           chatzot: cd.zmanim.chatzot ?? zmanim.chatzot,
+          minchaGedola: cd.zmanim.minchaGedola ?? zmanim.minchaGedola,
+          minchaKetana: cd.zmanim.minchaKetana ?? zmanim.minchaKetana,
+          plag: cd.zmanim.plag ?? zmanim.plag,
           shkia: cd.zmanim.shkia ?? zmanim.shkia,
           // На Шаббат/праздник в ленте вместо выхода звёзд — исход; считаем тем же
           // углом, что у Chabad.org в будни (6°), чтобы строка зманим не прыгала.

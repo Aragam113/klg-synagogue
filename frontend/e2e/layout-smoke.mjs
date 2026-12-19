@@ -29,6 +29,8 @@ try {
         await page.waitForSelector('.hdr');
         await page.waitForFunction((l) => document.documentElement.lang === l && document.querySelector('h1'), {}, lang);
         await page.evaluate(() => document.fonts.ready);
+        await new Promise(resolve => setTimeout(resolve, 450));
+        console.log(label);
         const layout = await page.evaluate(() => ({
           overflow: document.documentElement.scrollWidth > innerWidth + 1,
           quietWords: document.querySelectorAll('.sx-hero--quiet .gf-w').length,
@@ -82,20 +84,22 @@ try {
           }
         }
         if (route === 'donate') {
+          await page.waitForSelector('[data-fundraisers] > a');
+          await new Promise(resolve => setTimeout(resolve, 450));
           const donation = await page.evaluate(() => {
             const intro = document.querySelector('.don-intro');
             const title = intro.querySelector('h1').getBoundingClientRect();
             const lead = intro.querySelector('.lead').getBoundingClientRect();
             const photo = intro.querySelector('.don-photo').getBoundingClientRect();
-            const targets = intro.querySelector('.don-target').getBoundingClientRect();
+            const targets = intro.querySelector('.don-intro__actions').getBoundingClientRect();
             const patrons = intro.querySelector('.don-supporters, .don-supporters-empty').getBoundingClientRect();
-            return { separated: title.bottom <= lead.top && lead.bottom <= photo.top && photo.bottom <= targets.top && targets.bottom <= patrons.top, zeroCounter: document.querySelector('[data-supporters-count="0"]') !== null };
+            return { separated: title.bottom <= targets.top && targets.bottom <= lead.top && lead.bottom <= photo.top && photo.bottom <= patrons.top, zeroCounter: document.querySelector('[data-supporters-count="0"]') !== null };
           });
           assert.equal(donation.separated, true, label + ': donation content overlaps');
           assert.equal(donation.zeroCounter, false, label + ': empty counter badge');
           assert.equal(await page.$('details.don-options'), null, label + ': dedication and comment are always open');
           const pathBefore = await page.evaluate(() => location.pathname);
-          await page.click('a.don-target');
+          await page.click('a[href="#fundraisers"]');
           assert.equal(await page.evaluate(() => location.pathname), pathBefore, label + ': fundraising anchor stays on this page');
           await page.waitForFunction(() => {
             const title = document.querySelector('#fundraisers h2')?.getBoundingClientRect();
@@ -124,14 +128,15 @@ try {
           assert.equal(hero.centred && hero.above && hero.separate, true, label + ': mobile mark and city line');
         }
         if (route === 'events') {
-          await page.waitForSelector('[data-testid="events-upcoming"] .cnt-card');
-          const poster = await page.evaluate(() => ({
-            gap: document.querySelector('[data-testid="events-upcoming"]').getBoundingClientRect().top - document.querySelector('.cnt-afisha__head').getBoundingClientRect().bottom,
-            words: document.querySelectorAll('.cnt-afisha .gf-w').length,
-            pattern: !!document.querySelector('.cnt-afisha .hexpattern'),
+          await page.waitForSelector('.news-tabs');
+          assert.ok(await page.evaluate(() => location.pathname.replace(/\/$/,'').endsWith('/news') && new URLSearchParams(location.search).get('type') === 'events'), label + ': old afisha opens unified feed');
+          assert.ok(await page.$('.cnt-head .hexpattern'), label + ': feed header keeps its pattern');
+          const layout = await page.evaluate(() => ({
+            gap: document.querySelector('.news-filters').getBoundingClientRect().top - document.querySelector('.news-tabs').getBoundingClientRect().bottom,
+            tabs: document.querySelectorAll('.news-tabs button').length,
           }));
-          assert.ok(poster.gap >= 24, label + ': title and cards need breathing room');
-          assert.ok(poster.words >= 2 && poster.pattern, label + ': complete afisha background');
+          assert.ok(layout.gap >= 12, label + ': filters separated from tabs');
+          assert.equal(layout.tabs,3,label + ': all, news and events filters');
         }
         if (route === 'visit') {
           const backdrop = await page.evaluate(() => {

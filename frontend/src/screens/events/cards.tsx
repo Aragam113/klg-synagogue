@@ -1,6 +1,6 @@
 import { useLang } from '@/i18n/use-lang';
 import { type EventItem, type Fundraiser, mediaUrl, type NewsItem } from '@/store/api/content';
-import { Button, Card, DemoBadge, FallbackBadge } from '@/ui/kit';
+import { Card, DemoBadge, FallbackBadge } from '@/ui/kit';
 import { dateBadge, formatDay, formatTime } from '@/utils/kld-time';
 
 import { formatRub, fundraiserProgress } from './content-model';
@@ -86,14 +86,15 @@ export const FundraiserCard = ({ fundraiser: f }: { fundraiser: Fundraiser }) =>
   const { percent, leftRub } = fundraiserProgress(f);
   return (
     <Card
+      href={`/fundraisers/${f.slug}`}
       media={mediaUrl(f.cover)}
       mediaAlt={f.title}
       className="cnt-card cnt-fund"
       title={f.title}
       footer={
-        <Button href={`/fundraisers/${f.slug}`} arrow>
-          {t('fundraisers.help')}
-        </Button>
+        <span className="cnt-more">
+          {t('fundraisers.help')} <span aria-hidden>→</span>
+        </span>
       }
     >
       <div

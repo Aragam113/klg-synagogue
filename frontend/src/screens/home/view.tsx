@@ -5,7 +5,6 @@ import { PHOTO_TALL, PHOTOS } from '@/content';
 import { SynagogueScrub } from '@/scenes/synagogue-scrub';
 import { EventCard, FundraiserCard } from '@/screens/events/cards';
 import { NewsRail } from '@/screens/events/news-rail';
-import { countdownText } from '@/screens/schedule/model';
 import type { EventItem, Fundraiser, NewsItem } from '@/store/api/content';
 import {
   ArchFrame,
@@ -57,19 +56,30 @@ const MARQUEE = [
   { text: 'Шалом' },
   { text: 'Shalom', italic: true },
   { text: SHALOM },
-  { text: 'Шаббат шалом', italic: true },
-  { text: 'Shabbat shalom' },
-  { text: 'שבת שלום', italic: true },
+  { text: 'Шалом алейхем', italic: true },
+  { text: 'Shalom aleichem' },
+  { text: 'שלום עליכם', italic: true },
   { text: 'Добро пожаловать' },
   { text: BRUCHIM_HABAIM, italic: true },
 ];
 
+const SECTION_HREF: Record<string, string> = {
+  news: '/news',
+  today: '/schedule',
+  community: '/community',
+  ledger: '/history',
+  visit: '/visit',
+  events: '/news?type=events',
+  funds: '/donate#fundraisers',
+};
 const Head = ({ t, ns, light = false }: { t: T; ns: string; light?: boolean }) => (
   <div className={`home-head ${light ? 'home-head--light' : ''}`}>
     <Eyebrow>
-      {ns === 'news' ? <Link href="/news">{t(`${ns}.eyebrow`)}</Link> : t(`${ns}.eyebrow`)}
+      <Link href={SECTION_HREF[ns]}>{t(`${ns}.eyebrow`)}</Link>
     </Eyebrow>
-    <Title size="xl" text={t(`${ns}.title`)} italicWord={t(`${ns}.italic`)} stroke="reveal" />
+    <Link href={SECTION_HREF[ns]} className="home-head__link">
+      <Title size="xl" text={t(`${ns}.title`)} italicWord={t(`${ns}.italic`)} stroke="reveal" />
+    </Link>
   </div>
 );
 
@@ -163,46 +173,13 @@ const Slider = ({ children, t }: { children: React.ReactNode; t: T }) => {
 };
 
 /** The four «Today» tiles for one moment (TodayLive feeds a new `tb` every second). */
-export const TodayTilesView = ({ t, tb }: { t: HomeViewProps['t']; tb: TodayBlock }) => {
-  const units = {
-    d: t('calendar:widget.d'),
-    h: t('calendar:widget.h'),
-    m: t('calendar:widget.m'),
-    s: t('calendar:widget.s'),
-  };
-  return (
-    <div className="home-today__grid" data-home="today">
-      <Reveal className="home-tile">
-        <span className="home-tile__k">{tb.gregorian}</span>
-        <span className="home-tile__v home-tile__v--he">{tb.hebrew}</span>
-        <span className="home-tile__k">{t('today.hebrew')}</span>
-      </Reveal>
-      <Reveal className="home-tile" delay={0.08}>
-        <span className="home-tile__k">{t('today.clock')}</span>
-        <span className="home-tile__v home-clock" data-home="clock">
-          {tb.clock}
-        </span>
-      </Reveal>
-      <Reveal className="home-tile" delay={0.16}>
-        <span className="home-tile__k">{t('today.candles')}</span>
-        {tb.candles && tb.left ? (
-          <>
-            <span className="home-tile__v">{tb.candles.time}</span>
-            <span className="home-tile__k" data-home="countdown">
-              {t('today.in')} {countdownText(tb.left, units)}
-            </span>
-          </>
-        ) : (
-          <span className="home-tile__k">{t('today.passed')}</span>
-        )}
-      </Reveal>
-      <Reveal className="home-tile" delay={0.24}>
-        <span className="home-tile__k">{t('today.parasha')}</span>
-        <span className="home-tile__v">{tb.parasha ?? t('today.holidayReading')}</span>
-      </Reveal>
-    </div>
-  );
-};
+export const TodayTilesView = ({ tb }: { t: HomeViewProps['t']; tb: TodayBlock }) => (
+  <p className="home-calendar-date" data-home="today">
+    <span>{tb.gregorian}</span>
+    <span>{tb.hebrew}</span>
+    {tb.parasha ? <span>{tb.parasha}</span> : null}
+  </p>
+);
 
 /** The home page: 12 sections top to bottom; every section «lives» in its own way. */
 export const HomeView = ({
@@ -246,10 +223,16 @@ export const HomeView = ({
               <Button href="/visit" arrow>
                 {t('hero.visit')}
               </Button>
+              <Button href="/community" variant="ghost">
+                {t('hero.community')}
+              </Button>
               <Button href="/donate" variant="gold">
                 {t('hero.donate')}
               </Button>
             </div>
+            <Link href="/schedule" className="home-prayer-link">
+              {t('today.all')} <span aria-hidden>→</span>
+            </Link>
           </div>
         </Container>
         <div className="home-cue" aria-hidden>
@@ -310,6 +293,17 @@ export const HomeView = ({
           <Text lead className="home-threshold__note">
             {t('threshold.note')}
           </Text>
+          <div className="home-hero__actions">
+            <Button href="/visit" arrow>
+              {t('hero.visit')}
+            </Button>
+            <Button href="/community" variant="ghost">
+              {t('hero.community')}
+            </Button>
+            <Button href="/donate" variant="gold">
+              {t('hero.donate')}
+            </Button>
+          </div>
         </Container>
       </Section>
 
@@ -438,19 +432,17 @@ export const HomeView = ({
       <Section tone="cream" className="home-visit" id="visit">
         <Container>
           <Head t={t} ns="visit" />
-          <div className="grid grid--4 home-visit__grid">
+          <div className="home-visit__grid" data-horizontal-rail>
             {VISIT.map((v, i) => (
-              <Reveal key={v.id} delay={i * 0.08}>
-                <Link className="home-vcard" href={v.href}>
-                  <span className="home-vcard__media">
-                    <img src={PHOTOS[v.photo]?.src} alt="" loading="lazy" />
-                  </span>
-                  <span className="home-vcard__n">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="home-vcard__t">{t(`visit.${v.id}.title`)}</span>
-                  <span className="home-vcard__x">{t(`visit.${v.id}.text`)}</span>
-                  <span className="link-arrow">{t('community.more')}</span>
-                </Link>
-              </Reveal>
+              <Link key={v.id} className="home-vcard" href={v.href}>
+                <span className="home-vcard__media">
+                  <img src={PHOTOS[v.photo]?.src} alt="" loading="lazy" />
+                </span>
+                <span className="home-vcard__n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="home-vcard__t">{t(`visit.${v.id}.title`)}</span>
+                <span className="home-vcard__x">{t(`visit.${v.id}.text`)}</span>
+                <span className="link-arrow">{t('community.more')}</span>
+              </Link>
             ))}
           </div>
           <div className="home-actions">
@@ -485,7 +477,7 @@ export const HomeView = ({
             </div>
           )}
           <div className="home-actions">
-            <Button href="/events" variant="light" arrow>
+            <Button href="/news?type=events" variant="light" arrow>
               {t('events.all')}
             </Button>
           </div>
@@ -509,11 +501,9 @@ export const HomeView = ({
           {funds.state === 'loading' ? (
             <Skeleton />
           ) : funds.state === 'ready' ? (
-            <div className="grid grid--3">
-              {funds.items.slice(0, 3).map((f, i) => (
-                <Reveal key={f.id} delay={i * 0.08}>
-                  <FundraiserCard fundraiser={f} />
-                </Reveal>
+            <div className="fundraiser-rail">
+              {funds.items.map((f) => (
+                <FundraiserCard key={f.id} fundraiser={f} />
               ))}
             </div>
           ) : (

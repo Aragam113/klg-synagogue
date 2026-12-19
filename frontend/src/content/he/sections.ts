@@ -10,8 +10,8 @@ export const content: SectionsContent = {
   community: {
     hero: {
       eyebrow: 'לקהילה',
-      title: 'בית שבו הקהילה חיה',
-      italic: 'חיה',
+      title: 'הקהילה היהודית של העיר קלינינגרד',
+      italic: 'קלינינגרד',
       lead: 'תפילות ושבת, שיעורי תורה, חגים, עזרה ותמיכה — כל מה שבית הכנסת החדש עושה למען יהודי קלינינגרד והמחוז.',
     },
     // src: FEOR
@@ -55,7 +55,11 @@ export const content: SectionsContent = {
       { title: 'זקוקים לעזרה', text: 'אם אתם או קרוביכם זקוקים לתמיכה — כתבו לנו.', href: '/help' },
       { title: 'התנדבות', text: 'עזרו בחגים, בתוכניות ובטיפול בקשישים.', href: '/volunteer' },
       { title: 'תמיכה בקהילה', text: 'תרומה לחיי בית הכנסת, לתוכניות ולצדקה.', href: '/donate' },
-      { title: 'אירועים וחדשות', text: 'חגים, הרצאות, מפגשים וימי זיכרון.', href: '/events' },
+      {
+        title: 'אירועים וחדשות',
+        text: 'חגים, הרצאות, מפגשים וימי זיכרון.',
+        href: '/news?category=community',
+      },
     ],
     // src: TL-comm, OF-prak, gotov.org
     programs: [
@@ -138,7 +142,7 @@ export const content: SectionsContent = {
         href: '/visit/rules',
       },
       {
-        title: 'סיורים',
+        title: 'מה כולל הסיור',
         text: 'אולם התפילה, המסורת היהודית והמוזיאון כלולים בסיור אחד: שיחה על ההיסטוריה, הדת והתרבות היהודית.',
         href: '/visit/excursions',
       },
@@ -156,6 +160,11 @@ export const content: SectionsContent = {
         title: 'תולדות בית הכנסת',
         text: 'מהחנוכה ב-1896 ועד התחייה ב-2018.',
         href: '/history',
+      },
+      {
+        title: 'אתרים יהודיים באזור',
+        text: 'המורשת היהודית בקלינינגרד ובמחוז: בית הכנסת, המוזיאון, מבנים ששרדו ואתרי זיכרון.',
+        href: '/visit/jewish-places',
       },
     ],
     hours: {

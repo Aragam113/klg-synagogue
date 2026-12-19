@@ -4,7 +4,7 @@ import { minExcursionDate } from '@/forms/form-model';
 import { ConsentField, FormBanner, FormPage, RequestAccepted, SubmitRow } from '@/forms/ui';
 import { useSubmitForm } from '@/forms/use-submit-form';
 import { useLang } from '@/i18n/use-lang';
-import { Field, Form, Link, Select } from '@/ui/kit';
+import { Button, Field, Form, Link, Select } from '@/ui/kit';
 
 const KINDS = ['scheduled', 'individual'] as const;
 const MARK = '\u0001';
@@ -25,25 +25,31 @@ interface ExcursionValues {
 /** Facts of the tour (source OF-tour), see forms/facts.ts. */
 const ExcursionFacts = () => {
   const { t } = useLang('forms');
+  const { t: ts } = useLang('sections');
   const [before, after] = t('excursion.department', { phone: MARK }).split(MARK);
   return (
-    <ul className="fp__facts">
-      <li>{t('excursion.rule')}</li>
-      <li>{t('excursion.paymentNote')}</li>
-      <li>{t('excursion.approvalNote')}</li>
-      <li>
-        {t('excursion.prices', {
-          standard: EXCURSION.priceStandardRub,
-          reduced: EXCURSION.priceReducedRub,
-        })}
-      </li>
-      <li>{t('excursion.times', { times: EXCURSION.times.join(', ') })}</li>
-      <li>
-        {before}
-        <Link href={telHref(EXCURSION.departmentPhone)}>{EXCURSION.departmentPhone}</Link>
-        {after}
-      </li>
-    </ul>
+    <>
+      <Button href="/visit/excursions" variant="ghost" arrow>
+        {ts('tourDetails')}
+      </Button>
+      <ul className="fp__facts">
+        <li>{t('excursion.rule')}</li>
+        <li>{t('excursion.paymentNote')}</li>
+        <li>{t('excursion.approvalNote')}</li>
+        <li>
+          {t('excursion.prices', {
+            standard: EXCURSION.priceStandardRub,
+            reduced: EXCURSION.priceReducedRub,
+          })}
+        </li>
+        <li>{t('excursion.times', { times: EXCURSION.times.join(', ') })}</li>
+        <li>
+          {before}
+          <Link href={telHref(EXCURSION.departmentPhone)}>{EXCURSION.departmentPhone}</Link>
+          {after}
+        </li>
+      </ul>
+    </>
   );
 };
 

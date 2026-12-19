@@ -70,6 +70,38 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
             {form.banner}
           </div>
         ) : null}
+        {!isEvent ? (
+          <fieldset className="fp__group">
+            <legend>{t(isDonation ? 'form.patrons' : 'form.who')}</legend>
+            {isDonation ? <p className="don-note">{t('form.publicName')}</p> : null}
+            <div className="don-who" role="radiogroup">
+              {[false, true].map((anon) => (
+                <label key={String(anon)} className="don-radio">
+                  <input
+                    type="radio"
+                    name="anonymous"
+                    checked={v.anonymous === anon}
+                    onChange={() => set('anonymous')(anon)}
+                    data-anonymous={anon ? 'yes' : 'no'}
+                  />
+                  <span>{anon ? t('form.anonymous') : t('form.named')}</span>
+                </label>
+              ))}
+            </div>
+            {!v.anonymous ? (
+              <Field
+                name="donorName"
+                label={t('form.donorName')}
+                required
+                autoComplete="name"
+                value={v.donorName}
+                onChangeText={set('donorName')}
+                error={e('donorName')}
+              />
+            ) : null}
+          </fieldset>
+        ) : null}
+
         {fixed ? (
           <p className="don-fixed" data-fixed-amount>
             <span>{t('form.toPay')}</span> <strong>{fixed}</strong>
@@ -128,38 +160,7 @@ export const DonationForm = ({ ctx, fixed, initialAmount = 1800 }: DonationFormP
           </fieldset>
         )}
 
-        {!isEvent ? (
-          <fieldset className="fp__group">
-            <legend>{t(isDonation ? 'form.patrons' : 'form.who')}</legend>
-            {isDonation ? <p className="don-note">{t('form.publicName')}</p> : null}
-            <div className="don-who" role="radiogroup">
-              {[false, true].map((anon) => (
-                <label key={String(anon)} className="don-radio">
-                  <input
-                    type="radio"
-                    name="anonymous"
-                    checked={v.anonymous === anon}
-                    onChange={() => set('anonymous')(anon)}
-                    data-anonymous={anon ? 'yes' : 'no'}
-                  />
-                  <span>{anon ? t('form.anonymous') : t('form.named')}</span>
-                </label>
-              ))}
-            </div>
-            {!v.anonymous ? (
-              <Field
-                name="donorName"
-                label={t('form.donorName')}
-                required
-                autoComplete="name"
-                value={v.donorName}
-                onChangeText={set('donorName')}
-                error={e('donorName')}
-              />
-            ) : null}
-            {optionalFields}
-          </fieldset>
-        ) : null}
+        {!isEvent ? <div className="don-dedication">{optionalFields}</div> : null}
 
         <div className="fp__row">
           <Field

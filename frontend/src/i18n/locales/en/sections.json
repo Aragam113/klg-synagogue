@@ -12,7 +12,8 @@
     "about": "About the community",
     "contacts": "Contacts",
     "privacy": "Privacy policy",
-    "consent": "Consent to data processing"
+    "consent": "Consent to data processing",
+    "jewishPlaces": "Jewish sites in the region"
   },
   "source": "Source",
   "photo": "Photo",
@@ -65,7 +66,7 @@
   "yandex": "Yandex Maps",
   "google": "Google Maps",
   "osm": "OpenStreetMap",
-  "nearby": "Jewish sites in the city",
+  "nearby": "Jewish sites in the region",
   "halls": "Exhibition sections",
   "tickets": "Tickets",
   "museumSite": "Museum website",
@@ -106,5 +107,20 @@
   "sources": "Information sources",
   "viewPhoto": "View photo: {{title}}",
   "timelinePhoto": "View photograph",
-  "timelineArchive": "Photo archive"
+  "timelineArchive": "Photo archive",
+  "currentExhibition": "Current exhibition",
+  "currentExhibitionText": "The New Synagogue permanent exhibition explores Jewish life in Königsberg and Kaliningrad. The tour includes the museum and the prayer hall. Temporary exhibitions are announced in museum news; check the current display before your visit.",
+  "museumNews": "Museum news",
+  "relatedNews": "Related news",
+  "communityNews": "Community news",
+  "askRabbi": "Ask the rabbi",
+  "places": {
+    "lead": "Jewish heritage across Kaliningrad and its region: the synagogue, museum, surviving buildings and places of remembrance.",
+    "route": "Explore the heritage",
+    "details": "Details",
+    "regional": "Jewish history across the region",
+    "historical": "These towns had Jewish communities and synagogues. The links open a historical catalogue, rather than addresses of active synagogues.",
+    "routeHelp": "Discuss a memorial route and cemetery access with the community before visiting.",
+    "ask": "Discuss a route"
+  }
 }

@@ -24,6 +24,8 @@ export interface NewsItem {
   body?: string;
   cover: string | null;
   kind: 'news' | 'announcement';
+  category?: string;
+  subcategory?: string;
   pinned?: boolean;
   publishedAt: string | null;
   fallback: boolean;
@@ -58,6 +60,8 @@ export interface PriceTier {
 }
 
 export interface EventItem {
+  category?: string;
+  subcategory?: string;
   id: string;
   slug: string;
   title: string;
@@ -166,7 +170,10 @@ export const mediaUrl = (path: string | null | undefined): string | undefined =>
 
 export const contentApi = emptyApi.injectEndpoints({
   endpoints: (b) => ({
-    getNews: b.query<Paged<NewsItem>, L & { page?: number; limit?: number; kind?: string }>({
+    getNews: b.query<
+      Paged<NewsItem>,
+      L & { page?: number; limit?: number; kind?: string; category?: string; subcategory?: string }
+    >({
       query: ({ lang, ...params }) => ({ url: '/news', params: { ...params, lang } }),
       providesTags: ['News'],
     }),
@@ -174,7 +181,10 @@ export const contentApi = emptyApi.injectEndpoints({
       query: ({ lang, slug }) => ({ url: `/news/${encodeURIComponent(slug)}`, params: { lang } }),
       providesTags: ['News'],
     }),
-    getEvents: b.query<Paged<EventItem>, L & { page?: number; limit?: number; past?: boolean }>({
+    getEvents: b.query<
+      Paged<EventItem>,
+      L & { page?: number; limit?: number; past?: boolean; category?: string; subcategory?: string }
+    >({
       query: ({ lang, past, ...params }) => ({
         url: '/events',
         params: { ...params, ...(past ? { past: 1 } : {}), lang },

@@ -16,10 +16,17 @@ export const usePageCursor = (resetKey: string) => {
 };
 
 /** Склеенная лента из пришедших страниц (см. `accumulate`). */
-export const useFeedItems = <T extends { id: string }>(data: Paged<T> | undefined): T[] => {
-  const [items, setItems] = useState<T[]>([]);
+export const useFeedItems = <T extends { id: string }>(
+  data: Paged<T> | undefined,
+  resetKey = ''
+): T[] => {
+  const [state, setState] = useState<{ key: string; items: T[] }>({ key: resetKey, items: [] });
   useEffect(() => {
-    if (data) setItems((prev) => accumulate(prev, data));
-  }, [data]);
-  return items;
+    if (data)
+      setState((prev) => ({
+        key: resetKey,
+        items: accumulate(prev.key === resetKey ? prev.items : [], data),
+      }));
+  }, [data, resetKey]);
+  return state.key === resetKey ? state.items : [];
 };

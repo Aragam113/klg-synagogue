@@ -39,6 +39,24 @@ class SlugAndCover {
 }
 
 export class CreateNewsDto extends SlugAndCover {
+  @IsOptional()
+  @IsIn(['community', 'visit'])
+  category?: string;
+
+  @IsOptional()
+  @IsIn([
+    'general',
+    'prayer',
+    'holidays',
+    'programs',
+    'charity',
+    'museum',
+    'kosher',
+    'excursions',
+    'history',
+  ])
+  subcategory?: string;
+
   @IsDefined()
   @ValidateNested()
   @Type(() => LocalizedStringDto)
@@ -89,6 +107,24 @@ export class PriceTierDto {
 }
 
 export class CreateEventDto extends SlugAndCover {
+  @IsOptional()
+  @IsIn(['community', 'visit'])
+  category?: string;
+
+  @IsOptional()
+  @IsIn([
+    'general',
+    'prayer',
+    'holidays',
+    'programs',
+    'charity',
+    'museum',
+    'kosher',
+    'excursions',
+    'history',
+  ])
+  subcategory?: string;
+
   @IsDefined()
   @ValidateNested()
   @Type(() => LocalizedStringDto)

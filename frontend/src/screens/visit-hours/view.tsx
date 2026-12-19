@@ -16,7 +16,11 @@ export const HoursView = (p: HoursViewProps) => {
         hero={h.hero}
         photo="facade2019b"
         ghost={[GW.beitKnesset, GW.shabbat, GW.tfila, GW.shalom, GW.kehila, GW.torah]}
-      />
+      >
+        <Button href="/schedule" variant="gold" arrow>
+          {t('prayerSchedule')}
+        </Button>
+      </PageHero>
       <Band tone="cream">
         <div className="sx-cols">
           <Reveal className="sx-panel">

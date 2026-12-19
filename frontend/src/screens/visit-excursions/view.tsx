@@ -1,5 +1,6 @@
 import { SITE } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
+import { RelatedNews } from '@/screens/news/related-news';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
 import { Button, Text } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
@@ -129,6 +130,7 @@ export const ExcursionsView = ({
           <Figure id="tourOfficial" />
         </div>
       </Band>
+      <RelatedNews category="visit" subcategory="excursions" />
     </SectionPage>
   );
 };

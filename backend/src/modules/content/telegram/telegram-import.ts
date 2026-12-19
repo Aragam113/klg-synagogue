@@ -1,4 +1,5 @@
 import { Between, DataSource, IsNull, Not } from 'typeorm';
+import { classifyContent } from '../categories';
 import {
   kaliningradDate,
   kaliningradDayStart,
@@ -198,6 +199,7 @@ export async function importTelegram(
         images,
         sourceUrl: d.sourceUrl,
         kind: 'news',
+        ...classifyContent(d.title, d.body),
         status: 'published',
         publishedAt: d.publishedAt,
       })

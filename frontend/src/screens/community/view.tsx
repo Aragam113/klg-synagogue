@@ -1,6 +1,7 @@
 import { useLang } from '@/i18n/use-lang';
+import { RelatedNews } from '@/screens/news/related-news';
 import { GHOST_WORDS as GW } from '@/ui/judaica';
-import { Button, Text } from '@/ui/kit';
+import { Button, Link, Text } from '@/ui/kit';
 import { Reveal } from '@/ui/motion';
 
 import { num } from '../visit-shared/model';
@@ -17,6 +18,7 @@ import {
 } from '../visit-shared/ui';
 
 import type { CommunityViewProps } from './model';
+import { CommunityPhotoBackground } from './photo-background';
 
 export const CommunityView = (p: CommunityViewProps) => {
   const { t } = useLang('sections');
@@ -26,8 +28,25 @@ export const CommunityView = (p: CommunityViewProps) => {
       <PageHero
         hero={m.hero}
         photo="torah2026"
+        background={<CommunityPhotoBackground />}
+        watermark={t('brandWatermark')}
+        quiet
         ghost={[GW.kehila, GW.torah, GW.chesed, GW.tzedaka, GW.limud, GW.shabbat]}
-      />
+      >
+        <div className="sx-visit-actions">
+          <Button href="/programs" variant="gold" arrow>
+            {t('programs')}
+          </Button>
+          <Link href="/donate" className="sx-action-link">
+            {t('common:nav.donate')} <span aria-hidden>↗</span>
+          </Link>
+        </div>
+        <nav className="sx-visit-links" aria-label={t('page.community')}>
+          <Link href="/ask-rabbi">{t('askRabbi')} ↗</Link>
+          <Link href="/news?category=community">{t('communityNews')} ↗</Link>
+          <Link href="/schedule">{t('prayerSchedule')} ↗</Link>
+        </nav>
+      </PageHero>
       <Band tone="cream">
         <QuoteBlock quote={m.intro} />
         <CardGrid cards={m.cards} />
@@ -40,7 +59,13 @@ export const CommunityView = (p: CommunityViewProps) => {
               <h2 className="sx-h">{pr.title}</h2>
               <p className="eyebrow">{pr.when}</p>
               <Text>{pr.text}</Text>
-              <SourceLink href={pr.href} />
+              <Button
+                href={'/programs/' + ['kolel', 'stars', 'bereshit', 'enerjew'][i]}
+                variant="light"
+                arrow
+              >
+                {t('more')}
+              </Button>
             </Reveal>
           ))}
         </div>
@@ -85,6 +110,7 @@ export const CommunityView = (p: CommunityViewProps) => {
           ))}
         </p>
       </Band>
+      <RelatedNews category="community" />
     </SectionPage>
   );
 };

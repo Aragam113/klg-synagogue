@@ -78,6 +78,8 @@ export const Pinned = ({
                 key={i}
                 className="pinned__chapter"
                 data-current={i === active}
+                inert={motion && i !== active ? true : undefined}
+                aria-hidden={motion && i !== active ? true : undefined}
                 style={{ ['--i' as string]: i }}
               >
                 {c}

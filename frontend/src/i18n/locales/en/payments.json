@@ -78,7 +78,8 @@
     "donate": "Support this fundraiser",
     "notFound": "Fundraiser not found",
     "times": "{{count}} times",
-    "times_one": "{{count}} time"
+    "times_one": "{{count}} time",
+    "participate": "Take part"
   },
   "thanks": {
     "pageTitle": "Thank you",

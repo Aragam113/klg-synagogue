@@ -1,5 +1,4 @@
 import { useLang } from '@/i18n/use-lang';
-import { Linked } from '@/screens/events/rich-text';
 import '@/screens/events/styles';
 import { mediaUrl } from '@/store/api/content';
 import { Menorah } from '@/ui/judaica';
@@ -54,6 +53,7 @@ export const ProgramsView = ({ programs, loading, error, onRetry }: ProgramsView
             {programs.map((p, i) => (
               <Reveal key={p.id} delay={(i % 3) * 0.06}>
                 <Card
+                  href={`/programs/${p.id}`}
                   media={mediaUrl(p.cover)}
                   mediaAlt={p.title}
                   className="cnt-card"
@@ -75,9 +75,7 @@ export const ProgramsView = ({ programs, loading, error, onRetry }: ProgramsView
                     {p.contact ? (
                       <div>
                         <dt>{t('programs.contact')}</dt>
-                        <dd>
-                          <Linked text={p.contact} />
-                        </dd>
+                        <dd>{p.contact}</dd>
                       </div>
                     ) : null}
                   </dl>
@@ -85,6 +83,9 @@ export const ProgramsView = ({ programs, loading, error, onRetry }: ProgramsView
                 </Card>
               </Reveal>
             ))}
+            <Card href="/programs/enerjew" title={t('programs.enerjew')} className="cnt-card">
+              <p className="text">{t('programs.enerjewText')}</p>
+            </Card>
           </div>
         </Container>
       </Section>

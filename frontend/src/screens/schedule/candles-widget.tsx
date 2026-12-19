@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import { SRC } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
 import { useGetDaysQuery } from '@/store/api/calendar';
-import { Link } from '@/ui/kit';
+import { Button, Link } from '@/ui/kit';
 import { addDays, formatDate, kaliningradNow } from '@/utils/kld-time';
 
 import { type CandleBlock, candleBlocks } from './candles-model';
@@ -27,8 +27,19 @@ const blockName = (b: CandleBlock, t: (k: string) => string) =>
  * (`*` — запасной расчёт hebcal). Прошедшие блоки скрываются; ссылка на источник обязательна.
  * Тон берёт у секции (`.tone-*`): на тёмной — светлый текст, на светлой — карточки cream.
  */
-export const CandlesWidget = ({ limit = 4, className }: { limit?: number; className?: string }) => {
+export const CandlesWidget = ({
+  limit = 1,
+  className,
+  expandable = false,
+}: {
+  limit?: number;
+  className?: string;
+  expandable?: boolean;
+}) => {
   const { t, lang } = useLang('calendar');
+  const [expanded, setExpanded] = useState(false);
+  const headingId = useId();
+  const count = expandable && expanded ? 4 : limit;
   const now = useNow(60_000);
   const kld = kaliningradNow(now);
   // со вчерашнего дня: в субботу до исхода блок «пт свечи → сб исход» ещё актуален
@@ -38,13 +49,13 @@ export const CandlesWidget = ({ limit = 4, className }: { limit?: number; classN
   const stamp = `${kld.date} ${kld.time.slice(0, 5)}`;
   const blocks = useMemo(
     () =>
-      candleBlocks(data ?? [], limit + 1)
+      candleBlocks(data ?? [], count + 1)
         .filter((b) => {
           const last = b.lines[b.lines.length - 1];
           return `${last.date} ${last.time}` > stamp;
         })
-        .slice(0, limit),
-    [data, limit, stamp]
+        .slice(0, count),
+    [data, count, stamp]
   );
 
   if (isError && !data) return null;
@@ -57,12 +68,12 @@ export const CandlesWidget = ({ limit = 4, className }: { limit?: number; classN
   return (
     <section
       className={['cdl', className].filter(Boolean).join(' ')}
-      aria-labelledby="cdl-title"
+      aria-labelledby={headingId}
       data-candles-widget
     >
       <header className="cdl__head">
         <span className="cdl__eyebrow">{t('candles.eyebrow')}</span>
-        <h3 className="cdl__title" id="cdl-title">
+        <h3 className="cdl__title" id={headingId}>
           {t('candles.title')}
         </h3>
       </header>
@@ -104,10 +115,19 @@ export const CandlesWidget = ({ limit = 4, className }: { limit?: number; classN
       ) : (
         <p className="cdl__empty">{t('candles.unavailable')}</p>
       )}
+      {expandable ? (
+        <Button variant="ghost" onPress={() => setExpanded((v) => !v)} aria-expanded={expanded}>
+          {t(expanded ? 'candles.less' : 'candles.more')}
+        </Button>
+      ) : null}
       <p className="cdl__credit">
         {t('candles.powered')}{' '}
         <Link href={lang === 'ru' ? SRC.chabadCandlesRu : SRC.chabadCandles}>Chabad.org</Link>
         {anyFallback ? <> {t('page.fallbackNote')}</> : null}
+        {' · '}
+        <Link href={lang === 'ru' ? SRC.chabadCandlesRu : SRC.chabadCandles}>
+          {t('candles.otherCity')}
+        </Link>
       </p>
     </section>
   );

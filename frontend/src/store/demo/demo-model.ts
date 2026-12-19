@@ -123,7 +123,7 @@ const SEARCH: { type: string; file: string; text: string[]; url: (r: Row) => str
     type: 'program',
     file: 'programs',
     text: ['title', 'audience', 'schedule'],
-    url: () => '/programs',
+    url: (r) => `/programs/${r.id}`,
   },
   {
     type: 'department',
@@ -194,7 +194,18 @@ export async function demoResponse(
           (a, b) => Number(!!b.pinned) - Number(!!a.pinned)
         );
         const kind = str(params.kind);
-        return { data: paged(kind ? all.filter((n) => n.kind === kind) : all, params, 9) };
+        return {
+          data: paged(
+            all.filter(
+              (n) =>
+                (!kind || n.kind === kind) &&
+                (!params.category || (n.category ?? 'community') === params.category) &&
+                (!params.subcategory || n.subcategory === params.subcategory)
+            ),
+            params,
+            9
+          ),
+        };
       }
       case '/events': {
         const rows = [
@@ -212,7 +223,13 @@ export async function demoResponse(
         );
         return {
           data: paged(
-            selected.map((row) => eventAt(row, now)),
+            selected
+              .filter(
+                (n) =>
+                  (!params.category || (n.category ?? 'community') === params.category) &&
+                  (!params.subcategory || n.subcategory === params.subcategory)
+              )
+              .map((row) => eventAt(row, now)),
             params,
             12
           ),

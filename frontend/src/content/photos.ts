@@ -251,6 +251,39 @@ export const PHOTOS: Record<string, Photo> = {
     'בית הכנסת בערב, מבט מלמעלה'
   ),
 
+  yantarnyStone: photo(
+    'yantarny-stone.jpg',
+    'Hans-Christian Kords',
+    'CC BY-SA 3.0',
+    '2008',
+    'Memorial%20at%20Yantarnyj.jpg',
+    'Памятный камень жертвам Холокоста в Янтарном, 2008',
+    'Holocaust memorial stone in Yantarny, 2008',
+    'אבן הזיכרון לקורבנות השואה ביאנטארני, 2008'
+  ),
+
+  beckerPark: photo(
+    'becker-park.jpg',
+    'Rost.galis',
+    'CC BY-SA 4.0',
+    '—',
+    '%D0%9F%D0%B0%D1%80%D0%BA%20%D0%91%D0%B5%D0%BA%D0%BA%D0%B5%D1%80%D0%B0%2001.jpg',
+    'Парк имени Морица Беккера в Янтарном',
+    'Moritz Becker Park in Yantarny',
+    'פארק מוריץ בקר ביאנטארני'
+  ),
+
+  mendelsohnHall: photo(
+    'mendelsohn-hall.jpg',
+    'Bildarchiv Foto Marburg / unknown',
+    'CC BY-SA 4.0',
+    '1927–1930',
+    'K%C3%B6nigsberg%2C%20Friedhof%20der%20Synagogengemeinde%2C%20Innenansicht.jpg',
+    'Исторический интерьер траурного зала еврейского кладбища Кёнигсберга',
+    'Historic interior of the Königsberg Jewish cemetery mourning hall',
+    'צילום היסטורי של פנים אולם ההספדים בבית העלמין היהודי בקניגסברג'
+  ),
+
   // ---- архив общины (Яндекс Диск «для сайта») ----
   dining: {
     src: assetUrl('/media/community/dining.webp'),

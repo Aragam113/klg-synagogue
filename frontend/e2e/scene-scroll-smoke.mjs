@@ -32,7 +32,7 @@ try {
     await page.waitForFunction(() => document.querySelector('.scrub')?.dataset.loaded === 'all');
     await page.waitForFunction(() => !document.querySelector('[data-preloader]'));
     await page.evaluate(() => document.fonts.ready);
-    const geometry = await page.evaluate(() => {
+    let geometry = await page.evaluate(() => {
       const scene = document.querySelector('.scrub');
       return {
         top: scene.getBoundingClientRect().top + scrollY,
@@ -41,6 +41,8 @@ try {
     });
     await page.evaluate(({ top, runway }) => scrollTo(0, top + runway * 0.25), geometry);
     await sleep(1000);
+    // The header has now finished compacting; use the settled document geometry.
+    geometry = await page.evaluate(() => { const scene = document.querySelector('.scrub'); return { top: scene.getBoundingClientRect().top + scrollY, runway: scene.offsetHeight - scene.querySelector('.scrub__sticky').offsetHeight }; });
     await page.evaluate(() => {
       window.__sceneSamples = [];
       window.__sceneRecording = true;

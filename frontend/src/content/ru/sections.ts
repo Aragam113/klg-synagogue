@@ -11,8 +11,8 @@ export const content: SectionsContent = {
   community: {
     hero: {
       eyebrow: 'Общине',
-      title: 'Дом, где община живёт',
-      italic: 'живёт',
+      title: 'Еврейская община города Калининграда',
+      italic: 'Калининграда',
       lead: 'Молитвы и Шаббат, уроки Торы, праздники, помощь и поддержка — всё, что Новая синагога делает для евреев Калининграда и области.',
     },
     // src: FEOR https://feor.ru/administrative-units/kaliningrad/ (дословно)
@@ -71,7 +71,7 @@ export const content: SectionsContent = {
       {
         title: 'Афиша и новости',
         text: 'Праздники, лекции, встречи и памятные даты общины.',
-        href: '/events',
+        href: '/news?category=community',
       },
     ],
     // src: TL-comm (снимок 10.02.2025) https://web.archive.org/web/20250210132321/http://sinagoga39.tilda.ws/community ;
@@ -158,7 +158,7 @@ export const content: SectionsContent = {
         href: '/visit/rules',
       },
       {
-        title: 'Экскурсии',
+        title: 'Что входит в экскурсию',
         text: 'Молельный зал, традиции и музей: всё входит в одну экскурсию. Беседа о еврейской истории, религии и культуре.',
         href: '/visit/excursions',
       },
@@ -176,6 +176,11 @@ export const content: SectionsContent = {
         title: 'История синагоги',
         text: 'От освящения 1896 года до возрождения 2018-го.',
         href: '/history',
+      },
+      {
+        title: 'Еврейские места области',
+        text: 'Еврейское наследие Калининграда и области: синагога, музей, сохранившиеся здания и места памяти.',
+        href: '/visit/jewish-places',
       },
     ],
     hours: {

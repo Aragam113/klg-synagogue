@@ -16,10 +16,16 @@
     "shabbat": "Shabbat",
     "closed": "Synagogue closed for tours",
     "empty": "No schedule for these dates",
-    "servicesUnknown": "Please call to check prayer times",
+    "servicesUnknown": "For registration and further information, call",
     "phonePlaceholder": "synagogue phone",
     "computedNote": "Candle lighting, Shabbat and holiday end times and zmanim for Kaliningrad are provided by",
-    "fallbackNote": "* — calculated on the site (hebcal): Chabad.org is temporarily unavailable."
+    "fallbackNote": "* — calculated on the site (hebcal): Chabad.org is temporarily unavailable.",
+    "reset": "Reset filters",
+    "guideTitle": "Using the schedule",
+    "guide": "The next 14 days are shown by default. Choose a month and year to see other dates. Table view makes it easier to compare days.",
+    "servicesNote": "Community prayer times are shown separately. Monday and Thursday minyan starts at 09:00. Welcoming Shabbat takes place on Fridays; morning prayer on Saturdays.",
+    "zmanimNote": "All halachic times presented here for Kaliningrad are always visible below. These are calculated time boundaries under Jewish law, distinct from scheduled community services.",
+    "serviceTimes": "Community prayers"
   },
   "col": {
     "date": "Date",
@@ -46,7 +52,10 @@
     "tfila": "Latest Shacharit",
     "chatzot": "Midday (chatzot)",
     "shkia": "Sunset",
-    "tzet": "Nightfall"
+    "tzet": "Nightfall",
+    "minchaGedola": "Mincha gedola",
+    "minchaKetana": "Mincha ketana",
+    "plag": "Plag hamincha"
   },
   "widget": {
     "label": "Today",
@@ -70,7 +79,10 @@
     "shabbat": "Shabbat",
     "parasha": "Portion",
     "powered": "Times provided by",
-    "unavailable": "Candle lighting times are unavailable right now"
+    "unavailable": "Candle lighting times are unavailable right now",
+    "more": "See following Shabbats",
+    "less": "Nearest Shabbat only",
+    "otherCity": "Choose another city on Chabad.org"
   },
   "holiday": {
     "back": "Back to schedule",

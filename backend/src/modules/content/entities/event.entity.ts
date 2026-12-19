@@ -53,6 +53,12 @@ export class EventEntity {
   @Column({ type: 'int', nullable: true })
   capacity: number | null;
 
+  @Column({ type: 'varchar', length: 30, default: 'community' })
+  category: string;
+
+  @Column({ type: 'varchar', length: 30, default: 'general' })
+  subcategory: string;
+
   @Column({ type: 'varchar', length: 20, default: 'draft' })
   status: PublishStatus;
 

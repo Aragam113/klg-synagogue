@@ -12,7 +12,7 @@ const cache = new Map<string, Promise<unknown>>();
 const load = (file: string): Promise<unknown> => {
   let p = cache.get(file);
   if (!p) {
-    p = fetch(assetUrl(`/demo-data/${file}`)).then((r) => {
+    p = fetch(assetUrl(`/demo-data/${file}`), { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error(`demo-data ${file}: ${r.status}`);
       return r.json();
     });
