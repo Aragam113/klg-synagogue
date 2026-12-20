@@ -41,5 +41,5 @@ export const registerReveal =
     undefined;
 export const scrollToAnchor = (_hash: string): boolean => false;
 export const restoreScroll = (_y: number): void => undefined;
-export const scrollToTop = (): void => undefined;
+export const scrollToTop = (_smooth = false): void => undefined;
 export const lockScroll = (_locked: boolean): void => undefined;

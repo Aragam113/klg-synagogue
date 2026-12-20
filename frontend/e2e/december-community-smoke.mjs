@@ -66,6 +66,32 @@ try {
     assert.ok(Math.abs((await page.evaluate(() => scrollY))-homePosition)<8, label+': logo restores home without lang query');
     await page.goBack(); await page.waitForSelector('.community-photo-bg'); await pause(700);
     assert.ok(Math.abs((await page.evaluate(() => scrollY))-communityPosition)<8, label+': browser back restores community');
+    // Re-selecting the current header page scrolls up without a navigation or history entry.
+    const repeatHeaderLink = async (selector, menu = false) => {
+      await page.evaluate(() => { window.dispatchEvent(new WheelEvent('wheel')); scrollTo(0, 550); });
+      await pause(450);
+      if (menu) { await page.tap('.hdr__burger'); await page.waitForSelector('.mnav[data-open="true"]'); await pause(350); }
+      const before = await page.evaluate(() => ({ url: location.href, history: history.length }));
+      await page.evaluate(() => {
+        window.headerScrollSamples = [];
+        window.headerScrollListener = () => window.headerScrollSamples.push(scrollY);
+        addEventListener('scroll', window.headerScrollListener);
+      });
+      if (mobile) await page.tap(selector); else await page.click(selector);
+      await page.waitForFunction(() => scrollY < 2);
+      const after = await page.evaluate(() => {
+        removeEventListener('scroll', window.headerScrollListener);
+        return { url: location.href, history: history.length, smooth: window.headerScrollSamples.some(y => y > 2 && y < 540), unlocked: document.documentElement.style.overflow !== 'hidden' };
+      });
+      assert.equal(after.url, before.url, label + ': current header page keeps its URL');
+      assert.equal(after.history, before.history, label + ': current header page adds no history');
+      assert.ok(after.smooth, label + ': return to top is animated');
+      assert.ok(after.unlocked, label + ': scrolling unlocked after closing the menu');
+      if (menu) await page.waitForSelector('.mnav[data-open="false"]');
+    };
+    await repeatHeaderLink(mobile ? '.mnav__link[href$="/community"]' : '.hdr__nav a[href$="/community"]', mobile);
+    await page.$eval('.hdr > .logo', e => e.click()); await page.waitForSelector('.home-hero'); await pause(450);
+    await repeatHeaderLink('.hdr > .logo');
     await goto('community/');
     assert.match(await page.$eval('h1', e => e.textContent), /Еврейская община города Калининграда/);
     for (const route of ['programs', 'donate', 'ask-rabbi', 'schedule']) assert.ok(await page.$('.sx-hero a[href$="/' + route + '"]'), 'community action ' + route);

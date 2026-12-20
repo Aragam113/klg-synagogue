@@ -1,10 +1,10 @@
 import { usePathname } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
 
 import { telHref } from '@/config/site';
 import { useLang } from '@/i18n/use-lang';
-import { Link } from '@/ui/kit/link';
-import { lockScroll } from '@/ui/motion/engine';
+import { Link, type LinkProps } from '@/ui/kit/link';
+import { lockScroll, scrollToTop } from '@/ui/motion/engine';
 
 import { BrandMark } from './brand-mark';
 import { LangSwitch } from './lang-switch';
@@ -13,10 +13,15 @@ import { TodayWidget } from './slots/today-widget';
 import { useSiteContacts } from './slots/use-site-contacts';
 import { useHeaderTone } from './use-header-tone';
 
-export const Logo = ({ light }: { light?: boolean }) => {
+export const Logo = ({ light, onClick }: { light?: boolean; onClick?: LinkProps['onClick'] }) => {
   const { t } = useLang();
   return (
-    <Link href="/" className={`logo${light ? ' logo--light' : ''}`} ariaLabel={t('site.full')}>
+    <Link
+      href="/"
+      className={`logo${light ? ' logo--light' : ''}`}
+      ariaLabel={t('site.full')}
+      onClick={onClick}
+    >
       <BrandMark light={light} className="logo__mark" />
     </Link>
   );
@@ -64,6 +69,17 @@ export const SiteHeader = () => {
   const menuRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const { phone } = useSiteContacts();
+  const navigateFromHeader = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
+    setOpen(false);
+    const path = (value: string) => value.replace(/[/]+$/, '') || '/';
+    if (path(e.currentTarget.pathname) !== path(window.location.pathname)) return;
+    e.preventDefault();
+    // The menu stops Lenis; release it before starting the return to the page top.
+    lockScroll(false);
+    scrollToTop(true);
+  };
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     lockScroll(open);
@@ -102,13 +118,13 @@ export const SiteHeader = () => {
       cancelAnimationFrame(focusFrame);
       window.removeEventListener('keydown', onKey);
       lockScroll(false);
-      burgerRef.current?.focus();
+      burgerRef.current?.focus({ preventScroll: true });
     };
   }, [open]);
 
   return (
     <header className={'hdr tone-' + tone}>
-      <Logo light={dark} />
+      <Logo light={dark} onClick={navigateFromHeader} />
       <span className="hdr__bh" lang="he" dir="rtl" title="ברוך השם">
         ב״ה
       </span>
@@ -118,6 +134,7 @@ export const SiteHeader = () => {
             key={n.key}
             href={n.href}
             className={`hdr__link${n.key === 'donate' ? ' hdr__link--donate' : ''}`}
+            onClick={navigateFromHeader}
             ariaCurrent={isActivePath(pathname, n.href)}
           >
             {t(`nav.${n.key}`)}
@@ -128,6 +145,7 @@ export const SiteHeader = () => {
         <Link
           href="/donate"
           className="hdr__donate"
+          onClick={navigateFromHeader}
           ariaCurrent={isActivePath(pathname, '/donate')}
         >
           {t('nav.donate')}
@@ -141,7 +159,12 @@ export const SiteHeader = () => {
             <PhoneIcon />
           </Link>
         ) : null}
-        <Link href="/search" className="hdr__icon" ariaLabel={t('nav.search')}>
+        <Link
+          href="/search"
+          className="hdr__icon"
+          ariaLabel={t('nav.search')}
+          onClick={navigateFromHeader}
+        >
           <SearchIcon />
         </Link>
         <LangSwitch className="hdr__lang" />
@@ -174,7 +197,7 @@ export const SiteHeader = () => {
         aria-label={t('nav.menu')}
       >
         <div className="mnav__top">
-          <Logo light />
+          <Logo light onClick={navigateFromHeader} />
           <button type="button" className="mnav__close" onClick={() => setOpen(false)}>
             {t('nav.close')}
           </button>
@@ -186,7 +209,7 @@ export const SiteHeader = () => {
               href={n.href}
               className="mnav__link"
               ariaCurrent={isActivePath(pathname, n.href)}
-              onClick={() => setOpen(false)}
+              onClick={navigateFromHeader}
             >
               <span className="mnav__num">{String(i + 1).padStart(2, '0')}</span>
               {t(`nav.${n.key}`)}
@@ -200,7 +223,7 @@ export const SiteHeader = () => {
               <PhoneIcon /> <span dir="ltr">{phone}</span>
             </Link>
           ) : null}
-          <Link href="/search" className="mnav__search" onClick={() => setOpen(false)}>
+          <Link href="/search" className="mnav__search" onClick={navigateFromHeader}>
             <SearchIcon /> {t('nav.search')}
           </Link>
           <LangSwitch className="lang--light" />

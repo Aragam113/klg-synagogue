@@ -483,11 +483,13 @@ export const restoreScroll = (y: number): void => {
   } else window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
 };
 
-export const scrollToTop = (): void => {
+export const scrollToTop = (smooth = false): void => {
   tp.intent = false;
+  tp.settled = true;
   cancelGlide();
-  if (lenis) lenis.scrollTo(0, { immediate: true });
-  else window.scrollTo(0, 0);
+  const animate = smooth && !reducedMotion();
+  if (lenis) lenis.scrollTo(0, animate ? { duration: 1.1, lerp: 0 } : { immediate: true });
+  else window.scrollTo({ top: 0, behavior: animate ? 'smooth' : ('instant' as ScrollBehavior) });
 };
 
 /** Locks page scroll (full-screen menu). */
