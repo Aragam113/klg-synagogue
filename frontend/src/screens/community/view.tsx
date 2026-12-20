@@ -29,7 +29,6 @@ export const CommunityView = (p: CommunityViewProps) => {
         hero={m.hero}
         ghostSeed={`hero|torah2026|${GW.kehila}`}
         background={<CommunityPhotoBackground />}
-        watermark={t('brandWatermark')}
         quiet
         ghost={[GW.kehila, GW.torah, GW.chesed, GW.tzedaka, GW.limud, GW.shabbat]}
       >
